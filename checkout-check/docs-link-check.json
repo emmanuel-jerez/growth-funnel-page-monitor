@@ -1,0 +1,227 @@
+[
+  {
+    "document": "checkout-check/README.md",
+    "target": "cases/eg41-matrix.json",
+    "exists": true
+  },
+  {
+    "document": "checkout-check/README.md",
+    "target": "../staging-runs/2026-09-29-gift/scripts/harness-g1.mjs",
+    "exists": true
+  },
+  {
+    "document": "checkout-check/README.md",
+    "target": "expectations.mjs",
+    "exists": true
+  },
+  {
+    "document": "checkout-check/README.md",
+    "target": "../catalog-snapshots/2026-09-29/qa-targets.json",
+    "exists": true
+  },
+  {
+    "document": "checkout-check/README.md",
+    "target": "../staging-runs/2026-09-29/source/offer-origin-main.ts",
+    "exists": true
+  },
+  {
+    "document": "checkout-check/README.md",
+    "target": "analyses/",
+    "exists": true
+  },
+  {
+    "document": "checkout-check/README.md",
+    "target": "../staging-runs/2026-09-29-matrix/README.md",
+    "exists": true
+  },
+  {
+    "document": "checkout-check/README.md",
+    "target": "../staging-runs/2026-09-29-gift/README.md",
+    "exists": true
+  },
+  {
+    "document": "checkout-check/README.md",
+    "target": "safeguard-comparison.json",
+    "exists": true
+  },
+  {
+    "document": "staging-runs/2026-09-29-matrix/README.md",
+    "target": "../../catalog-snapshots/2026-09-29/qa-targets.json",
+    "exists": true
+  },
+  {
+    "document": "staging-runs/2026-09-29-matrix/README.md",
+    "target": "cases/M-bof-1s/case.json",
+    "exists": true
+  },
+  {
+    "document": "staging-runs/2026-09-29-matrix/README.md",
+    "target": "cases/M-bof-1s/after-address.png",
+    "exists": true
+  },
+  {
+    "document": "staging-runs/2026-09-29-matrix/README.md",
+    "target": "cases/M-redesign-1s/case.json",
+    "exists": true
+  },
+  {
+    "document": "staging-runs/2026-09-29-matrix/README.md",
+    "target": "cases/M-redesign-1s/after-address.png",
+    "exists": true
+  },
+  {
+    "document": "staging-runs/2026-09-29-matrix/README.md",
+    "target": "cases/M-bof-gifts-2s/case.json",
+    "exists": true
+  },
+  {
+    "document": "staging-runs/2026-09-29-matrix/README.md",
+    "target": "cases/M-bof-gifts-2s/after-address.png",
+    "exists": true
+  },
+  {
+    "document": "staging-runs/2026-09-29-matrix/README.md",
+    "target": "cases/M-bof-gifts-3s/case.json",
+    "exists": true
+  },
+  {
+    "document": "staging-runs/2026-09-29-matrix/README.md",
+    "target": "cases/M-bof-gifts-3s/after-address.png",
+    "exists": true
+  },
+  {
+    "document": "staging-runs/2026-09-29-matrix/README.md",
+    "target": "cases/M-bof-otp-gifts-2o/case.json",
+    "exists": true
+  },
+  {
+    "document": "staging-runs/2026-09-29-matrix/README.md",
+    "target": "cases/M-bof-otp-gifts-2o/after-address.png",
+    "exists": true
+  },
+  {
+    "document": "staging-runs/2026-09-29-matrix/README.md",
+    "target": "cases/M-bof-otp-gifts-3o/case.json",
+    "exists": true
+  },
+  {
+    "document": "staging-runs/2026-09-29-matrix/README.md",
+    "target": "cases/M-bof-otp-gifts-3o/after-address.png",
+    "exists": true
+  },
+  {
+    "document": "staging-runs/2026-09-29-matrix/README.md",
+    "target": "cases/M-bof-2s-box2/case.json",
+    "exists": true
+  },
+  {
+    "document": "staging-runs/2026-09-29-matrix/README.md",
+    "target": "cases/M-bof-2s-box2/after-address.png",
+    "exists": true
+  },
+  {
+    "document": "staging-runs/2026-09-29-matrix/README.md",
+    "target": "cases/M-bof-2s-mobile/case.json",
+    "exists": true
+  },
+  {
+    "document": "staging-runs/2026-09-29-matrix/README.md",
+    "target": "cases/M-bof-2s-mobile/after-address.png",
+    "exists": true
+  },
+  {
+    "document": "staging-runs/2026-09-29-matrix/README.md",
+    "target": "supplemental-audit.json",
+    "exists": true
+  },
+  {
+    "document": "staging-runs/2026-09-29-matrix/README.md",
+    "target": "../2026-09-29-gift/README.md",
+    "exists": true
+  },
+  {
+    "document": "staging-runs/2026-09-29-matrix/README.md",
+    "target": "../../checkout-check/README.md",
+    "exists": true
+  },
+  {
+    "document": "staging-runs/2026-09-29-matrix/README.md",
+    "target": "../../checkout-check/harness.mjs",
+    "exists": true
+  },
+  {
+    "document": "staging-runs/2026-09-29-matrix/README.md",
+    "target": "../../checkout-check/run.mjs",
+    "exists": true
+  },
+  {
+    "document": "staging-runs/2026-09-29-matrix/README.md",
+    "target": "../../checkout-check/expectations.mjs",
+    "exists": true
+  },
+  {
+    "document": "staging-runs/2026-09-29-matrix/README.md",
+    "target": "../../checkout-check/analyze.py",
+    "exists": true
+  },
+  {
+    "document": "staging-runs/2026-09-29-matrix/README.md",
+    "target": "../../checkout-check/cases/eg41-matrix.json",
+    "exists": true
+  },
+  {
+    "document": "staging-runs/2026-09-29-matrix/README.md",
+    "target": "../../checkout-check/safeguard-comparison.json",
+    "exists": true
+  },
+  {
+    "document": "staging-runs/2026-09-29-matrix/README.md",
+    "target": "run-1790728816241-629295.log",
+    "exists": true
+  },
+  {
+    "document": "staging-runs/2026-09-29-matrix/README.md",
+    "target": "run-1790728979036-629679.log",
+    "exists": true
+  },
+  {
+    "document": "staging-runs/2026-09-29-matrix/README.md",
+    "target": "../../checkout-check/validation.json",
+    "exists": true
+  },
+  {
+    "document": "staging-runs/2026-09-29-matrix/README.md",
+    "target": "../../checkout-check/expectations-validation.json",
+    "exists": true
+  },
+  {
+    "document": "staging-runs/2026-09-29-matrix/README.md",
+    "target": "analysis.json",
+    "exists": true
+  },
+  {
+    "document": "staging-runs/2026-09-29-matrix/README.md",
+    "target": "visual-inspection.json",
+    "exists": true
+  },
+  {
+    "document": "staging-runs/2026-09-29-matrix/README.md",
+    "target": "trigger-check.log",
+    "exists": true
+  },
+  {
+    "document": "staging-runs/2026-09-29-matrix/README.md",
+    "target": "source/live-intents.json",
+    "exists": true
+  },
+  {
+    "document": "staging-runs/2026-09-29-matrix/README.md",
+    "target": "source/offer-02b0f41e48f19401258783eda3c43078fe13305ba3227b71d9bcaaf97c614cb1.js",
+    "exists": true
+  },
+  {
+    "document": "staging-runs/2026-09-29-matrix/README.md",
+    "target": "dod-output.txt",
+    "exists": true
+  }
+]

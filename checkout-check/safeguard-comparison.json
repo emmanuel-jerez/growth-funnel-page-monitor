@@ -1,0 +1,22 @@
+[
+  {
+    "block": "capture and route guards",
+    "byteIdentical": true
+  },
+  {
+    "block": "screenshot fallback",
+    "byteIdentical": true
+  },
+  {
+    "block": "address allowlist and contact audit",
+    "byteIdentical": true
+  },
+  {
+    "block": "structured summary and frame audit",
+    "byteIdentical": true
+  },
+  {
+    "block": "destination identification",
+    "byteIdentical": true
+  }
+]

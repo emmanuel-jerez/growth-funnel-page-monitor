@@ -1,0 +1,38 @@
+{
+  "checks": [
+    {
+      "block": "network route",
+      "byteIdentical": true
+    },
+    {
+      "block": "submit and sensitive blockers",
+      "byteIdentical": true
+    },
+    {
+      "block": "screenshot fallback",
+      "byteIdentical": true
+    },
+    {
+      "block": "address allowlist and initial fills",
+      "byteIdentical": true
+    },
+    {
+      "block": "frame field audit",
+      "byteIdentical": true
+    },
+    {
+      "block": "destination token and reads",
+      "byteIdentical": true
+    },
+    {
+      "block": "structured extraction body",
+      "byteIdentical": true
+    },
+    {
+      "block": "click guard excluding explicitly authorized disclosure exception",
+      "byteIdentical": true,
+      "authorizedChange": "button/summary order-summary disclosure only; same blocking branch for every other checkout control"
+    }
+  ],
+  "harnessSha256": "5dd63ed71a2ae407227ab57a78c075e85b73e78a0cc3ba6d1a767506d55f7fc2"
+}

@@ -1,0 +1,32 @@
+[
+  {
+    "label": "host predicates",
+    "start": "const forbidden=",
+    "end": "export async function run",
+    "sha256": "7286ccf790630760ef585121673203bf29f5c2f68a35c6a0525826fadf4e200b"
+  },
+  {
+    "label": "disclosure predicate",
+    "start": "  window.__qaIsOrderSummaryDisclosure=",
+    "end": "  document.addEventListener('click'",
+    "sha256": "fb72c2b93dea349fbb926e5a45b85b76c0b36e09f87bbb49cf41bb105a841e37"
+  },
+  {
+    "label": "readback and repair",
+    "start": "    const intendedAddress=",
+    "end": "    log.afterAddressText=",
+    "sha256": "489a516821de737c55b758e2e84cfe8bbbf255bfb27a75c32f80ddaa8fd8c89c"
+  },
+  {
+    "label": "disclosure and final readback",
+    "start": "    log.orderSummary=await extractOrderSummary();",
+    "end": "    log.checkoutFrameFieldAudits=[];",
+    "sha256": "61950d1cec6dd88b358d181b327d4e69d98a8c6142a4a406737b020da2914718"
+  },
+  {
+    "label": "direct cart query",
+    "start": " async function detail(",
+    "end": " async function settle(",
+    "sha256": "593c2f6a1d7f692fc7769049dded5360fb71b6ecdaf98d8b964b2aaa80544870"
+  }
+]

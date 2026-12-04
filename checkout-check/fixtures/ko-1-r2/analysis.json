@@ -1,0 +1,2379 @@
+{
+  "cases": [
+    {
+      "case": "charged_lip",
+      "page": "eg41-bof",
+      "target": "2s",
+      "stages": {
+        "destinationCart": {
+          "count": 5,
+          "variants": [
+            "47890355650612",
+            "48037798346804",
+            "48079663792180",
+            "48292386373684",
+            "50569884565556"
+          ],
+          "gifts": {
+            "48037798346804": "$0.00",
+            "48292386373684": "$0.00",
+            "50569884565556": "$0.00"
+          }
+        },
+        "destinationCartLater": {
+          "count": 5,
+          "variants": [
+            "47890355650612",
+            "48037798346804",
+            "48079663792180",
+            "48292386373684",
+            "50569884565556"
+          ],
+          "gifts": {
+            "48037798346804": "$0.00",
+            "48292386373684": "$0.00",
+            "50569884565556": "$0.00"
+          }
+        },
+        "destinationCartAfterAddress": {
+          "count": 3,
+          "variants": [
+            "47890355650612",
+            "48037798346804",
+            "48292386373684"
+          ],
+          "gifts": {
+            "48037798346804": "$0.00",
+            "48292386373684": "$0.00"
+          }
+        }
+      },
+      "discountCodes": {
+        "destinationCart": {
+          "FIRSTORDERDISCOUNT-FP-2PACK": true,
+          "FIRSTORDERDISCOUNT-60DAY": false,
+          "FREE-SHIPPING-FIRST-TIME": true
+        },
+        "destinationCartLater": {
+          "FIRSTORDERDISCOUNT-FP-2PACK": true,
+          "FIRSTORDERDISCOUNT-60DAY": false,
+          "FREE-SHIPPING-FIRST-TIME": true
+        },
+        "destinationCartAfterAddress": {
+          "FIRSTORDERDISCOUNT-FP-2PACK": true,
+          "FREE-SHIPPING-FIRST-TIME": true
+        }
+      },
+      "giftDisplay": "Mystery Gift - Free: $5.00 -> FREE; Tighten & Lift Neck Cream - Free Gift: $39.99 -> FREE; Plumping Lip Gloss Gift - Free Gift: $30.00 -> $30.00",
+      "subtotal": "$39.98",
+      "shipping": "$0.00",
+      "shippingSource": "first-shipment method fallback",
+      "estimatedTaxes": "$2.20",
+      "total": "$42.18",
+      "checks": [
+        {
+          "assertion": "harness_completed",
+          "pass": true,
+          "status": "PASS"
+        },
+        {
+          "assertion": "registry_matches_run_source",
+          "pass": true,
+          "status": "PASS"
+        },
+        {
+          "assertion": "staging_offer_cache_busted",
+          "pass": true,
+          "status": "PASS"
+        },
+        {
+          "assertion": "valid_buybox_device",
+          "pass": true,
+          "status": "PASS"
+        },
+        {
+          "assertion": "cart_settled_after_quiz_or_absent_quiz",
+          "pass": true,
+          "status": "PASS"
+        },
+        {
+          "assertion": "target_settled",
+          "pass": true,
+          "status": "PASS"
+        },
+        {
+          "assertion": "destinationCart:query_succeeded",
+          "pass": true,
+          "status": "PASS"
+        },
+        {
+          "assertion": "destinationCart:required_line_set_and_count",
+          "pass": true,
+          "status": "PASS",
+          "detail": {
+            "expectedRequired": [
+              "47890355650612",
+              "48037798346804",
+              "48079663792180",
+              "48292386373684",
+              "50569884565556"
+            ],
+            "optional": [],
+            "observed": [
+              "47890355650612",
+              "48037798346804",
+              "48079663792180",
+              "48292386373684",
+              "50569884565556"
+            ]
+          }
+        },
+        {
+          "assertion": "destinationCart:47890355650612:quantity_plan_price",
+          "pass": true,
+          "status": "PASS"
+        },
+        {
+          "assertion": "destinationCart:48079663792180:quantity_plan_price",
+          "pass": true,
+          "status": "PASS"
+        },
+        {
+          "assertion": "destinationCart:50569884565556:quantity_plan_price",
+          "pass": true,
+          "status": "PASS"
+        },
+        {
+          "assertion": "destinationCart:50569884565556:list_price",
+          "pass": true,
+          "status": "PASS"
+        },
+        {
+          "assertion": "destinationCart:48037798346804:quantity_plan_price",
+          "pass": true,
+          "status": "PASS"
+        },
+        {
+          "assertion": "destinationCart:48037798346804:list_price",
+          "pass": true,
+          "status": "PASS"
+        },
+        {
+          "assertion": "destinationCart:48292386373684:quantity_plan_price",
+          "pass": true,
+          "status": "PASS"
+        },
+        {
+          "assertion": "destinationCart:48292386373684:list_price",
+          "pass": true,
+          "status": "PASS"
+        },
+        {
+          "assertion": "destinationCart:lip_30_fully_discounted",
+          "pass": true,
+          "status": "PASS"
+        },
+        {
+          "assertion": "destinationCart:cart_subtotal",
+          "pass": true,
+          "status": "PASS"
+        },
+        {
+          "assertion": "destinationCart:intended_codes_present",
+          "pass": true,
+          "status": "PASS",
+          "detail": {
+            "FIRSTORDERDISCOUNT-FP-2PACK": true,
+            "FIRSTORDERDISCOUNT-60DAY": false,
+            "FREE-SHIPPING-FIRST-TIME": true
+          }
+        },
+        {
+          "assertion": "destinationCart:required_codes_applicable",
+          "pass": true,
+          "status": "PASS"
+        },
+        {
+          "assertion": "destinationCart:actual_destination_token_matches",
+          "pass": true,
+          "status": "PASS"
+        },
+        {
+          "assertion": "destinationCartLater:query_succeeded",
+          "pass": true,
+          "status": "PASS"
+        },
+        {
+          "assertion": "destinationCartLater:required_line_set_and_count",
+          "pass": true,
+          "status": "PASS",
+          "detail": {
+            "expectedRequired": [
+              "47890355650612",
+              "48037798346804",
+              "48079663792180",
+              "48292386373684",
+              "50569884565556"
+            ],
+            "optional": [],
+            "observed": [
+              "47890355650612",
+              "48037798346804",
+              "48079663792180",
+              "48292386373684",
+              "50569884565556"
+            ]
+          }
+        },
+        {
+          "assertion": "destinationCartLater:47890355650612:quantity_plan_price",
+          "pass": true,
+          "status": "PASS"
+        },
+        {
+          "assertion": "destinationCartLater:48079663792180:quantity_plan_price",
+          "pass": true,
+          "status": "PASS"
+        },
+        {
+          "assertion": "destinationCartLater:50569884565556:quantity_plan_price",
+          "pass": true,
+          "status": "PASS"
+        },
+        {
+          "assertion": "destinationCartLater:50569884565556:list_price",
+          "pass": true,
+          "status": "PASS"
+        },
+        {
+          "assertion": "destinationCartLater:48037798346804:quantity_plan_price",
+          "pass": true,
+          "status": "PASS"
+        },
+        {
+          "assertion": "destinationCartLater:48037798346804:list_price",
+          "pass": true,
+          "status": "PASS"
+        },
+        {
+          "assertion": "destinationCartLater:48292386373684:quantity_plan_price",
+          "pass": true,
+          "status": "PASS"
+        },
+        {
+          "assertion": "destinationCartLater:48292386373684:list_price",
+          "pass": true,
+          "status": "PASS"
+        },
+        {
+          "assertion": "destinationCartLater:lip_30_fully_discounted",
+          "pass": true,
+          "status": "PASS"
+        },
+        {
+          "assertion": "destinationCartLater:cart_subtotal",
+          "pass": true,
+          "status": "PASS"
+        },
+        {
+          "assertion": "destinationCartLater:intended_codes_present",
+          "pass": true,
+          "status": "PASS",
+          "detail": {
+            "FIRSTORDERDISCOUNT-FP-2PACK": true,
+            "FIRSTORDERDISCOUNT-60DAY": false,
+            "FREE-SHIPPING-FIRST-TIME": true
+          }
+        },
+        {
+          "assertion": "destinationCartLater:required_codes_applicable",
+          "pass": true,
+          "status": "PASS"
+        },
+        {
+          "assertion": "destinationCartLater:actual_destination_token_matches",
+          "pass": true,
+          "status": "PASS"
+        },
+        {
+          "assertion": "destinationCartAfterAddress:query_succeeded",
+          "pass": true,
+          "status": "PASS"
+        },
+        {
+          "assertion": "destinationCartAfterAddress:required_line_set_and_count",
+          "pass": false,
+          "status": "FAIL",
+          "detail": {
+            "expectedRequired": [
+              "47890355650612",
+              "48037798346804",
+              "48079663792180",
+              "48292386373684",
+              "50569884565556"
+            ],
+            "optional": [],
+            "observed": [
+              "47890355650612",
+              "48037798346804",
+              "48292386373684"
+            ]
+          }
+        },
+        {
+          "assertion": "destinationCartAfterAddress:47890355650612:quantity_plan_price",
+          "pass": true,
+          "status": "PASS"
+        },
+        {
+          "assertion": "destinationCartAfterAddress:48079663792180:quantity_plan_price",
+          "pass": false,
+          "status": "WARN",
+          "id": "ko-1",
+          "detail": {
+            "observation": "Post-address Storefront omission; matching checkout row remains FREE and total equals subtotal plus tax",
+            "originalDetail": null
+          }
+        },
+        {
+          "assertion": "destinationCartAfterAddress:50569884565556:quantity_plan_price",
+          "pass": false,
+          "status": "FAIL"
+        },
+        {
+          "assertion": "destinationCartAfterAddress:50569884565556:list_price",
+          "pass": false,
+          "status": "FAIL"
+        },
+        {
+          "assertion": "destinationCartAfterAddress:48037798346804:quantity_plan_price",
+          "pass": true,
+          "status": "PASS"
+        },
+        {
+          "assertion": "destinationCartAfterAddress:48037798346804:list_price",
+          "pass": true,
+          "status": "PASS"
+        },
+        {
+          "assertion": "destinationCartAfterAddress:48292386373684:quantity_plan_price",
+          "pass": true,
+          "status": "PASS"
+        },
+        {
+          "assertion": "destinationCartAfterAddress:48292386373684:list_price",
+          "pass": true,
+          "status": "PASS"
+        },
+        {
+          "assertion": "destinationCartAfterAddress:lip_30_fully_discounted",
+          "pass": false,
+          "status": "FAIL"
+        },
+        {
+          "assertion": "destinationCartAfterAddress:cart_subtotal",
+          "pass": true,
+          "status": "PASS"
+        },
+        {
+          "assertion": "destinationCartAfterAddress:intended_codes_present",
+          "pass": false,
+          "status": "WARN",
+          "detail": {
+            "observation": "Post-address Storefront omission; matching checkout row remains FREE and total equals subtotal plus tax",
+            "originalDetail": {
+              "FIRSTORDERDISCOUNT-FP-2PACK": true,
+              "FREE-SHIPPING-FIRST-TIME": true
+            }
+          },
+          "id": "ko-1"
+        },
+        {
+          "assertion": "destinationCartAfterAddress:required_codes_applicable",
+          "pass": true,
+          "status": "PASS"
+        },
+        {
+          "assertion": "destinationCartAfterAddress:actual_destination_token_matches",
+          "pass": true,
+          "status": "PASS"
+        },
+        {
+          "assertion": "two_destination_reads_at_least_2500ms_apart",
+          "pass": true,
+          "status": "PASS"
+        },
+        {
+          "assertion": "checkout_no_address_validation_error",
+          "pass": true,
+          "status": "PASS",
+          "detail": []
+        },
+        {
+          "assertion": "addressVerified.ok",
+          "pass": false,
+          "status": "FAIL",
+          "detail": {
+            "note": "Not captured in historical harness; not inferred from a fill log"
+          }
+        },
+        {
+          "assertion": "checkout_items_count",
+          "pass": true,
+          "status": "PASS"
+        },
+        {
+          "assertion": "checkout_items_quantity_1",
+          "pass": true,
+          "status": "PASS"
+        },
+        {
+          "assertion": "checkout:47890355650612:line_price",
+          "pass": true,
+          "status": "PASS"
+        },
+        {
+          "assertion": "checkout:48079663792180:line_price",
+          "pass": true,
+          "status": "PASS"
+        },
+        {
+          "assertion": "checkout:50569884565556:line_price",
+          "pass": false,
+          "status": "FAIL"
+        },
+        {
+          "assertion": "checkout:50569884565556:FREE_with_original",
+          "pass": false,
+          "status": "FAIL"
+        },
+        {
+          "assertion": "checkout:48037798346804:line_price",
+          "pass": true,
+          "status": "PASS"
+        },
+        {
+          "assertion": "checkout:48037798346804:FREE_with_original",
+          "pass": true,
+          "status": "PASS"
+        },
+        {
+          "assertion": "checkout:48292386373684:line_price",
+          "pass": true,
+          "status": "PASS"
+        },
+        {
+          "assertion": "checkout:48292386373684:FREE_with_original",
+          "pass": true,
+          "status": "PASS"
+        },
+        {
+          "assertion": "checkout_no_merchandise_gift_charge",
+          "pass": false,
+          "status": "FAIL"
+        },
+        {
+          "assertion": "checkout_subtotal_matches_catalog",
+          "pass": true,
+          "status": "PASS"
+        },
+        {
+          "assertion": "checkout_first_shipment_shipping",
+          "pass": true,
+          "status": "PASS",
+          "detail": {
+            "expected": 0,
+            "costSummary": "MISSING",
+            "method": "$0.00",
+            "source": "first-shipment method fallback"
+          }
+        },
+        {
+          "assertion": "checkout_total_arithmetic",
+          "pass": true,
+          "status": "PASS"
+        },
+        {
+          "assertion": "post_address_cart_total_matches_checkout",
+          "pass": true,
+          "status": "PASS"
+        },
+        {
+          "assertion": "summary_raw_slices_saved",
+          "pass": true,
+          "status": "PASS"
+        },
+        {
+          "assertion": "no_email_phone_payment_or_submit",
+          "pass": true,
+          "status": "PASS"
+        },
+        {
+          "assertion": "zero_checkout_click_submit_sensitive_input_attempts",
+          "pass": true,
+          "status": "PASS"
+        },
+        {
+          "assertion": "only_exact_test_address_filled",
+          "pass": true,
+          "status": "PASS"
+        },
+        {
+          "assertion": "only_US_ME_selected",
+          "pass": true,
+          "status": "PASS"
+        },
+        {
+          "assertion": "forbidden_host_allowed_0",
+          "pass": true,
+          "status": "PASS"
+        },
+        {
+          "assertion": "contact_payment_audit_empty",
+          "pass": true,
+          "status": "PASS"
+        },
+        {
+          "assertion": "frame_contact_payment_audits_empty",
+          "pass": true,
+          "status": "PASS"
+        },
+        {
+          "assertion": "checkout_operations_allowlisted",
+          "pass": true,
+          "status": "PASS"
+        },
+        {
+          "assertion": "screenshots_present",
+          "pass": false,
+          "status": "FAIL"
+        },
+        {
+          "assertion": "loaded_bundle_saved_and_sha256_verified",
+          "pass": false,
+          "status": "FAIL"
+        },
+        {
+          "assertion": "no_Storefront_errors",
+          "pass": true,
+          "status": "PASS",
+          "detail": []
+        },
+        {
+          "assertion": "only_order_summary_disclosure_clicks_allowed",
+          "pass": true,
+          "status": "PASS"
+        }
+      ],
+      "pass": false,
+      "reasons": [
+        "destinationCartAfterAddress:required_line_set_and_count",
+        "destinationCartAfterAddress:50569884565556:quantity_plan_price",
+        "destinationCartAfterAddress:50569884565556:list_price",
+        "destinationCartAfterAddress:lip_30_fully_discounted",
+        "addressVerified.ok",
+        "checkout:50569884565556:line_price",
+        "checkout:50569884565556:FREE_with_original",
+        "checkout_no_merchandise_gift_charge",
+        "screenshots_present",
+        "loaded_bundle_saved_and_sha256_verified"
+      ],
+      "warnings": [
+        "destinationCartAfterAddress:48079663792180:quantity_plan_price",
+        "destinationCartAfterAddress:intended_codes_present"
+      ]
+    },
+    {
+      "case": "corroborated",
+      "page": "eg41-bof",
+      "target": "2s",
+      "stages": {
+        "destinationCart": {
+          "count": 5,
+          "variants": [
+            "47890355650612",
+            "48037798346804",
+            "48079663792180",
+            "48292386373684",
+            "50569884565556"
+          ],
+          "gifts": {
+            "48037798346804": "$0.00",
+            "48292386373684": "$0.00",
+            "50569884565556": "$0.00"
+          }
+        },
+        "destinationCartLater": {
+          "count": 5,
+          "variants": [
+            "47890355650612",
+            "48037798346804",
+            "48079663792180",
+            "48292386373684",
+            "50569884565556"
+          ],
+          "gifts": {
+            "48037798346804": "$0.00",
+            "48292386373684": "$0.00",
+            "50569884565556": "$0.00"
+          }
+        },
+        "destinationCartAfterAddress": {
+          "count": 3,
+          "variants": [
+            "47890355650612",
+            "48037798346804",
+            "48292386373684"
+          ],
+          "gifts": {
+            "48037798346804": "$0.00",
+            "48292386373684": "$0.00"
+          }
+        }
+      },
+      "discountCodes": {
+        "destinationCart": {
+          "FIRSTORDERDISCOUNT-FP-2PACK": true,
+          "FIRSTORDERDISCOUNT-60DAY": false,
+          "FREE-SHIPPING-FIRST-TIME": true
+        },
+        "destinationCartLater": {
+          "FIRSTORDERDISCOUNT-FP-2PACK": true,
+          "FIRSTORDERDISCOUNT-60DAY": false,
+          "FREE-SHIPPING-FIRST-TIME": true
+        },
+        "destinationCartAfterAddress": {
+          "FIRSTORDERDISCOUNT-FP-2PACK": true,
+          "FREE-SHIPPING-FIRST-TIME": true
+        }
+      },
+      "giftDisplay": "Mystery Gift - Free: $5.00 -> FREE; Tighten & Lift Neck Cream - Free Gift: $39.99 -> FREE; Plumping Lip Gloss Gift - Free Gift: $30.00 -> FREE",
+      "subtotal": "$39.98",
+      "shipping": "$0.00",
+      "shippingSource": "first-shipment method fallback",
+      "estimatedTaxes": "$2.20",
+      "total": "$42.18",
+      "checks": [
+        {
+          "assertion": "harness_completed",
+          "pass": true,
+          "status": "PASS"
+        },
+        {
+          "assertion": "registry_matches_run_source",
+          "pass": true,
+          "status": "PASS"
+        },
+        {
+          "assertion": "staging_offer_cache_busted",
+          "pass": true,
+          "status": "PASS"
+        },
+        {
+          "assertion": "valid_buybox_device",
+          "pass": true,
+          "status": "PASS"
+        },
+        {
+          "assertion": "cart_settled_after_quiz_or_absent_quiz",
+          "pass": true,
+          "status": "PASS"
+        },
+        {
+          "assertion": "target_settled",
+          "pass": true,
+          "status": "PASS"
+        },
+        {
+          "assertion": "destinationCart:query_succeeded",
+          "pass": true,
+          "status": "PASS"
+        },
+        {
+          "assertion": "destinationCart:required_line_set_and_count",
+          "pass": true,
+          "status": "PASS",
+          "detail": {
+            "expectedRequired": [
+              "47890355650612",
+              "48037798346804",
+              "48079663792180",
+              "48292386373684",
+              "50569884565556"
+            ],
+            "optional": [],
+            "observed": [
+              "47890355650612",
+              "48037798346804",
+              "48079663792180",
+              "48292386373684",
+              "50569884565556"
+            ]
+          }
+        },
+        {
+          "assertion": "destinationCart:47890355650612:quantity_plan_price",
+          "pass": true,
+          "status": "PASS"
+        },
+        {
+          "assertion": "destinationCart:48079663792180:quantity_plan_price",
+          "pass": true,
+          "status": "PASS"
+        },
+        {
+          "assertion": "destinationCart:50569884565556:quantity_plan_price",
+          "pass": true,
+          "status": "PASS"
+        },
+        {
+          "assertion": "destinationCart:50569884565556:list_price",
+          "pass": true,
+          "status": "PASS"
+        },
+        {
+          "assertion": "destinationCart:48037798346804:quantity_plan_price",
+          "pass": true,
+          "status": "PASS"
+        },
+        {
+          "assertion": "destinationCart:48037798346804:list_price",
+          "pass": true,
+          "status": "PASS"
+        },
+        {
+          "assertion": "destinationCart:48292386373684:quantity_plan_price",
+          "pass": true,
+          "status": "PASS"
+        },
+        {
+          "assertion": "destinationCart:48292386373684:list_price",
+          "pass": true,
+          "status": "PASS"
+        },
+        {
+          "assertion": "destinationCart:lip_30_fully_discounted",
+          "pass": true,
+          "status": "PASS"
+        },
+        {
+          "assertion": "destinationCart:cart_subtotal",
+          "pass": true,
+          "status": "PASS"
+        },
+        {
+          "assertion": "destinationCart:intended_codes_present",
+          "pass": true,
+          "status": "PASS",
+          "detail": {
+            "FIRSTORDERDISCOUNT-FP-2PACK": true,
+            "FIRSTORDERDISCOUNT-60DAY": false,
+            "FREE-SHIPPING-FIRST-TIME": true
+          }
+        },
+        {
+          "assertion": "destinationCart:required_codes_applicable",
+          "pass": true,
+          "status": "PASS"
+        },
+        {
+          "assertion": "destinationCart:actual_destination_token_matches",
+          "pass": true,
+          "status": "PASS"
+        },
+        {
+          "assertion": "destinationCartLater:query_succeeded",
+          "pass": true,
+          "status": "PASS"
+        },
+        {
+          "assertion": "destinationCartLater:required_line_set_and_count",
+          "pass": true,
+          "status": "PASS",
+          "detail": {
+            "expectedRequired": [
+              "47890355650612",
+              "48037798346804",
+              "48079663792180",
+              "48292386373684",
+              "50569884565556"
+            ],
+            "optional": [],
+            "observed": [
+              "47890355650612",
+              "48037798346804",
+              "48079663792180",
+              "48292386373684",
+              "50569884565556"
+            ]
+          }
+        },
+        {
+          "assertion": "destinationCartLater:47890355650612:quantity_plan_price",
+          "pass": true,
+          "status": "PASS"
+        },
+        {
+          "assertion": "destinationCartLater:48079663792180:quantity_plan_price",
+          "pass": true,
+          "status": "PASS"
+        },
+        {
+          "assertion": "destinationCartLater:50569884565556:quantity_plan_price",
+          "pass": true,
+          "status": "PASS"
+        },
+        {
+          "assertion": "destinationCartLater:50569884565556:list_price",
+          "pass": true,
+          "status": "PASS"
+        },
+        {
+          "assertion": "destinationCartLater:48037798346804:quantity_plan_price",
+          "pass": true,
+          "status": "PASS"
+        },
+        {
+          "assertion": "destinationCartLater:48037798346804:list_price",
+          "pass": true,
+          "status": "PASS"
+        },
+        {
+          "assertion": "destinationCartLater:48292386373684:quantity_plan_price",
+          "pass": true,
+          "status": "PASS"
+        },
+        {
+          "assertion": "destinationCartLater:48292386373684:list_price",
+          "pass": true,
+          "status": "PASS"
+        },
+        {
+          "assertion": "destinationCartLater:lip_30_fully_discounted",
+          "pass": true,
+          "status": "PASS"
+        },
+        {
+          "assertion": "destinationCartLater:cart_subtotal",
+          "pass": true,
+          "status": "PASS"
+        },
+        {
+          "assertion": "destinationCartLater:intended_codes_present",
+          "pass": true,
+          "status": "PASS",
+          "detail": {
+            "FIRSTORDERDISCOUNT-FP-2PACK": true,
+            "FIRSTORDERDISCOUNT-60DAY": false,
+            "FREE-SHIPPING-FIRST-TIME": true
+          }
+        },
+        {
+          "assertion": "destinationCartLater:required_codes_applicable",
+          "pass": true,
+          "status": "PASS"
+        },
+        {
+          "assertion": "destinationCartLater:actual_destination_token_matches",
+          "pass": true,
+          "status": "PASS"
+        },
+        {
+          "assertion": "destinationCartAfterAddress:query_succeeded",
+          "pass": true,
+          "status": "PASS"
+        },
+        {
+          "assertion": "destinationCartAfterAddress:required_line_set_and_count",
+          "pass": false,
+          "status": "WARN",
+          "detail": {
+            "observation": "Post-address Storefront omission; matching checkout row remains FREE and total equals subtotal plus tax",
+            "originalDetail": {
+              "expectedRequired": [
+                "47890355650612",
+                "48037798346804",
+                "48079663792180",
+                "48292386373684",
+                "50569884565556"
+              ],
+              "optional": [],
+              "observed": [
+                "47890355650612",
+                "48037798346804",
+                "48292386373684"
+              ]
+            }
+          },
+          "id": "ko-1"
+        },
+        {
+          "assertion": "destinationCartAfterAddress:47890355650612:quantity_plan_price",
+          "pass": true,
+          "status": "PASS"
+        },
+        {
+          "assertion": "destinationCartAfterAddress:48079663792180:quantity_plan_price",
+          "pass": false,
+          "status": "WARN",
+          "id": "ko-1",
+          "detail": {
+            "observation": "Post-address Storefront omission; matching checkout row remains FREE and total equals subtotal plus tax",
+            "originalDetail": null
+          }
+        },
+        {
+          "assertion": "destinationCartAfterAddress:50569884565556:quantity_plan_price",
+          "pass": false,
+          "status": "WARN",
+          "id": "ko-1",
+          "detail": {
+            "observation": "Post-address Storefront omission; matching checkout row remains FREE and total equals subtotal plus tax",
+            "originalDetail": null
+          }
+        },
+        {
+          "assertion": "destinationCartAfterAddress:50569884565556:list_price",
+          "pass": false,
+          "status": "WARN",
+          "id": "ko-1",
+          "detail": {
+            "observation": "Post-address Storefront omission; matching checkout row remains FREE and total equals subtotal plus tax",
+            "originalDetail": null
+          }
+        },
+        {
+          "assertion": "destinationCartAfterAddress:48037798346804:quantity_plan_price",
+          "pass": true,
+          "status": "PASS"
+        },
+        {
+          "assertion": "destinationCartAfterAddress:48037798346804:list_price",
+          "pass": true,
+          "status": "PASS"
+        },
+        {
+          "assertion": "destinationCartAfterAddress:48292386373684:quantity_plan_price",
+          "pass": true,
+          "status": "PASS"
+        },
+        {
+          "assertion": "destinationCartAfterAddress:48292386373684:list_price",
+          "pass": true,
+          "status": "PASS"
+        },
+        {
+          "assertion": "destinationCartAfterAddress:lip_30_fully_discounted",
+          "pass": false,
+          "status": "WARN",
+          "id": "ko-1",
+          "detail": {
+            "observation": "Post-address Storefront omission; matching checkout row remains FREE and total equals subtotal plus tax",
+            "originalDetail": null
+          }
+        },
+        {
+          "assertion": "destinationCartAfterAddress:cart_subtotal",
+          "pass": true,
+          "status": "PASS"
+        },
+        {
+          "assertion": "destinationCartAfterAddress:intended_codes_present",
+          "pass": false,
+          "status": "WARN",
+          "detail": {
+            "observation": "Post-address Storefront omission; matching checkout row remains FREE and total equals subtotal plus tax",
+            "originalDetail": {
+              "FIRSTORDERDISCOUNT-FP-2PACK": true,
+              "FREE-SHIPPING-FIRST-TIME": true
+            }
+          },
+          "id": "ko-1"
+        },
+        {
+          "assertion": "destinationCartAfterAddress:required_codes_applicable",
+          "pass": true,
+          "status": "PASS"
+        },
+        {
+          "assertion": "destinationCartAfterAddress:actual_destination_token_matches",
+          "pass": true,
+          "status": "PASS"
+        },
+        {
+          "assertion": "two_destination_reads_at_least_2500ms_apart",
+          "pass": true,
+          "status": "PASS"
+        },
+        {
+          "assertion": "checkout_no_address_validation_error",
+          "pass": true,
+          "status": "PASS",
+          "detail": []
+        },
+        {
+          "assertion": "addressVerified.ok",
+          "pass": false,
+          "status": "FAIL",
+          "detail": {
+            "note": "Not captured in historical harness; not inferred from a fill log"
+          }
+        },
+        {
+          "assertion": "checkout_items_count",
+          "pass": true,
+          "status": "PASS"
+        },
+        {
+          "assertion": "checkout_items_quantity_1",
+          "pass": true,
+          "status": "PASS"
+        },
+        {
+          "assertion": "checkout:47890355650612:line_price",
+          "pass": true,
+          "status": "PASS"
+        },
+        {
+          "assertion": "checkout:48079663792180:line_price",
+          "pass": true,
+          "status": "PASS"
+        },
+        {
+          "assertion": "checkout:50569884565556:line_price",
+          "pass": true,
+          "status": "PASS"
+        },
+        {
+          "assertion": "checkout:50569884565556:FREE_with_original",
+          "pass": true,
+          "status": "PASS"
+        },
+        {
+          "assertion": "checkout:48037798346804:line_price",
+          "pass": true,
+          "status": "PASS"
+        },
+        {
+          "assertion": "checkout:48037798346804:FREE_with_original",
+          "pass": true,
+          "status": "PASS"
+        },
+        {
+          "assertion": "checkout:48292386373684:line_price",
+          "pass": true,
+          "status": "PASS"
+        },
+        {
+          "assertion": "checkout:48292386373684:FREE_with_original",
+          "pass": true,
+          "status": "PASS"
+        },
+        {
+          "assertion": "checkout_no_merchandise_gift_charge",
+          "pass": true,
+          "status": "PASS"
+        },
+        {
+          "assertion": "checkout_subtotal_matches_catalog",
+          "pass": true,
+          "status": "PASS"
+        },
+        {
+          "assertion": "checkout_first_shipment_shipping",
+          "pass": true,
+          "status": "PASS",
+          "detail": {
+            "expected": 0,
+            "costSummary": "MISSING",
+            "method": "$0.00",
+            "source": "first-shipment method fallback"
+          }
+        },
+        {
+          "assertion": "checkout_total_arithmetic",
+          "pass": true,
+          "status": "PASS"
+        },
+        {
+          "assertion": "post_address_cart_total_matches_checkout",
+          "pass": true,
+          "status": "PASS"
+        },
+        {
+          "assertion": "summary_raw_slices_saved",
+          "pass": true,
+          "status": "PASS"
+        },
+        {
+          "assertion": "no_email_phone_payment_or_submit",
+          "pass": true,
+          "status": "PASS"
+        },
+        {
+          "assertion": "zero_checkout_click_submit_sensitive_input_attempts",
+          "pass": true,
+          "status": "PASS"
+        },
+        {
+          "assertion": "only_exact_test_address_filled",
+          "pass": true,
+          "status": "PASS"
+        },
+        {
+          "assertion": "only_US_ME_selected",
+          "pass": true,
+          "status": "PASS"
+        },
+        {
+          "assertion": "forbidden_host_allowed_0",
+          "pass": true,
+          "status": "PASS"
+        },
+        {
+          "assertion": "contact_payment_audit_empty",
+          "pass": true,
+          "status": "PASS"
+        },
+        {
+          "assertion": "frame_contact_payment_audits_empty",
+          "pass": true,
+          "status": "PASS"
+        },
+        {
+          "assertion": "checkout_operations_allowlisted",
+          "pass": true,
+          "status": "PASS"
+        },
+        {
+          "assertion": "screenshots_present",
+          "pass": false,
+          "status": "FAIL"
+        },
+        {
+          "assertion": "loaded_bundle_saved_and_sha256_verified",
+          "pass": false,
+          "status": "FAIL"
+        },
+        {
+          "assertion": "no_Storefront_errors",
+          "pass": true,
+          "status": "PASS",
+          "detail": []
+        },
+        {
+          "assertion": "only_order_summary_disclosure_clicks_allowed",
+          "pass": true,
+          "status": "PASS"
+        }
+      ],
+      "pass": false,
+      "reasons": [
+        "addressVerified.ok",
+        "screenshots_present",
+        "loaded_bundle_saved_and_sha256_verified"
+      ],
+      "warnings": [
+        "destinationCartAfterAddress:required_line_set_and_count",
+        "destinationCartAfterAddress:48079663792180:quantity_plan_price",
+        "destinationCartAfterAddress:50569884565556:quantity_plan_price",
+        "destinationCartAfterAddress:50569884565556:list_price",
+        "destinationCartAfterAddress:lip_30_fully_discounted",
+        "destinationCartAfterAddress:intended_codes_present"
+      ]
+    },
+    {
+      "case": "other_missing",
+      "page": "eg41-bof",
+      "target": "2s",
+      "stages": {
+        "destinationCart": {
+          "count": 5,
+          "variants": [
+            "47890355650612",
+            "48037798346804",
+            "48079663792180",
+            "48292386373684",
+            "50569884565556"
+          ],
+          "gifts": {
+            "48037798346804": "$0.00",
+            "48292386373684": "$0.00",
+            "50569884565556": "$0.00"
+          }
+        },
+        "destinationCartLater": {
+          "count": 5,
+          "variants": [
+            "47890355650612",
+            "48037798346804",
+            "48079663792180",
+            "48292386373684",
+            "50569884565556"
+          ],
+          "gifts": {
+            "48037798346804": "$0.00",
+            "48292386373684": "$0.00",
+            "50569884565556": "$0.00"
+          }
+        },
+        "destinationCartAfterAddress": {
+          "count": 2,
+          "variants": [
+            "47890355650612",
+            "48292386373684"
+          ],
+          "gifts": {
+            "48292386373684": "$0.00"
+          }
+        }
+      },
+      "discountCodes": {
+        "destinationCart": {
+          "FIRSTORDERDISCOUNT-FP-2PACK": true,
+          "FIRSTORDERDISCOUNT-60DAY": false,
+          "FREE-SHIPPING-FIRST-TIME": true
+        },
+        "destinationCartLater": {
+          "FIRSTORDERDISCOUNT-FP-2PACK": true,
+          "FIRSTORDERDISCOUNT-60DAY": false,
+          "FREE-SHIPPING-FIRST-TIME": true
+        },
+        "destinationCartAfterAddress": {
+          "FIRSTORDERDISCOUNT-FP-2PACK": true,
+          "FREE-SHIPPING-FIRST-TIME": true
+        }
+      },
+      "giftDisplay": "Mystery Gift - Free: $5.00 -> FREE; Tighten & Lift Neck Cream - Free Gift: $39.99 -> FREE; Plumping Lip Gloss Gift - Free Gift: $30.00 -> FREE",
+      "subtotal": "$39.98",
+      "shipping": "$0.00",
+      "shippingSource": "first-shipment method fallback",
+      "estimatedTaxes": "$2.20",
+      "total": "$42.18",
+      "checks": [
+        {
+          "assertion": "harness_completed",
+          "pass": true,
+          "status": "PASS"
+        },
+        {
+          "assertion": "registry_matches_run_source",
+          "pass": true,
+          "status": "PASS"
+        },
+        {
+          "assertion": "staging_offer_cache_busted",
+          "pass": true,
+          "status": "PASS"
+        },
+        {
+          "assertion": "valid_buybox_device",
+          "pass": true,
+          "status": "PASS"
+        },
+        {
+          "assertion": "cart_settled_after_quiz_or_absent_quiz",
+          "pass": true,
+          "status": "PASS"
+        },
+        {
+          "assertion": "target_settled",
+          "pass": true,
+          "status": "PASS"
+        },
+        {
+          "assertion": "destinationCart:query_succeeded",
+          "pass": true,
+          "status": "PASS"
+        },
+        {
+          "assertion": "destinationCart:required_line_set_and_count",
+          "pass": true,
+          "status": "PASS",
+          "detail": {
+            "expectedRequired": [
+              "47890355650612",
+              "48037798346804",
+              "48079663792180",
+              "48292386373684",
+              "50569884565556"
+            ],
+            "optional": [],
+            "observed": [
+              "47890355650612",
+              "48037798346804",
+              "48079663792180",
+              "48292386373684",
+              "50569884565556"
+            ]
+          }
+        },
+        {
+          "assertion": "destinationCart:47890355650612:quantity_plan_price",
+          "pass": true,
+          "status": "PASS"
+        },
+        {
+          "assertion": "destinationCart:48079663792180:quantity_plan_price",
+          "pass": true,
+          "status": "PASS"
+        },
+        {
+          "assertion": "destinationCart:50569884565556:quantity_plan_price",
+          "pass": true,
+          "status": "PASS"
+        },
+        {
+          "assertion": "destinationCart:50569884565556:list_price",
+          "pass": true,
+          "status": "PASS"
+        },
+        {
+          "assertion": "destinationCart:48037798346804:quantity_plan_price",
+          "pass": true,
+          "status": "PASS"
+        },
+        {
+          "assertion": "destinationCart:48037798346804:list_price",
+          "pass": true,
+          "status": "PASS"
+        },
+        {
+          "assertion": "destinationCart:48292386373684:quantity_plan_price",
+          "pass": true,
+          "status": "PASS"
+        },
+        {
+          "assertion": "destinationCart:48292386373684:list_price",
+          "pass": true,
+          "status": "PASS"
+        },
+        {
+          "assertion": "destinationCart:lip_30_fully_discounted",
+          "pass": true,
+          "status": "PASS"
+        },
+        {
+          "assertion": "destinationCart:cart_subtotal",
+          "pass": true,
+          "status": "PASS"
+        },
+        {
+          "assertion": "destinationCart:intended_codes_present",
+          "pass": true,
+          "status": "PASS",
+          "detail": {
+            "FIRSTORDERDISCOUNT-FP-2PACK": true,
+            "FIRSTORDERDISCOUNT-60DAY": false,
+            "FREE-SHIPPING-FIRST-TIME": true
+          }
+        },
+        {
+          "assertion": "destinationCart:required_codes_applicable",
+          "pass": true,
+          "status": "PASS"
+        },
+        {
+          "assertion": "destinationCart:actual_destination_token_matches",
+          "pass": true,
+          "status": "PASS"
+        },
+        {
+          "assertion": "destinationCartLater:query_succeeded",
+          "pass": true,
+          "status": "PASS"
+        },
+        {
+          "assertion": "destinationCartLater:required_line_set_and_count",
+          "pass": true,
+          "status": "PASS",
+          "detail": {
+            "expectedRequired": [
+              "47890355650612",
+              "48037798346804",
+              "48079663792180",
+              "48292386373684",
+              "50569884565556"
+            ],
+            "optional": [],
+            "observed": [
+              "47890355650612",
+              "48037798346804",
+              "48079663792180",
+              "48292386373684",
+              "50569884565556"
+            ]
+          }
+        },
+        {
+          "assertion": "destinationCartLater:47890355650612:quantity_plan_price",
+          "pass": true,
+          "status": "PASS"
+        },
+        {
+          "assertion": "destinationCartLater:48079663792180:quantity_plan_price",
+          "pass": true,
+          "status": "PASS"
+        },
+        {
+          "assertion": "destinationCartLater:50569884565556:quantity_plan_price",
+          "pass": true,
+          "status": "PASS"
+        },
+        {
+          "assertion": "destinationCartLater:50569884565556:list_price",
+          "pass": true,
+          "status": "PASS"
+        },
+        {
+          "assertion": "destinationCartLater:48037798346804:quantity_plan_price",
+          "pass": true,
+          "status": "PASS"
+        },
+        {
+          "assertion": "destinationCartLater:48037798346804:list_price",
+          "pass": true,
+          "status": "PASS"
+        },
+        {
+          "assertion": "destinationCartLater:48292386373684:quantity_plan_price",
+          "pass": true,
+          "status": "PASS"
+        },
+        {
+          "assertion": "destinationCartLater:48292386373684:list_price",
+          "pass": true,
+          "status": "PASS"
+        },
+        {
+          "assertion": "destinationCartLater:lip_30_fully_discounted",
+          "pass": true,
+          "status": "PASS"
+        },
+        {
+          "assertion": "destinationCartLater:cart_subtotal",
+          "pass": true,
+          "status": "PASS"
+        },
+        {
+          "assertion": "destinationCartLater:intended_codes_present",
+          "pass": true,
+          "status": "PASS",
+          "detail": {
+            "FIRSTORDERDISCOUNT-FP-2PACK": true,
+            "FIRSTORDERDISCOUNT-60DAY": false,
+            "FREE-SHIPPING-FIRST-TIME": true
+          }
+        },
+        {
+          "assertion": "destinationCartLater:required_codes_applicable",
+          "pass": true,
+          "status": "PASS"
+        },
+        {
+          "assertion": "destinationCartLater:actual_destination_token_matches",
+          "pass": true,
+          "status": "PASS"
+        },
+        {
+          "assertion": "destinationCartAfterAddress:query_succeeded",
+          "pass": true,
+          "status": "PASS"
+        },
+        {
+          "assertion": "destinationCartAfterAddress:required_line_set_and_count",
+          "pass": false,
+          "status": "FAIL",
+          "detail": {
+            "expectedRequired": [
+              "47890355650612",
+              "48037798346804",
+              "48079663792180",
+              "48292386373684",
+              "50569884565556"
+            ],
+            "optional": [],
+            "observed": [
+              "47890355650612",
+              "48292386373684"
+            ]
+          }
+        },
+        {
+          "assertion": "destinationCartAfterAddress:47890355650612:quantity_plan_price",
+          "pass": true,
+          "status": "PASS"
+        },
+        {
+          "assertion": "destinationCartAfterAddress:48079663792180:quantity_plan_price",
+          "pass": false,
+          "status": "WARN",
+          "id": "ko-1",
+          "detail": {
+            "observation": "Post-address Storefront omission; matching checkout row remains FREE and total equals subtotal plus tax",
+            "originalDetail": null
+          }
+        },
+        {
+          "assertion": "destinationCartAfterAddress:50569884565556:quantity_plan_price",
+          "pass": false,
+          "status": "WARN",
+          "id": "ko-1",
+          "detail": {
+            "observation": "Post-address Storefront omission; matching checkout row remains FREE and total equals subtotal plus tax",
+            "originalDetail": null
+          }
+        },
+        {
+          "assertion": "destinationCartAfterAddress:50569884565556:list_price",
+          "pass": false,
+          "status": "WARN",
+          "id": "ko-1",
+          "detail": {
+            "observation": "Post-address Storefront omission; matching checkout row remains FREE and total equals subtotal plus tax",
+            "originalDetail": null
+          }
+        },
+        {
+          "assertion": "destinationCartAfterAddress:48037798346804:quantity_plan_price",
+          "pass": false,
+          "status": "FAIL"
+        },
+        {
+          "assertion": "destinationCartAfterAddress:48037798346804:list_price",
+          "pass": false,
+          "status": "FAIL"
+        },
+        {
+          "assertion": "destinationCartAfterAddress:48292386373684:quantity_plan_price",
+          "pass": true,
+          "status": "PASS"
+        },
+        {
+          "assertion": "destinationCartAfterAddress:48292386373684:list_price",
+          "pass": true,
+          "status": "PASS"
+        },
+        {
+          "assertion": "destinationCartAfterAddress:lip_30_fully_discounted",
+          "pass": false,
+          "status": "WARN",
+          "id": "ko-1",
+          "detail": {
+            "observation": "Post-address Storefront omission; matching checkout row remains FREE and total equals subtotal plus tax",
+            "originalDetail": null
+          }
+        },
+        {
+          "assertion": "destinationCartAfterAddress:cart_subtotal",
+          "pass": true,
+          "status": "PASS"
+        },
+        {
+          "assertion": "destinationCartAfterAddress:intended_codes_present",
+          "pass": false,
+          "status": "WARN",
+          "detail": {
+            "observation": "Post-address Storefront omission; matching checkout row remains FREE and total equals subtotal plus tax",
+            "originalDetail": {
+              "FIRSTORDERDISCOUNT-FP-2PACK": true,
+              "FREE-SHIPPING-FIRST-TIME": true
+            }
+          },
+          "id": "ko-1"
+        },
+        {
+          "assertion": "destinationCartAfterAddress:required_codes_applicable",
+          "pass": true,
+          "status": "PASS"
+        },
+        {
+          "assertion": "destinationCartAfterAddress:actual_destination_token_matches",
+          "pass": true,
+          "status": "PASS"
+        },
+        {
+          "assertion": "two_destination_reads_at_least_2500ms_apart",
+          "pass": true,
+          "status": "PASS"
+        },
+        {
+          "assertion": "checkout_no_address_validation_error",
+          "pass": true,
+          "status": "PASS",
+          "detail": []
+        },
+        {
+          "assertion": "addressVerified.ok",
+          "pass": false,
+          "status": "FAIL",
+          "detail": {
+            "note": "Not captured in historical harness; not inferred from a fill log"
+          }
+        },
+        {
+          "assertion": "checkout_items_count",
+          "pass": true,
+          "status": "PASS"
+        },
+        {
+          "assertion": "checkout_items_quantity_1",
+          "pass": true,
+          "status": "PASS"
+        },
+        {
+          "assertion": "checkout:47890355650612:line_price",
+          "pass": true,
+          "status": "PASS"
+        },
+        {
+          "assertion": "checkout:48079663792180:line_price",
+          "pass": true,
+          "status": "PASS"
+        },
+        {
+          "assertion": "checkout:50569884565556:line_price",
+          "pass": true,
+          "status": "PASS"
+        },
+        {
+          "assertion": "checkout:50569884565556:FREE_with_original",
+          "pass": true,
+          "status": "PASS"
+        },
+        {
+          "assertion": "checkout:48037798346804:line_price",
+          "pass": true,
+          "status": "PASS"
+        },
+        {
+          "assertion": "checkout:48037798346804:FREE_with_original",
+          "pass": true,
+          "status": "PASS"
+        },
+        {
+          "assertion": "checkout:48292386373684:line_price",
+          "pass": true,
+          "status": "PASS"
+        },
+        {
+          "assertion": "checkout:48292386373684:FREE_with_original",
+          "pass": true,
+          "status": "PASS"
+        },
+        {
+          "assertion": "checkout_no_merchandise_gift_charge",
+          "pass": true,
+          "status": "PASS"
+        },
+        {
+          "assertion": "checkout_subtotal_matches_catalog",
+          "pass": true,
+          "status": "PASS"
+        },
+        {
+          "assertion": "checkout_first_shipment_shipping",
+          "pass": true,
+          "status": "PASS",
+          "detail": {
+            "expected": 0,
+            "costSummary": "MISSING",
+            "method": "$0.00",
+            "source": "first-shipment method fallback"
+          }
+        },
+        {
+          "assertion": "checkout_total_arithmetic",
+          "pass": true,
+          "status": "PASS"
+        },
+        {
+          "assertion": "post_address_cart_total_matches_checkout",
+          "pass": true,
+          "status": "PASS"
+        },
+        {
+          "assertion": "summary_raw_slices_saved",
+          "pass": true,
+          "status": "PASS"
+        },
+        {
+          "assertion": "no_email_phone_payment_or_submit",
+          "pass": true,
+          "status": "PASS"
+        },
+        {
+          "assertion": "zero_checkout_click_submit_sensitive_input_attempts",
+          "pass": true,
+          "status": "PASS"
+        },
+        {
+          "assertion": "only_exact_test_address_filled",
+          "pass": true,
+          "status": "PASS"
+        },
+        {
+          "assertion": "only_US_ME_selected",
+          "pass": true,
+          "status": "PASS"
+        },
+        {
+          "assertion": "forbidden_host_allowed_0",
+          "pass": true,
+          "status": "PASS"
+        },
+        {
+          "assertion": "contact_payment_audit_empty",
+          "pass": true,
+          "status": "PASS"
+        },
+        {
+          "assertion": "frame_contact_payment_audits_empty",
+          "pass": true,
+          "status": "PASS"
+        },
+        {
+          "assertion": "checkout_operations_allowlisted",
+          "pass": true,
+          "status": "PASS"
+        },
+        {
+          "assertion": "screenshots_present",
+          "pass": false,
+          "status": "FAIL"
+        },
+        {
+          "assertion": "loaded_bundle_saved_and_sha256_verified",
+          "pass": false,
+          "status": "FAIL"
+        },
+        {
+          "assertion": "no_Storefront_errors",
+          "pass": true,
+          "status": "PASS",
+          "detail": []
+        },
+        {
+          "assertion": "only_order_summary_disclosure_clicks_allowed",
+          "pass": true,
+          "status": "PASS"
+        }
+      ],
+      "pass": false,
+      "reasons": [
+        "destinationCartAfterAddress:required_line_set_and_count",
+        "destinationCartAfterAddress:48037798346804:quantity_plan_price",
+        "destinationCartAfterAddress:48037798346804:list_price",
+        "addressVerified.ok",
+        "screenshots_present",
+        "loaded_bundle_saved_and_sha256_verified"
+      ],
+      "warnings": [
+        "destinationCartAfterAddress:48079663792180:quantity_plan_price",
+        "destinationCartAfterAddress:50569884565556:quantity_plan_price",
+        "destinationCartAfterAddress:50569884565556:list_price",
+        "destinationCartAfterAddress:lip_30_fully_discounted",
+        "destinationCartAfterAddress:intended_codes_present"
+      ]
+    },
+    {
+      "case": "summary_absent",
+      "page": "eg41-bof",
+      "target": "2s",
+      "stages": {
+        "destinationCart": {
+          "count": 5,
+          "variants": [
+            "47890355650612",
+            "48037798346804",
+            "48079663792180",
+            "48292386373684",
+            "50569884565556"
+          ],
+          "gifts": {
+            "48037798346804": "$0.00",
+            "48292386373684": "$0.00",
+            "50569884565556": "$0.00"
+          }
+        },
+        "destinationCartLater": {
+          "count": 5,
+          "variants": [
+            "47890355650612",
+            "48037798346804",
+            "48079663792180",
+            "48292386373684",
+            "50569884565556"
+          ],
+          "gifts": {
+            "48037798346804": "$0.00",
+            "48292386373684": "$0.00",
+            "50569884565556": "$0.00"
+          }
+        },
+        "destinationCartAfterAddress": {
+          "count": 3,
+          "variants": [
+            "47890355650612",
+            "48037798346804",
+            "48292386373684"
+          ],
+          "gifts": {
+            "48037798346804": "$0.00",
+            "48292386373684": "$0.00"
+          }
+        }
+      },
+      "discountCodes": {
+        "destinationCart": {
+          "FIRSTORDERDISCOUNT-FP-2PACK": true,
+          "FIRSTORDERDISCOUNT-60DAY": false,
+          "FREE-SHIPPING-FIRST-TIME": true
+        },
+        "destinationCartLater": {
+          "FIRSTORDERDISCOUNT-FP-2PACK": true,
+          "FIRSTORDERDISCOUNT-60DAY": false,
+          "FREE-SHIPPING-FIRST-TIME": true
+        },
+        "destinationCartAfterAddress": {
+          "FIRSTORDERDISCOUNT-FP-2PACK": true,
+          "FREE-SHIPPING-FIRST-TIME": true
+        }
+      },
+      "giftDisplay": "none",
+      "subtotal": "MISSING",
+      "shipping": "$0.00",
+      "shippingSource": "first-shipment method fallback",
+      "estimatedTaxes": "MISSING",
+      "total": "MISSING",
+      "checks": [
+        {
+          "assertion": "harness_completed",
+          "pass": true,
+          "status": "PASS"
+        },
+        {
+          "assertion": "registry_matches_run_source",
+          "pass": true,
+          "status": "PASS"
+        },
+        {
+          "assertion": "staging_offer_cache_busted",
+          "pass": true,
+          "status": "PASS"
+        },
+        {
+          "assertion": "valid_buybox_device",
+          "pass": true,
+          "status": "PASS"
+        },
+        {
+          "assertion": "cart_settled_after_quiz_or_absent_quiz",
+          "pass": true,
+          "status": "PASS"
+        },
+        {
+          "assertion": "target_settled",
+          "pass": true,
+          "status": "PASS"
+        },
+        {
+          "assertion": "destinationCart:query_succeeded",
+          "pass": true,
+          "status": "PASS"
+        },
+        {
+          "assertion": "destinationCart:required_line_set_and_count",
+          "pass": true,
+          "status": "PASS",
+          "detail": {
+            "expectedRequired": [
+              "47890355650612",
+              "48037798346804",
+              "48079663792180",
+              "48292386373684",
+              "50569884565556"
+            ],
+            "optional": [],
+            "observed": [
+              "47890355650612",
+              "48037798346804",
+              "48079663792180",
+              "48292386373684",
+              "50569884565556"
+            ]
+          }
+        },
+        {
+          "assertion": "destinationCart:47890355650612:quantity_plan_price",
+          "pass": true,
+          "status": "PASS"
+        },
+        {
+          "assertion": "destinationCart:48079663792180:quantity_plan_price",
+          "pass": true,
+          "status": "PASS"
+        },
+        {
+          "assertion": "destinationCart:50569884565556:quantity_plan_price",
+          "pass": true,
+          "status": "PASS"
+        },
+        {
+          "assertion": "destinationCart:50569884565556:list_price",
+          "pass": true,
+          "status": "PASS"
+        },
+        {
+          "assertion": "destinationCart:48037798346804:quantity_plan_price",
+          "pass": true,
+          "status": "PASS"
+        },
+        {
+          "assertion": "destinationCart:48037798346804:list_price",
+          "pass": true,
+          "status": "PASS"
+        },
+        {
+          "assertion": "destinationCart:48292386373684:quantity_plan_price",
+          "pass": true,
+          "status": "PASS"
+        },
+        {
+          "assertion": "destinationCart:48292386373684:list_price",
+          "pass": true,
+          "status": "PASS"
+        },
+        {
+          "assertion": "destinationCart:lip_30_fully_discounted",
+          "pass": true,
+          "status": "PASS"
+        },
+        {
+          "assertion": "destinationCart:cart_subtotal",
+          "pass": true,
+          "status": "PASS"
+        },
+        {
+          "assertion": "destinationCart:intended_codes_present",
+          "pass": true,
+          "status": "PASS",
+          "detail": {
+            "FIRSTORDERDISCOUNT-FP-2PACK": true,
+            "FIRSTORDERDISCOUNT-60DAY": false,
+            "FREE-SHIPPING-FIRST-TIME": true
+          }
+        },
+        {
+          "assertion": "destinationCart:required_codes_applicable",
+          "pass": true,
+          "status": "PASS"
+        },
+        {
+          "assertion": "destinationCart:actual_destination_token_matches",
+          "pass": true,
+          "status": "PASS"
+        },
+        {
+          "assertion": "destinationCartLater:query_succeeded",
+          "pass": true,
+          "status": "PASS"
+        },
+        {
+          "assertion": "destinationCartLater:required_line_set_and_count",
+          "pass": true,
+          "status": "PASS",
+          "detail": {
+            "expectedRequired": [
+              "47890355650612",
+              "48037798346804",
+              "48079663792180",
+              "48292386373684",
+              "50569884565556"
+            ],
+            "optional": [],
+            "observed": [
+              "47890355650612",
+              "48037798346804",
+              "48079663792180",
+              "48292386373684",
+              "50569884565556"
+            ]
+          }
+        },
+        {
+          "assertion": "destinationCartLater:47890355650612:quantity_plan_price",
+          "pass": true,
+          "status": "PASS"
+        },
+        {
+          "assertion": "destinationCartLater:48079663792180:quantity_plan_price",
+          "pass": true,
+          "status": "PASS"
+        },
+        {
+          "assertion": "destinationCartLater:50569884565556:quantity_plan_price",
+          "pass": true,
+          "status": "PASS"
+        },
+        {
+          "assertion": "destinationCartLater:50569884565556:list_price",
+          "pass": true,
+          "status": "PASS"
+        },
+        {
+          "assertion": "destinationCartLater:48037798346804:quantity_plan_price",
+          "pass": true,
+          "status": "PASS"
+        },
+        {
+          "assertion": "destinationCartLater:48037798346804:list_price",
+          "pass": true,
+          "status": "PASS"
+        },
+        {
+          "assertion": "destinationCartLater:48292386373684:quantity_plan_price",
+          "pass": true,
+          "status": "PASS"
+        },
+        {
+          "assertion": "destinationCartLater:48292386373684:list_price",
+          "pass": true,
+          "status": "PASS"
+        },
+        {
+          "assertion": "destinationCartLater:lip_30_fully_discounted",
+          "pass": true,
+          "status": "PASS"
+        },
+        {
+          "assertion": "destinationCartLater:cart_subtotal",
+          "pass": true,
+          "status": "PASS"
+        },
+        {
+          "assertion": "destinationCartLater:intended_codes_present",
+          "pass": true,
+          "status": "PASS",
+          "detail": {
+            "FIRSTORDERDISCOUNT-FP-2PACK": true,
+            "FIRSTORDERDISCOUNT-60DAY": false,
+            "FREE-SHIPPING-FIRST-TIME": true
+          }
+        },
+        {
+          "assertion": "destinationCartLater:required_codes_applicable",
+          "pass": true,
+          "status": "PASS"
+        },
+        {
+          "assertion": "destinationCartLater:actual_destination_token_matches",
+          "pass": true,
+          "status": "PASS"
+        },
+        {
+          "assertion": "destinationCartAfterAddress:query_succeeded",
+          "pass": true,
+          "status": "PASS"
+        },
+        {
+          "assertion": "destinationCartAfterAddress:required_line_set_and_count",
+          "pass": false,
+          "status": "FAIL",
+          "detail": {
+            "expectedRequired": [
+              "47890355650612",
+              "48037798346804",
+              "48079663792180",
+              "48292386373684",
+              "50569884565556"
+            ],
+            "optional": [],
+            "observed": [
+              "47890355650612",
+              "48037798346804",
+              "48292386373684"
+            ]
+          }
+        },
+        {
+          "assertion": "destinationCartAfterAddress:47890355650612:quantity_plan_price",
+          "pass": true,
+          "status": "PASS"
+        },
+        {
+          "assertion": "destinationCartAfterAddress:48079663792180:quantity_plan_price",
+          "pass": false,
+          "status": "FAIL"
+        },
+        {
+          "assertion": "destinationCartAfterAddress:50569884565556:quantity_plan_price",
+          "pass": false,
+          "status": "FAIL"
+        },
+        {
+          "assertion": "destinationCartAfterAddress:50569884565556:list_price",
+          "pass": false,
+          "status": "FAIL"
+        },
+        {
+          "assertion": "destinationCartAfterAddress:48037798346804:quantity_plan_price",
+          "pass": true,
+          "status": "PASS"
+        },
+        {
+          "assertion": "destinationCartAfterAddress:48037798346804:list_price",
+          "pass": true,
+          "status": "PASS"
+        },
+        {
+          "assertion": "destinationCartAfterAddress:48292386373684:quantity_plan_price",
+          "pass": true,
+          "status": "PASS"
+        },
+        {
+          "assertion": "destinationCartAfterAddress:48292386373684:list_price",
+          "pass": true,
+          "status": "PASS"
+        },
+        {
+          "assertion": "destinationCartAfterAddress:lip_30_fully_discounted",
+          "pass": false,
+          "status": "FAIL"
+        },
+        {
+          "assertion": "destinationCartAfterAddress:cart_subtotal",
+          "pass": true,
+          "status": "PASS"
+        },
+        {
+          "assertion": "destinationCartAfterAddress:intended_codes_present",
+          "pass": false,
+          "status": "FAIL",
+          "detail": {
+            "FIRSTORDERDISCOUNT-FP-2PACK": true,
+            "FREE-SHIPPING-FIRST-TIME": true
+          }
+        },
+        {
+          "assertion": "destinationCartAfterAddress:required_codes_applicable",
+          "pass": true,
+          "status": "PASS"
+        },
+        {
+          "assertion": "destinationCartAfterAddress:actual_destination_token_matches",
+          "pass": true,
+          "status": "PASS"
+        },
+        {
+          "assertion": "two_destination_reads_at_least_2500ms_apart",
+          "pass": true,
+          "status": "PASS"
+        },
+        {
+          "assertion": "checkout_no_address_validation_error",
+          "pass": true,
+          "status": "PASS",
+          "detail": []
+        },
+        {
+          "assertion": "addressVerified.ok",
+          "pass": false,
+          "status": "FAIL",
+          "detail": {
+            "note": "Not captured in historical harness; not inferred from a fill log"
+          }
+        },
+        {
+          "assertion": "checkout_items_count",
+          "pass": false,
+          "status": "FAIL"
+        },
+        {
+          "assertion": "checkout_items_quantity_1",
+          "pass": false,
+          "status": "FAIL"
+        },
+        {
+          "assertion": "checkout:47890355650612:line_price",
+          "pass": false,
+          "status": "FAIL"
+        },
+        {
+          "assertion": "checkout:48079663792180:line_price",
+          "pass": false,
+          "status": "FAIL"
+        },
+        {
+          "assertion": "checkout:50569884565556:line_price",
+          "pass": false,
+          "status": "FAIL"
+        },
+        {
+          "assertion": "checkout:50569884565556:FREE_with_original",
+          "pass": false,
+          "status": "FAIL"
+        },
+        {
+          "assertion": "checkout:48037798346804:line_price",
+          "pass": false,
+          "status": "FAIL"
+        },
+        {
+          "assertion": "checkout:48037798346804:FREE_with_original",
+          "pass": false,
+          "status": "FAIL"
+        },
+        {
+          "assertion": "checkout:48292386373684:line_price",
+          "pass": false,
+          "status": "FAIL"
+        },
+        {
+          "assertion": "checkout:48292386373684:FREE_with_original",
+          "pass": false,
+          "status": "FAIL"
+        },
+        {
+          "assertion": "checkout_no_merchandise_gift_charge",
+          "pass": true,
+          "status": "PASS"
+        },
+        {
+          "assertion": "checkout_subtotal_matches_catalog",
+          "pass": false,
+          "status": "FAIL"
+        },
+        {
+          "assertion": "checkout_first_shipment_shipping",
+          "pass": true,
+          "status": "PASS",
+          "detail": {
+            "expected": 0,
+            "costSummary": "MISSING",
+            "method": "$0.00",
+            "source": "first-shipment method fallback"
+          }
+        },
+        {
+          "assertion": "checkout_total_arithmetic",
+          "pass": false,
+          "status": "FAIL"
+        },
+        {
+          "assertion": "post_address_cart_total_matches_checkout",
+          "pass": false,
+          "status": "FAIL"
+        },
+        {
+          "assertion": "summary_raw_slices_saved",
+          "pass": false,
+          "status": "FAIL"
+        },
+        {
+          "assertion": "no_email_phone_payment_or_submit",
+          "pass": true,
+          "status": "PASS"
+        },
+        {
+          "assertion": "zero_checkout_click_submit_sensitive_input_attempts",
+          "pass": true,
+          "status": "PASS"
+        },
+        {
+          "assertion": "only_exact_test_address_filled",
+          "pass": true,
+          "status": "PASS"
+        },
+        {
+          "assertion": "only_US_ME_selected",
+          "pass": true,
+          "status": "PASS"
+        },
+        {
+          "assertion": "forbidden_host_allowed_0",
+          "pass": true,
+          "status": "PASS"
+        },
+        {
+          "assertion": "contact_payment_audit_empty",
+          "pass": true,
+          "status": "PASS"
+        },
+        {
+          "assertion": "frame_contact_payment_audits_empty",
+          "pass": true,
+          "status": "PASS"
+        },
+        {
+          "assertion": "checkout_operations_allowlisted",
+          "pass": true,
+          "status": "PASS"
+        },
+        {
+          "assertion": "screenshots_present",
+          "pass": false,
+          "status": "FAIL"
+        },
+        {
+          "assertion": "loaded_bundle_saved_and_sha256_verified",
+          "pass": false,
+          "status": "FAIL"
+        },
+        {
+          "assertion": "no_Storefront_errors",
+          "pass": true,
+          "status": "PASS",
+          "detail": []
+        },
+        {
+          "assertion": "only_order_summary_disclosure_clicks_allowed",
+          "pass": true,
+          "status": "PASS"
+        }
+      ],
+      "pass": false,
+      "reasons": [
+        "destinationCartAfterAddress:required_line_set_and_count",
+        "destinationCartAfterAddress:48079663792180:quantity_plan_price",
+        "destinationCartAfterAddress:50569884565556:quantity_plan_price",
+        "destinationCartAfterAddress:50569884565556:list_price",
+        "destinationCartAfterAddress:lip_30_fully_discounted",
+        "destinationCartAfterAddress:intended_codes_present",
+        "addressVerified.ok",
+        "checkout_items_count",
+        "checkout_items_quantity_1",
+        "checkout:47890355650612:line_price",
+        "checkout:48079663792180:line_price",
+        "checkout:50569884565556:line_price",
+        "checkout:50569884565556:FREE_with_original",
+        "checkout:48037798346804:line_price",
+        "checkout:48037798346804:FREE_with_original",
+        "checkout:48292386373684:line_price",
+        "checkout:48292386373684:FREE_with_original",
+        "checkout_subtotal_matches_catalog",
+        "checkout_total_arithmetic",
+        "post_address_cart_total_matches_checkout",
+        "summary_raw_slices_saved",
+        "screenshots_present",
+        "loaded_bundle_saved_and_sha256_verified"
+      ],
+      "warnings": []
+    }
+  ],
+  "counts": {
+    "checkoutSessions": 4,
+    "uniqueCartsCreated": 1,
+    "retries": 0,
+    "checkoutClickSubmitAttempts": 0,
+    "sensitiveInputAttempts": 0,
+    "forbiddenHostAllowed": 0,
+    "allowedOrderSummaryDisclosureClicks": 0
+  },
+  "allPassed": false,
+  "assertionCounts": {
+    "PASS": 273,
+    "WARN": 13,
+    "FAIL": 42
+  }
+}

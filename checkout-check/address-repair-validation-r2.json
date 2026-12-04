@@ -1,0 +1,26 @@
+{
+  "passed": true,
+  "scope": "Actual verification and fill code evaluated with offline form mocks; no browser/network",
+  "repaired": {
+    "ok": true,
+    "observed": {
+      "countryCode": "US",
+      "zone": "ME",
+      "address1": "100 Example Ave",
+      "city": "Gray",
+      "postalCode": "04039"
+    },
+    "repairs": 1
+  },
+  "persistentMismatch": {
+    "ok": false,
+    "observed": {
+      "countryCode": "US",
+      "zone": "CA",
+      "address1": "100 Example Ave",
+      "city": "Gray",
+      "postalCode": "04039"
+    },
+    "repairs": 3
+  }
+}

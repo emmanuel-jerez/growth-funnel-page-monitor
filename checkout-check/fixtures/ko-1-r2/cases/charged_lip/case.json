@@ -1,0 +1,4414 @@
+{
+  "caseId": "charged_lip",
+  "test": {
+    "id": "G-bof-2s",
+    "slug": "eg41-bof",
+    "target": "2s",
+    "task": "G",
+    "box": 1
+  },
+  "startedAt": "2026-09-30T00:04:03.848Z",
+  "registry": {
+    "version": "2026-09-29.4",
+    "updatedAt": "2026-09-29"
+  },
+  "pageUrl": "https://beauty-co-funnels.webflow.io/offers/eg41-bof?nc=1790726643848",
+  "expected": [
+    {
+      "key": "1-jar",
+      "name": "Instant Lift Eye Gel - 1 Pack",
+      "servings": 1,
+      "badge": "20% OFF",
+      "mode": "subscription",
+      "firstOrderPrice": 23.99,
+      "renewalPrice": 29.99,
+      "oneTimePrice": 29.99,
+      "comparePrice": 29.99,
+      "percentOffVsCompare": 20,
+      "perUnit": {
+        "firstOrder": 23.99,
+        "renewal": 29.99,
+        "oneTime": 29.99
+      },
+      "sellingPlanId": "3790078004",
+      "variantId": "47890348998708",
+      "gifts": []
+    },
+    {
+      "key": "2-jars",
+      "name": "Instant Lift Eye Gel - 2 Pack",
+      "servings": 2,
+      "badge": "MOST POPULAR",
+      "mode": "subscription",
+      "firstOrderPrice": 39.98,
+      "renewalPrice": 59.98,
+      "oneTimePrice": 55.98,
+      "comparePrice": 59.98,
+      "percentOffVsCompare": 33,
+      "perUnit": {
+        "firstOrder": 19.99,
+        "renewal": 29.99,
+        "oneTime": 27.99
+      },
+      "sellingPlanId": "3790110772",
+      "variantId": "47890355650612",
+      "gifts": []
+    },
+    {
+      "key": "3-jars",
+      "name": "Instant Lift Eye Gel - 3 Pack",
+      "servings": 3,
+      "badge": "BEST DEAL",
+      "mode": "subscription",
+      "firstOrderPrice": 50.97,
+      "renewalPrice": 89.97,
+      "oneTimePrice": 77.97,
+      "comparePrice": 89.97,
+      "percentOffVsCompare": 43,
+      "perUnit": {
+        "firstOrder": 16.99,
+        "renewal": 29.99,
+        "oneTime": 25.99
+      },
+      "sellingPlanId": "3790143540",
+      "variantId": "47890355814452",
+      "gifts": []
+    }
+  ],
+  "steps": [
+    {
+      "at": "2026-09-30T00:04:28.160Z",
+      "ms": 24312,
+      "type": "read-only destination/cart query",
+      "id": "gid://shopify/Cart/mockCart0001?key=mockKey0002"
+    },
+    {
+      "at": "2026-09-30T00:04:28.160Z",
+      "ms": 24312,
+      "type": "settled",
+      "code": "3s",
+      "state": {
+        "cartId": "gid://shopify/Cart/mockCart0001?key=mockKey0002",
+        "checkoutUrl": "https://shop.beautyco.example/cart/c/mockCart0001?key=Lan6R-FVWn3hiCbWKoK7cUddx4M_SyAPQy43Hve5qQHR77rjrVCoI5_09lJE1xONwwaOylI0fRw3wilMfLSoCKIuQ-HrcHl84UyNIjfhqPMCVTYiiBtYjHw6hukDfq-TMTCV-voQhVN4ap2W5Z-O9A%3D%3D&_s=mockParam0003&_y=mockParam0004&nc=1790726643848",
+        "packageType": "3-jars",
+        "purchaseMode": "subscription",
+        "timestamp": 1790726667065
+      },
+      "cart": {
+        "data": {
+          "cart": {
+            "id": "gid://shopify/Cart/mockCart0001?key=mockKey0002",
+            "discountCodes": [
+              {
+                "code": "FIRSTORDERDISCOUNT-FP-3PACK",
+                "applicable": true
+              },
+              {
+                "code": "FIRSTORDERDISCOUNT-60DAY",
+                "applicable": false
+              },
+              {
+                "code": "FREE-SHIPPING-FIRST-TIME",
+                "applicable": true
+              }
+            ],
+            "cost": {
+              "subtotalAmount": {
+                "amount": "50.97",
+                "currencyCode": "USD"
+              },
+              "totalAmount": {
+                "amount": "50.97",
+                "currencyCode": "USD"
+              },
+              "totalTaxAmount": null
+            },
+            "lines": {
+              "nodes": [
+                {
+                  "quantity": 1,
+                  "merchandise": {
+                    "id": "gid://shopify/ProductVariant/48079663792180",
+                    "title": "Default Title",
+                    "price": {
+                      "amount": "0.01",
+                      "currencyCode": "USD"
+                    },
+                    "product": {
+                      "title": "60-Day Satisfaction Guarantee"
+                    }
+                  },
+                  "cost": {
+                    "amountPerQuantity": {
+                      "amount": "0.0",
+                      "currencyCode": "USD"
+                    },
+                    "subtotalAmount": {
+                      "amount": "0.0",
+                      "currencyCode": "USD"
+                    },
+                    "totalAmount": {
+                      "amount": "0.0",
+                      "currencyCode": "USD"
+                    }
+                  },
+                  "discountAllocations": [],
+                  "sellingPlanAllocation": {
+                    "sellingPlan": {
+                      "id": "gid://shopify/SellingPlan/3667198004",
+                      "name": "Deliver every 30 days",
+                      "recurringDeliveries": true,
+                      "description": ""
+                    },
+                    "priceAdjustments": [
+                      {
+                        "price": {
+                          "amount": "0.0",
+                          "currencyCode": "USD"
+                        },
+                        "perDeliveryPrice": {
+                          "amount": "0.0",
+                          "currencyCode": "USD"
+                        }
+                      }
+                    ]
+                  }
+                },
+                {
+                  "quantity": 1,
+                  "merchandise": {
+                    "id": "gid://shopify/ProductVariant/48292386373684",
+                    "title": "Default Title",
+                    "price": {
+                      "amount": "5.0",
+                      "currencyCode": "USD"
+                    },
+                    "product": {
+                      "title": "Mystery Gift - Free"
+                    }
+                  },
+                  "cost": {
+                    "amountPerQuantity": {
+                      "amount": "5.0",
+                      "currencyCode": "USD"
+                    },
+                    "subtotalAmount": {
+                      "amount": "5.0",
+                      "currencyCode": "USD"
+                    },
+                    "totalAmount": {
+                      "amount": "0.0",
+                      "currencyCode": "USD"
+                    }
+                  },
+                  "discountAllocations": [
+                    {
+                      "discountedAmount": {
+                        "amount": "5.0",
+                        "currencyCode": "USD"
+                      }
+                    }
+                  ],
+                  "sellingPlanAllocation": null
+                },
+                {
+                  "quantity": 1,
+                  "merchandise": {
+                    "id": "gid://shopify/ProductVariant/48037798346804",
+                    "title": "1 Jar",
+                    "price": {
+                      "amount": "39.99",
+                      "currencyCode": "USD"
+                    },
+                    "product": {
+                      "title": "Tighten & Lift Neck Cream - Free Gift"
+                    }
+                  },
+                  "cost": {
+                    "amountPerQuantity": {
+                      "amount": "39.99",
+                      "currencyCode": "USD"
+                    },
+                    "subtotalAmount": {
+                      "amount": "39.99",
+                      "currencyCode": "USD"
+                    },
+                    "totalAmount": {
+                      "amount": "0.0",
+                      "currencyCode": "USD"
+                    }
+                  },
+                  "discountAllocations": [
+                    {
+                      "discountedAmount": {
+                        "amount": "39.99",
+                        "currencyCode": "USD"
+                      }
+                    }
+                  ],
+                  "sellingPlanAllocation": null
+                },
+                {
+                  "quantity": 1,
+                  "merchandise": {
+                    "id": "gid://shopify/ProductVariant/50569884565556",
+                    "title": "Default Title",
+                    "price": {
+                      "amount": "30.0",
+                      "currencyCode": "USD"
+                    },
+                    "product": {
+                      "title": "Plumping Lip Gloss Gift - Free Gift"
+                    }
+                  },
+                  "cost": {
+                    "amountPerQuantity": {
+                      "amount": "30.0",
+                      "currencyCode": "USD"
+                    },
+                    "subtotalAmount": {
+                      "amount": "30.0",
+                      "currencyCode": "USD"
+                    },
+                    "totalAmount": {
+                      "amount": "0.0",
+                      "currencyCode": "USD"
+                    }
+                  },
+                  "discountAllocations": [
+                    {
+                      "discountedAmount": {
+                        "amount": "30.0",
+                        "currencyCode": "USD"
+                      }
+                    }
+                  ],
+                  "sellingPlanAllocation": null
+                },
+                {
+                  "quantity": 1,
+                  "merchandise": {
+                    "id": "gid://shopify/ProductVariant/47890355814452",
+                    "title": "Default Title",
+                    "price": {
+                      "amount": "89.97",
+                      "currencyCode": "USD"
+                    },
+                    "product": {
+                      "title": "Instant Lift Eye Gel - Full Face Coverage"
+                    }
+                  },
+                  "cost": {
+                    "amountPerQuantity": {
+                      "amount": "89.97",
+                      "currencyCode": "USD"
+                    },
+                    "subtotalAmount": {
+                      "amount": "89.97",
+                      "currencyCode": "USD"
+                    },
+                    "totalAmount": {
+                      "amount": "50.97",
+                      "currencyCode": "USD"
+                    }
+                  },
+                  "discountAllocations": [
+                    {
+                      "discountedAmount": {
+                        "amount": "39.0",
+                        "currencyCode": "USD"
+                      }
+                    }
+                  ],
+                  "sellingPlanAllocation": {
+                    "sellingPlan": {
+                      "id": "gid://shopify/SellingPlan/3790143540",
+                      "name": "Deliver every 30 days",
+                      "recurringDeliveries": true,
+                      "description": ""
+                    },
+                    "priceAdjustments": [
+                      {
+                        "price": {
+                          "amount": "89.97",
+                          "currencyCode": "USD"
+                        },
+                        "perDeliveryPrice": {
+                          "amount": "89.97",
+                          "currencyCode": "USD"
+                        }
+                      }
+                    ]
+                  }
+                }
+              ]
+            }
+          }
+        },
+        "extensions": {
+          "cost": {
+            "requestedQueryCost": 82
+          }
+        }
+      }
+    },
+    {
+      "at": "2026-09-30T00:04:28.228Z",
+      "ms": 24380,
+      "type": "dom-click",
+      "epochMs": 1790726668226,
+      "text": "Under-Eye Bags\nSaggy or puffy-looking skin under the eyes",
+      "option": null,
+      "action": null,
+      "box": "main-offer"
+    },
+    {
+      "at": "2026-09-30T00:04:28.276Z",
+      "ms": 24428,
+      "type": "dom-click",
+      "epochMs": 1790726668275,
+      "text": "SEE MY OPTIONS →",
+      "option": null,
+      "action": null,
+      "box": "main-offer"
+    },
+    {
+      "at": "2026-09-30T00:04:28.277Z",
+      "ms": 24429,
+      "type": "dom-click",
+      "epochMs": 1790726668276,
+      "text": "Recommended1 Pack$23.99per tubeSave 20%",
+      "option": "1",
+      "action": null,
+      "box": "main-offer"
+    },
+    {
+      "at": "2026-09-30T00:04:34.479Z",
+      "ms": 30631,
+      "type": "settledAny",
+      "state": {
+        "cartId": "gid://shopify/Cart/mockCart0001?key=mockKey0002",
+        "checkoutUrl": "https://shop.beautyco.example/cart/c/mockCart0001?key=w0rbNBW6Ri8JGv5Nu3ofslglkyU_jQ-uMOMTDpAuExyid6hhBp7gL9cuwQYqqlBCxZGjxCe_xcVQTIKcFdOThn1ufbKElKyra_GcUrPkatN9sRcXb23VCL9xzQld2xPE5j-miqVBeyNHz1XNUStycQ%3D%3D&_s=mockParam0003&_y=mockParam0004&nc=1790726643848",
+        "packageType": "1-jar",
+        "purchaseMode": "subscription",
+        "timestamp": 1790726672319
+      },
+      "activeStorefront": 0,
+      "stableSamples": 10
+    },
+    {
+      "at": "2026-09-30T00:04:34.536Z",
+      "ms": 30688,
+      "type": "dom-click",
+      "epochMs": 1790726674535,
+      "text": "2 Pack\n$19.99\nPER TUBE\nSAVE 64%",
+      "option": "2",
+      "action": null,
+      "box": "main-offer"
+    },
+    {
+      "at": "2026-09-30T00:04:34.556Z",
+      "ms": 30708,
+      "type": "select",
+      "code": "2s"
+    },
+    {
+      "at": "2026-09-30T00:04:40.068Z",
+      "ms": 36220,
+      "type": "read-only destination/cart query",
+      "id": "gid://shopify/Cart/mockCart0001?key=mockKey0002"
+    },
+    {
+      "at": "2026-09-30T00:04:40.068Z",
+      "ms": 36220,
+      "type": "settled",
+      "code": "2s",
+      "state": {
+        "cartId": "gid://shopify/Cart/mockCart0001?key=mockKey0002",
+        "checkoutUrl": "https://shop.beautyco.example/cart/c/mockCart0001?key=EgE_k5RCb3MtCZhpHpVZxyw0NgapWgwNzEPHSU64lXoxN5SGwXFLHpVIVSvHwsHFPaLIDMj3KL4mMLASAnpLaFBLrrnrwB5gWGf-TDWEefPljjtBBpOSVKlJKljgH2sh0NK94CPlSsckh1y0y-H_jA%3D%3D&_s=mockParam0003&_y=mockParam0004&nc=1790726643848",
+        "packageType": "2-jars",
+        "purchaseMode": "subscription",
+        "timestamp": 1790726678911
+      },
+      "cart": {
+        "data": {
+          "cart": {
+            "id": "gid://shopify/Cart/mockCart0001?key=mockKey0002",
+            "discountCodes": [
+              {
+                "code": "FIRSTORDERDISCOUNT-FP-2PACK",
+                "applicable": true
+              },
+              {
+                "code": "FIRSTORDERDISCOUNT-60DAY",
+                "applicable": false
+              },
+              {
+                "code": "FREE-SHIPPING-FIRST-TIME",
+                "applicable": true
+              }
+            ],
+            "cost": {
+              "subtotalAmount": {
+                "amount": "39.98",
+                "currencyCode": "USD"
+              },
+              "totalAmount": {
+                "amount": "39.98",
+                "currencyCode": "USD"
+              },
+              "totalTaxAmount": null
+            },
+            "lines": {
+              "nodes": [
+                {
+                  "quantity": 1,
+                  "merchandise": {
+                    "id": "gid://shopify/ProductVariant/48079663792180",
+                    "title": "Default Title",
+                    "price": {
+                      "amount": "0.01",
+                      "currencyCode": "USD"
+                    },
+                    "product": {
+                      "title": "60-Day Satisfaction Guarantee"
+                    }
+                  },
+                  "cost": {
+                    "amountPerQuantity": {
+                      "amount": "0.0",
+                      "currencyCode": "USD"
+                    },
+                    "subtotalAmount": {
+                      "amount": "0.0",
+                      "currencyCode": "USD"
+                    },
+                    "totalAmount": {
+                      "amount": "0.0",
+                      "currencyCode": "USD"
+                    }
+                  },
+                  "discountAllocations": [],
+                  "sellingPlanAllocation": {
+                    "sellingPlan": {
+                      "id": "gid://shopify/SellingPlan/3667198004",
+                      "name": "Deliver every 30 days",
+                      "recurringDeliveries": true,
+                      "description": ""
+                    },
+                    "priceAdjustments": [
+                      {
+                        "price": {
+                          "amount": "0.0",
+                          "currencyCode": "USD"
+                        },
+                        "perDeliveryPrice": {
+                          "amount": "0.0",
+                          "currencyCode": "USD"
+                        }
+                      }
+                    ]
+                  }
+                },
+                {
+                  "quantity": 1,
+                  "merchandise": {
+                    "id": "gid://shopify/ProductVariant/48292386373684",
+                    "title": "Default Title",
+                    "price": {
+                      "amount": "5.0",
+                      "currencyCode": "USD"
+                    },
+                    "product": {
+                      "title": "Mystery Gift - Free"
+                    }
+                  },
+                  "cost": {
+                    "amountPerQuantity": {
+                      "amount": "5.0",
+                      "currencyCode": "USD"
+                    },
+                    "subtotalAmount": {
+                      "amount": "5.0",
+                      "currencyCode": "USD"
+                    },
+                    "totalAmount": {
+                      "amount": "0.0",
+                      "currencyCode": "USD"
+                    }
+                  },
+                  "discountAllocations": [
+                    {
+                      "discountedAmount": {
+                        "amount": "5.0",
+                        "currencyCode": "USD"
+                      }
+                    }
+                  ],
+                  "sellingPlanAllocation": null
+                },
+                {
+                  "quantity": 1,
+                  "merchandise": {
+                    "id": "gid://shopify/ProductVariant/48037798346804",
+                    "title": "1 Jar",
+                    "price": {
+                      "amount": "39.99",
+                      "currencyCode": "USD"
+                    },
+                    "product": {
+                      "title": "Tighten & Lift Neck Cream - Free Gift"
+                    }
+                  },
+                  "cost": {
+                    "amountPerQuantity": {
+                      "amount": "39.99",
+                      "currencyCode": "USD"
+                    },
+                    "subtotalAmount": {
+                      "amount": "39.99",
+                      "currencyCode": "USD"
+                    },
+                    "totalAmount": {
+                      "amount": "0.0",
+                      "currencyCode": "USD"
+                    }
+                  },
+                  "discountAllocations": [
+                    {
+                      "discountedAmount": {
+                        "amount": "39.99",
+                        "currencyCode": "USD"
+                      }
+                    }
+                  ],
+                  "sellingPlanAllocation": null
+                },
+                {
+                  "quantity": 1,
+                  "merchandise": {
+                    "id": "gid://shopify/ProductVariant/50569884565556",
+                    "title": "Default Title",
+                    "price": {
+                      "amount": "30.0",
+                      "currencyCode": "USD"
+                    },
+                    "product": {
+                      "title": "Plumping Lip Gloss Gift - Free Gift"
+                    }
+                  },
+                  "cost": {
+                    "amountPerQuantity": {
+                      "amount": "30.0",
+                      "currencyCode": "USD"
+                    },
+                    "subtotalAmount": {
+                      "amount": "30.0",
+                      "currencyCode": "USD"
+                    },
+                    "totalAmount": {
+                      "amount": "0.0",
+                      "currencyCode": "USD"
+                    }
+                  },
+                  "discountAllocations": [
+                    {
+                      "discountedAmount": {
+                        "amount": "30.0",
+                        "currencyCode": "USD"
+                      }
+                    }
+                  ],
+                  "sellingPlanAllocation": null
+                },
+                {
+                  "quantity": 1,
+                  "merchandise": {
+                    "id": "gid://shopify/ProductVariant/47890355650612",
+                    "title": "Default Title",
+                    "price": {
+                      "amount": "59.98",
+                      "currencyCode": "USD"
+                    },
+                    "product": {
+                      "title": "Instant Lift Eye Gel - Double Coverage"
+                    }
+                  },
+                  "cost": {
+                    "amountPerQuantity": {
+                      "amount": "59.98",
+                      "currencyCode": "USD"
+                    },
+                    "subtotalAmount": {
+                      "amount": "59.98",
+                      "currencyCode": "USD"
+                    },
+                    "totalAmount": {
+                      "amount": "39.98",
+                      "currencyCode": "USD"
+                    }
+                  },
+                  "discountAllocations": [
+                    {
+                      "discountedAmount": {
+                        "amount": "20.0",
+                        "currencyCode": "USD"
+                      }
+                    }
+                  ],
+                  "sellingPlanAllocation": {
+                    "sellingPlan": {
+                      "id": "gid://shopify/SellingPlan/3790110772",
+                      "name": "Deliver every 30 days",
+                      "recurringDeliveries": true,
+                      "description": ""
+                    },
+                    "priceAdjustments": [
+                      {
+                        "price": {
+                          "amount": "59.98",
+                          "currencyCode": "USD"
+                        },
+                        "perDeliveryPrice": {
+                          "amount": "59.98",
+                          "currencyCode": "USD"
+                        }
+                      }
+                    ]
+                  }
+                }
+              ]
+            }
+          }
+        },
+        "extensions": {
+          "cost": {
+            "requestedQueryCost": 82
+          }
+        }
+      }
+    },
+    {
+      "at": "2026-09-30T00:04:40.242Z",
+      "ms": 36394,
+      "type": "dom-click",
+      "epochMs": 1790726680241,
+      "text": "TRY IT RISK FREE",
+      "option": null,
+      "action": "submit",
+      "box": "main-offer"
+    },
+    {
+      "at": "2026-09-30T00:04:43.893Z",
+      "ms": 40045,
+      "type": "read-only destination/cart query",
+      "id": "gid://shopify/Cart/mockCart0001?key=mockKey0002"
+    },
+    {
+      "at": "2026-09-30T00:04:46.512Z",
+      "ms": 42664,
+      "type": "read-only destination/cart query",
+      "id": "gid://shopify/Cart/mockCart0001?key=mockKey0002"
+    },
+    {
+      "at": "2026-09-30T00:04:54.257Z",
+      "ms": 50409,
+      "type": "shipping-address select",
+      "name": "countryCode",
+      "value": "US"
+    },
+    {
+      "at": "2026-09-30T00:04:54.265Z",
+      "ms": 50417,
+      "type": "shipping-address fill",
+      "name": "firstName",
+      "value": "QA"
+    },
+    {
+      "at": "2026-09-30T00:04:54.281Z",
+      "ms": 50433,
+      "type": "shipping-address fill",
+      "name": "lastName",
+      "value": "Test"
+    },
+    {
+      "at": "2026-09-30T00:04:54.302Z",
+      "ms": 50454,
+      "type": "shipping-address fill",
+      "name": "address1",
+      "value": "100 Example Ave"
+    },
+    {
+      "at": "2026-09-30T00:04:54.350Z",
+      "ms": 50502,
+      "type": "shipping-address fill",
+      "name": "city",
+      "value": "Gray"
+    },
+    {
+      "at": "2026-09-30T00:04:54.368Z",
+      "ms": 50520,
+      "type": "shipping-address select",
+      "name": "zone",
+      "value": "ME"
+    },
+    {
+      "at": "2026-09-30T00:04:54.396Z",
+      "ms": 50548,
+      "type": "shipping-address fill",
+      "name": "postalCode",
+      "value": "04039"
+    },
+    {
+      "at": "2026-09-30T00:05:07.177Z",
+      "ms": 63329,
+      "type": "read-only destination/cart query",
+      "id": "gid://shopify/Cart/mockCart0001?key=mockKey0002"
+    }
+  ],
+  "blockedRequests": [],
+  "requests": [],
+  "graphql": [
+    {
+      "at": "2026-09-30T00:04:21.241Z",
+      "ms": 17393,
+      "direction": "request",
+      "body": {
+        "query": "\n            mutation createCart($cartInput: CartInput!) {\n                cartCreate(input: $cartInput) {\n                    cart {\n                        id\n                        createdAt\n                        updatedAt\n                        checkoutUrl\n                        buyerIdentity {\n                            email\n                            phone\n                            countryCode\n                        }\n                        lines(first: 10) {\n                            edges {\n                                node {\n                                    id\n                                    quantity\n                                    merchandise {\n                                        ... on ProductVariant {\n                                            id\n                                            title\n                                            product {\n                                                title\n                                                id\n                                                featuredImage {\n                                                    url\n                                                    altText\n                                                    width\n                                                    height\n                                                }\n                                            }\n                                        }\n                                    }\n                                }\n                            }\n                        }\n                        attributes {\n                            key\n                            value\n                        }\n                        discountCodes {\n                            applicable\n                            code\n                        }\n                        cost {\n                            totalAmount {\n                                amount\n                                currencyCode\n                            }\n                            subtotalAmount {\n                                amount\n                                currencyCode\n                            }\n                            totalTaxAmount {\n                                amount\n                                currencyCode\n                            }\n                            totalDutyAmount {\n                                amount\n                                currencyCode\n                            }\n                        }\n                    }\n                    userErrors {\n                        field\n                        message\n                    }\n                }\n            }\n        ",
+        "variables": {
+          "cartInput": {
+            "lines": [
+              {
+                "quantity": 1,
+                "merchandiseId": "gid://shopify/ProductVariant/47890355814452",
+                "sellingPlanId": "gid://shopify/SellingPlan/3790143540",
+                "attributes": [
+                  {
+                    "key": "_one_time_value",
+                    "value": "89.97"
+                  }
+                ]
+              },
+              {
+                "quantity": 1,
+                "merchandiseId": "gid://shopify/ProductVariant/50569884565556",
+                "attributes": [
+                  {
+                    "key": "_free_gift",
+                    "value": "true"
+                  }
+                ]
+              },
+              {
+                "quantity": 1,
+                "merchandiseId": "gid://shopify/ProductVariant/48037798346804",
+                "attributes": [
+                  {
+                    "key": "_free_gift",
+                    "value": "true"
+                  }
+                ]
+              },
+              {
+                "quantity": 1,
+                "merchandiseId": "gid://shopify/ProductVariant/48292386373684",
+                "attributes": [
+                  {
+                    "key": "_free_gift",
+                    "value": "true"
+                  }
+                ]
+              },
+              {
+                "quantity": 1,
+                "merchandiseId": "gid://shopify/ProductVariant/48079663792180",
+                "sellingPlanId": "gid://shopify/SellingPlan/3667198004"
+              }
+            ],
+            "attributes": [
+              {
+                "key": "package_type",
+                "value": "3-jars"
+              },
+              {
+                "key": "created_from",
+                "value": "offer_page"
+              },
+              {
+                "key": "offer_code",
+                "value": "EG41QGP"
+              },
+              {
+                "key": "preloaded",
+                "value": "true"
+              },
+              {
+                "key": "purchase_mode",
+                "value": "subscription"
+              },
+              {
+                "key": "environment",
+                "value": "headless"
+              },
+              {
+                "key": "page_type",
+                "value": "offer"
+              },
+              {
+                "key": "offer_name",
+                "value": "EG41-QUIZ-GIFT-PACK"
+              },
+              {
+                "key": "landing_page",
+                "value": "/offers/eg41-bof"
+              }
+            ],
+            "discountCodes": [
+              "FIRSTORDERDISCOUNT-FP-3PACK",
+              "FREE-SHIPPING-FIRST-TIME",
+              "FIRSTORDERDISCOUNT-60DAY"
+            ]
+          }
+        }
+      }
+    },
+    {
+      "at": "2026-09-30T00:04:27.059Z",
+      "ms": 23211,
+      "direction": "response",
+      "body": {
+        "data": {
+          "cartCreate": {
+            "cart": {
+              "id": "gid://shopify/Cart/mockCart0001?key=mockKey0002",
+              "createdAt": "2026-09-30T00:04:26Z",
+              "updatedAt": "2026-09-30T00:04:26Z",
+              "checkoutUrl": "https://shop.beautyco.example/cart/c/mockCart0001?key=Lan6R-FVWn3hiCbWKoK7cUddx4M_SyAPQy43Hve5qQHR77rjrVCoI5_09lJE1xONwwaOylI0fRw3wilMfLSoCKIuQ-HrcHl84UyNIjfhqPMCVTYiiBtYjHw6hukDfq-TMTCV-voQhVN4ap2W5Z-O9A%3D%3D&_s=mockParam0003&_y=mockParam0004",
+              "buyerIdentity": {
+                "email": null,
+                "phone": null,
+                "countryCode": "US"
+              },
+              "lines": {
+                "edges": [
+                  {
+                    "node": {
+                      "id": "gid://shopify/CartLine/923a66cd-7428-4238-84f4-d2e42cf35818?cart=hWNHPST9voTdUlBnjfYDfs4m",
+                      "quantity": 1,
+                      "merchandise": {
+                        "id": "gid://shopify/ProductVariant/48079663792180",
+                        "title": "Default Title",
+                        "product": {
+                          "title": "60-Day Satisfaction Guarantee",
+                          "id": "gid://shopify/Product/8892458500148",
+                          "featuredImage": {
+                            "url": "https://cdn.shopify.com/s/files/1/0743/0383/files/A0EC1AB2-979B-4033-80C0-62B2C1CE459A.png?v=1785431418",
+                            "altText": "60-Day Satisfaction Guarantee",
+                            "width": 1024,
+                            "height": 1024
+                          }
+                        }
+                      }
+                    }
+                  },
+                  {
+                    "node": {
+                      "id": "gid://shopify/CartLine/b7687f2c-2e06-402c-b9e2-ad84e4ba21ac?cart=hWNHPST9voTdUlBnjfYDfs4m",
+                      "quantity": 1,
+                      "merchandise": {
+                        "id": "gid://shopify/ProductVariant/48292386373684",
+                        "title": "Default Title",
+                        "product": {
+                          "title": "Mystery Gift - Free",
+                          "id": "gid://shopify/Product/8943963111476",
+                          "featuredImage": {
+                            "url": "https://cdn.shopify.com/s/files/1/0743/0383/files/surprise-gift.gif?v=1762301586",
+                            "altText": "Free Surprise Gift",
+                            "width": 300,
+                            "height": 300
+                          }
+                        }
+                      }
+                    }
+                  },
+                  {
+                    "node": {
+                      "id": "gid://shopify/CartLine/a3f356f3-5ecf-4dc5-abdc-346a39b2a237?cart=hWNHPST9voTdUlBnjfYDfs4m",
+                      "quantity": 1,
+                      "merchandise": {
+                        "id": "gid://shopify/ProductVariant/48037798346804",
+                        "title": "1 Jar",
+                        "product": {
+                          "title": "Tighten & Lift Neck Cream - Free Gift",
+                          "id": "gid://shopify/Product/8882166038580",
+                          "featuredImage": {
+                            "url": "https://cdn.shopify.com/s/files/1/0743/0383/files/NeckCream_Icons.png?v=1758926830",
+                            "altText": "Tighten & Lift Neck Cream",
+                            "width": 2800,
+                            "height": 2800
+                          }
+                        }
+                      }
+                    }
+                  },
+                  {
+                    "node": {
+                      "id": "gid://shopify/CartLine/39f8cfd2-ac0c-42e5-9c65-2966b4672894?cart=hWNHPST9voTdUlBnjfYDfs4m",
+                      "quantity": 1,
+                      "merchandise": {
+                        "id": "gid://shopify/ProductVariant/50569884565556",
+                        "title": "Default Title",
+                        "product": {
+                          "title": "Plumping Lip Gloss Gift - Free Gift",
+                          "id": "gid://shopify/Product/10332477358132",
+                          "featuredImage": {
+                            "url": "https://cdn.shopify.com/s/files/1/0743/0383/files/LipPlumper_Icons_7ad46762-8562-4cc1-ae3b-1d9f238820cf.png?v=1773891820",
+                            "altText": "Plumping Lip Gloss",
+                            "width": 2800,
+                            "height": 2800
+                          }
+                        }
+                      }
+                    }
+                  },
+                  {
+                    "node": {
+                      "id": "gid://shopify/CartLine/79146e76-f386-41e5-af6e-fea9d1c8e07a?cart=hWNHPST9voTdUlBnjfYDfs4m",
+                      "quantity": 1,
+                      "merchandise": {
+                        "id": "gid://shopify/ProductVariant/47890355814452",
+                        "title": "Default Title",
+                        "product": {
+                          "title": "Instant Lift Eye Gel - Full Face Coverage",
+                          "id": "gid://shopify/Product/8845892780084",
+                          "featuredImage": {
+                            "url": "https://cdn.shopify.com/s/files/1/0743/0383/files/eye-3x.jpg?v=1781690772",
+                            "altText": "Eye Gel - 3 Pack",
+                            "width": 1024,
+                            "height": 1024
+                          }
+                        }
+                      }
+                    }
+                  }
+                ]
+              },
+              "attributes": [
+                {
+                  "key": "package_type",
+                  "value": "3-jars"
+                },
+                {
+                  "key": "created_from",
+                  "value": "offer_page"
+                },
+                {
+                  "key": "offer_code",
+                  "value": "EG41QGP"
+                },
+                {
+                  "key": "preloaded",
+                  "value": "true"
+                },
+                {
+                  "key": "purchase_mode",
+                  "value": "subscription"
+                },
+                {
+                  "key": "environment",
+                  "value": "headless"
+                },
+                {
+                  "key": "page_type",
+                  "value": "offer"
+                },
+                {
+                  "key": "offer_name",
+                  "value": "EG41-QUIZ-GIFT-PACK"
+                },
+                {
+                  "key": "landing_page",
+                  "value": "/offers/eg41-bof"
+                }
+              ],
+              "discountCodes": [
+                {
+                  "applicable": true,
+                  "code": "FIRSTORDERDISCOUNT-FP-3PACK"
+                },
+                {
+                  "applicable": false,
+                  "code": "FIRSTORDERDISCOUNT-60DAY"
+                },
+                {
+                  "applicable": true,
+                  "code": "FREE-SHIPPING-FIRST-TIME"
+                }
+              ],
+              "cost": {
+                "totalAmount": {
+                  "amount": "50.97",
+                  "currencyCode": "USD"
+                },
+                "subtotalAmount": {
+                  "amount": "50.97",
+                  "currencyCode": "USD"
+                },
+                "totalTaxAmount": null,
+                "totalDutyAmount": null
+              }
+            },
+            "userErrors": []
+          }
+        },
+        "extensions": {
+          "cost": {
+            "requestedQueryCost": 41
+          }
+        }
+      }
+    },
+    {
+      "at": "2026-09-30T00:04:28.788Z",
+      "ms": 24941,
+      "direction": "request",
+      "body": {
+        "query": "\n            query getCart($cartId: ID!) {\n                cart(id: $cartId) {\n                    lines(first: 100) {\n                        edges {\n                            node {\n                                id\n                            }\n                        }\n                    }\n                }\n            }\n        ",
+        "variables": {
+          "cartId": "gid://shopify/Cart/mockCart0001?key=mockKey0002"
+        }
+      }
+    },
+    {
+      "at": "2026-09-30T00:04:28.900Z",
+      "ms": 25052,
+      "direction": "response",
+      "body": {
+        "data": {
+          "cart": {
+            "lines": {
+              "edges": [
+                {
+                  "node": {
+                    "id": "gid://shopify/CartLine/923a66cd-7428-4238-84f4-d2e42cf35818?cart=hWNHPST9voTdUlBnjfYDfs4m"
+                  }
+                },
+                {
+                  "node": {
+                    "id": "gid://shopify/CartLine/b7687f2c-2e06-402c-b9e2-ad84e4ba21ac?cart=hWNHPST9voTdUlBnjfYDfs4m"
+                  }
+                },
+                {
+                  "node": {
+                    "id": "gid://shopify/CartLine/a3f356f3-5ecf-4dc5-abdc-346a39b2a237?cart=hWNHPST9voTdUlBnjfYDfs4m"
+                  }
+                },
+                {
+                  "node": {
+                    "id": "gid://shopify/CartLine/39f8cfd2-ac0c-42e5-9c65-2966b4672894?cart=hWNHPST9voTdUlBnjfYDfs4m"
+                  }
+                },
+                {
+                  "node": {
+                    "id": "gid://shopify/CartLine/79146e76-f386-41e5-af6e-fea9d1c8e07a?cart=hWNHPST9voTdUlBnjfYDfs4m"
+                  }
+                }
+              ]
+            }
+          }
+        },
+        "extensions": {
+          "cost": {
+            "requestedQueryCost": 20
+          }
+        }
+      }
+    },
+    {
+      "at": "2026-09-30T00:04:28.914Z",
+      "ms": 25066,
+      "direction": "request",
+      "body": {
+        "query": "\n            mutation removeCartLines($cartId: ID!, $lineIds: [ID!]!) {\n                cartLinesRemove(cartId: $cartId, lineIds: $lineIds) {\n                    cart {\n                        id\n                        lines(first: 10) {\n                            edges {\n                                node {\n                                    id\n                                    merchandise {\n                                        ... on ProductVariant {   \n                                            id\n                                        }\n                                    }\n                                }\n                            }\n                        }\n                    }\n                    userErrors {\n                        field\n                        message\n                    }\n                }\n            }\n        ",
+        "variables": {
+          "cartId": "gid://shopify/Cart/mockCart0001?key=mockKey0002",
+          "lineIds": [
+            "gid://shopify/CartLine/923a66cd-7428-4238-84f4-d2e42cf35818?cart=hWNHPST9voTdUlBnjfYDfs4m",
+            "gid://shopify/CartLine/b7687f2c-2e06-402c-b9e2-ad84e4ba21ac?cart=hWNHPST9voTdUlBnjfYDfs4m",
+            "gid://shopify/CartLine/a3f356f3-5ecf-4dc5-abdc-346a39b2a237?cart=hWNHPST9voTdUlBnjfYDfs4m",
+            "gid://shopify/CartLine/39f8cfd2-ac0c-42e5-9c65-2966b4672894?cart=hWNHPST9voTdUlBnjfYDfs4m",
+            "gid://shopify/CartLine/79146e76-f386-41e5-af6e-fea9d1c8e07a?cart=hWNHPST9voTdUlBnjfYDfs4m"
+          ]
+        }
+      }
+    },
+    {
+      "at": "2026-09-30T00:04:29.399Z",
+      "ms": 25551,
+      "direction": "response",
+      "body": {
+        "data": {
+          "cartLinesRemove": {
+            "cart": {
+              "id": "gid://shopify/Cart/mockCart0001?key=mockKey0002",
+              "lines": {
+                "edges": []
+              }
+            },
+            "userErrors": []
+          }
+        },
+        "extensions": {
+          "cost": {
+            "requestedQueryCost": 25
+          }
+        }
+      }
+    },
+    {
+      "at": "2026-09-30T00:04:29.407Z",
+      "ms": 25559,
+      "direction": "request",
+      "body": {
+        "query": "\n            mutation addCartLines($cartId: ID!, $lines: [CartLineInput!]!) {\n                cartLinesAdd(cartId: $cartId, lines: $lines) {\n                    cart {\n                        id\n                        lines(first: 10) {\n                            edges {\n                                node {\n                                    id\n                                    quantity\n                                    merchandise {\n                                        ... on ProductVariant {   \n                                            id\n                                        }\n                                    }\n                                    sellingPlanAllocation {\n                                        sellingPlan {\n                                            id\n                                            name\n                                        }\n                                    }\n                                }\n                            }\n                        }\n                        cost {\n                            totalAmount {\n                                amount\n                                currencyCode\n                            }\n                            subtotalAmount {\n                                amount\n                                currencyCode\n                            }\n                            totalTaxAmount {\n                                amount\n                                currencyCode\n                            }\n                            totalDutyAmount {\n                                amount\n                                currencyCode\n                            }\n                        }\n                    }\n                    userErrors {\n                        field\n                        message\n                    }\n                }\n            }\n        ",
+        "variables": {
+          "cartId": "gid://shopify/Cart/mockCart0001?key=mockKey0002",
+          "lines": [
+            {
+              "quantity": 1,
+              "merchandiseId": "gid://shopify/ProductVariant/47890348998708",
+              "sellingPlanId": "gid://shopify/SellingPlan/3790078004",
+              "attributes": [
+                {
+                  "key": "_one_time_value",
+                  "value": "29.99"
+                }
+              ]
+            },
+            {
+              "quantity": 1,
+              "merchandiseId": "gid://shopify/ProductVariant/48079663792180",
+              "sellingPlanId": "gid://shopify/SellingPlan/3667198004"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "at": "2026-09-30T00:04:30.143Z",
+      "ms": 26295,
+      "direction": "response",
+      "body": {
+        "data": {
+          "cartLinesAdd": {
+            "cart": {
+              "id": "gid://shopify/Cart/mockCart0001?key=mockKey0002",
+              "lines": {
+                "edges": [
+                  {
+                    "node": {
+                      "id": "gid://shopify/CartLine/faf8721e-de26-4caf-98ab-ee847f2411ac?cart=hWNHPST9voTdUlBnjfYDfs4m",
+                      "quantity": 1,
+                      "merchandise": {
+                        "id": "gid://shopify/ProductVariant/48079663792180"
+                      },
+                      "sellingPlanAllocation": {
+                        "sellingPlan": {
+                          "id": "gid://shopify/SellingPlan/3667198004",
+                          "name": "Deliver every 30 days"
+                        }
+                      }
+                    }
+                  },
+                  {
+                    "node": {
+                      "id": "gid://shopify/CartLine/ea47c54c-886f-4d7b-ab3c-568f3ec32ef0?cart=hWNHPST9voTdUlBnjfYDfs4m",
+                      "quantity": 1,
+                      "merchandise": {
+                        "id": "gid://shopify/ProductVariant/47890348998708"
+                      },
+                      "sellingPlanAllocation": {
+                        "sellingPlan": {
+                          "id": "gid://shopify/SellingPlan/3790078004",
+                          "name": "Deliver every 30 days"
+                        }
+                      }
+                    }
+                  }
+                ]
+              },
+              "cost": {
+                "totalAmount": {
+                  "amount": "29.99",
+                  "currencyCode": "USD"
+                },
+                "subtotalAmount": {
+                  "amount": "29.99",
+                  "currencyCode": "USD"
+                },
+                "totalTaxAmount": null,
+                "totalDutyAmount": null
+              }
+            },
+            "userErrors": []
+          }
+        },
+        "extensions": {
+          "cost": {
+            "requestedQueryCost": 38
+          }
+        }
+      }
+    },
+    {
+      "at": "2026-09-30T00:04:30.153Z",
+      "ms": 26305,
+      "direction": "request",
+      "body": {
+        "query": "\n            mutation updateCartAttributes($cartId: ID!, $attributes: [AttributeInput!]!) {\n                cartAttributesUpdate(cartId: $cartId, attributes: $attributes) {\n                    cart {\n                        id\n                        attributes {\n                            key\n                            value\n                        }\n                    }\n                    userErrors {\n                        field\n                        message\n                    }\n                }\n            }\n        ",
+        "variables": {
+          "cartId": "gid://shopify/Cart/mockCart0001?key=mockKey0002",
+          "attributes": [
+            {
+              "key": "package_type",
+              "value": "1-jar"
+            },
+            {
+              "key": "created_from",
+              "value": "offer_page"
+            },
+            {
+              "key": "offer_code",
+              "value": "EG41QGP"
+            },
+            {
+              "key": "preloaded",
+              "value": "true"
+            },
+            {
+              "key": "purchase_mode",
+              "value": "subscription"
+            },
+            {
+              "key": "environment",
+              "value": "headless"
+            },
+            {
+              "key": "page_type",
+              "value": "offer"
+            },
+            {
+              "key": "offer_name",
+              "value": "EG41-QUIZ-GIFT-PACK"
+            },
+            {
+              "key": "landing_page",
+              "value": "/offers/eg41-bof"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "at": "2026-09-30T00:04:31.367Z",
+      "ms": 27519,
+      "direction": "response",
+      "body": {
+        "data": {
+          "cartAttributesUpdate": {
+            "cart": {
+              "id": "gid://shopify/Cart/mockCart0001?key=mockKey0002",
+              "attributes": [
+                {
+                  "key": "package_type",
+                  "value": "1-jar"
+                },
+                {
+                  "key": "created_from",
+                  "value": "offer_page"
+                },
+                {
+                  "key": "offer_code",
+                  "value": "EG41QGP"
+                },
+                {
+                  "key": "preloaded",
+                  "value": "true"
+                },
+                {
+                  "key": "purchase_mode",
+                  "value": "subscription"
+                },
+                {
+                  "key": "environment",
+                  "value": "headless"
+                },
+                {
+                  "key": "page_type",
+                  "value": "offer"
+                },
+                {
+                  "key": "offer_name",
+                  "value": "EG41-QUIZ-GIFT-PACK"
+                },
+                {
+                  "key": "landing_page",
+                  "value": "/offers/eg41-bof"
+                }
+              ]
+            },
+            "userErrors": []
+          }
+        },
+        "extensions": {
+          "cost": {
+            "requestedQueryCost": 13
+          }
+        }
+      }
+    },
+    {
+      "at": "2026-09-30T00:04:31.382Z",
+      "ms": 27534,
+      "direction": "request",
+      "body": {
+        "query": "\n            mutation cartDiscountCodesUpdate($cartId: ID!, $discountCodes: [String!]) {\n                cartDiscountCodesUpdate(cartId: $cartId, discountCodes: $discountCodes) {\n                    cart {\n                        id\n                        discountCodes {\n                            applicable\n                            code\n                        }\n                        cost {\n                            totalAmount {\n                                amount\n                                currencyCode\n                            }\n                            subtotalAmount {\n                                amount\n                                currencyCode\n                            }\n                            totalTaxAmount {\n                                amount\n                                currencyCode\n                            }\n                            totalDutyAmount {\n                                amount\n                                currencyCode\n                            }\n                        }\n                    }\n                    userErrors {\n                        field\n                        message\n                    }\n                }\n            }\n        ",
+        "variables": {
+          "cartId": "gid://shopify/Cart/mockCart0001?key=mockKey0002",
+          "discountCodes": [
+            "FIRSTORDERDISCOUNT-FP-1PACK",
+            "FREE-SHIPPING-FIRST-TIME",
+            "FIRSTORDERDISCOUNT-60DAY"
+          ]
+        }
+      }
+    },
+    {
+      "at": "2026-09-30T00:04:32.188Z",
+      "ms": 28340,
+      "direction": "response",
+      "body": {
+        "data": {
+          "cartDiscountCodesUpdate": {
+            "cart": {
+              "id": "gid://shopify/Cart/mockCart0001?key=mockKey0002",
+              "discountCodes": [
+                {
+                  "applicable": true,
+                  "code": "FIRSTORDERDISCOUNT-FP-1PACK"
+                },
+                {
+                  "applicable": false,
+                  "code": "FIRSTORDERDISCOUNT-60DAY"
+                },
+                {
+                  "applicable": true,
+                  "code": "FREE-SHIPPING-FIRST-TIME"
+                }
+              ],
+              "cost": {
+                "totalAmount": {
+                  "amount": "23.99",
+                  "currencyCode": "USD"
+                },
+                "subtotalAmount": {
+                  "amount": "23.99",
+                  "currencyCode": "USD"
+                },
+                "totalTaxAmount": null,
+                "totalDutyAmount": null
+              }
+            },
+            "userErrors": []
+          }
+        },
+        "extensions": {
+          "cost": {
+            "requestedQueryCost": 18
+          }
+        }
+      }
+    },
+    {
+      "at": "2026-09-30T00:04:32.197Z",
+      "ms": 28349,
+      "direction": "request",
+      "body": {
+        "query": "\n            query checkoutURL($cartId: ID!) {\n                cart(id: $cartId) {\n                    checkoutUrl\n                }\n            }\n        ",
+        "variables": {
+          "cartId": "gid://shopify/Cart/mockCart0001?key=mockKey0002"
+        }
+      }
+    },
+    {
+      "at": "2026-09-30T00:04:32.313Z",
+      "ms": 28465,
+      "direction": "response",
+      "body": {
+        "data": {
+          "cart": {
+            "checkoutUrl": "https://shop.beautyco.example/cart/c/mockCart0001?key=w0rbNBW6Ri8JGv5Nu3ofslglkyU_jQ-uMOMTDpAuExyid6hhBp7gL9cuwQYqqlBCxZGjxCe_xcVQTIKcFdOThn1ufbKElKyra_GcUrPkatN9sRcXb23VCL9xzQld2xPE5j-miqVBeyNHz1XNUStycQ%3D%3D&_s=mockParam0003&_y=mockParam0004"
+          }
+        },
+        "extensions": {
+          "cost": {
+            "requestedQueryCost": 1
+          }
+        }
+      }
+    },
+    {
+      "at": "2026-09-30T00:04:35.051Z",
+      "ms": 31203,
+      "direction": "request",
+      "body": {
+        "query": "\n            query getCart($cartId: ID!) {\n                cart(id: $cartId) {\n                    lines(first: 100) {\n                        edges {\n                            node {\n                                id\n                            }\n                        }\n                    }\n                }\n            }\n        ",
+        "variables": {
+          "cartId": "gid://shopify/Cart/mockCart0001?key=mockKey0002"
+        }
+      }
+    },
+    {
+      "at": "2026-09-30T00:04:35.170Z",
+      "ms": 31322,
+      "direction": "response",
+      "body": {
+        "data": {
+          "cart": {
+            "lines": {
+              "edges": [
+                {
+                  "node": {
+                    "id": "gid://shopify/CartLine/faf8721e-de26-4caf-98ab-ee847f2411ac?cart=hWNHPST9voTdUlBnjfYDfs4m"
+                  }
+                },
+                {
+                  "node": {
+                    "id": "gid://shopify/CartLine/ea47c54c-886f-4d7b-ab3c-568f3ec32ef0?cart=hWNHPST9voTdUlBnjfYDfs4m"
+                  }
+                }
+              ]
+            }
+          }
+        },
+        "extensions": {
+          "cost": {
+            "requestedQueryCost": 20
+          }
+        }
+      }
+    },
+    {
+      "at": "2026-09-30T00:04:35.182Z",
+      "ms": 31334,
+      "direction": "request",
+      "body": {
+        "query": "\n            mutation removeCartLines($cartId: ID!, $lineIds: [ID!]!) {\n                cartLinesRemove(cartId: $cartId, lineIds: $lineIds) {\n                    cart {\n                        id\n                        lines(first: 10) {\n                            edges {\n                                node {\n                                    id\n                                    merchandise {\n                                        ... on ProductVariant {   \n                                            id\n                                        }\n                                    }\n                                }\n                            }\n                        }\n                    }\n                    userErrors {\n                        field\n                        message\n                    }\n                }\n            }\n        ",
+        "variables": {
+          "cartId": "gid://shopify/Cart/mockCart0001?key=mockKey0002",
+          "lineIds": [
+            "gid://shopify/CartLine/faf8721e-de26-4caf-98ab-ee847f2411ac?cart=hWNHPST9voTdUlBnjfYDfs4m",
+            "gid://shopify/CartLine/ea47c54c-886f-4d7b-ab3c-568f3ec32ef0?cart=hWNHPST9voTdUlBnjfYDfs4m"
+          ]
+        }
+      }
+    },
+    {
+      "at": "2026-09-30T00:04:35.725Z",
+      "ms": 31877,
+      "direction": "response",
+      "body": {
+        "data": {
+          "cartLinesRemove": {
+            "cart": {
+              "id": "gid://shopify/Cart/mockCart0001?key=mockKey0002",
+              "lines": {
+                "edges": []
+              }
+            },
+            "userErrors": []
+          }
+        },
+        "extensions": {
+          "cost": {
+            "requestedQueryCost": 25
+          }
+        }
+      }
+    },
+    {
+      "at": "2026-09-30T00:04:35.734Z",
+      "ms": 31886,
+      "direction": "request",
+      "body": {
+        "query": "\n            mutation addCartLines($cartId: ID!, $lines: [CartLineInput!]!) {\n                cartLinesAdd(cartId: $cartId, lines: $lines) {\n                    cart {\n                        id\n                        lines(first: 10) {\n                            edges {\n                                node {\n                                    id\n                                    quantity\n                                    merchandise {\n                                        ... on ProductVariant {   \n                                            id\n                                        }\n                                    }\n                                    sellingPlanAllocation {\n                                        sellingPlan {\n                                            id\n                                            name\n                                        }\n                                    }\n                                }\n                            }\n                        }\n                        cost {\n                            totalAmount {\n                                amount\n                                currencyCode\n                            }\n                            subtotalAmount {\n                                amount\n                                currencyCode\n                            }\n                            totalTaxAmount {\n                                amount\n                                currencyCode\n                            }\n                            totalDutyAmount {\n                                amount\n                                currencyCode\n                            }\n                        }\n                    }\n                    userErrors {\n                        field\n                        message\n                    }\n                }\n            }\n        ",
+        "variables": {
+          "cartId": "gid://shopify/Cart/mockCart0001?key=mockKey0002",
+          "lines": [
+            {
+              "quantity": 1,
+              "merchandiseId": "gid://shopify/ProductVariant/47890355650612",
+              "sellingPlanId": "gid://shopify/SellingPlan/3790110772",
+              "attributes": [
+                {
+                  "key": "_one_time_value",
+                  "value": "59.98"
+                }
+              ]
+            },
+            {
+              "quantity": 1,
+              "merchandiseId": "gid://shopify/ProductVariant/50569884565556",
+              "attributes": [
+                {
+                  "key": "_free_gift",
+                  "value": "true"
+                }
+              ]
+            },
+            {
+              "quantity": 1,
+              "merchandiseId": "gid://shopify/ProductVariant/48037798346804",
+              "attributes": [
+                {
+                  "key": "_free_gift",
+                  "value": "true"
+                }
+              ]
+            },
+            {
+              "quantity": 1,
+              "merchandiseId": "gid://shopify/ProductVariant/48292386373684",
+              "attributes": [
+                {
+                  "key": "_free_gift",
+                  "value": "true"
+                }
+              ]
+            },
+            {
+              "quantity": 1,
+              "merchandiseId": "gid://shopify/ProductVariant/48079663792180",
+              "sellingPlanId": "gid://shopify/SellingPlan/3667198004"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "at": "2026-09-30T00:04:37.041Z",
+      "ms": 33193,
+      "direction": "response",
+      "body": {
+        "data": {
+          "cartLinesAdd": {
+            "cart": {
+              "id": "gid://shopify/Cart/mockCart0001?key=mockKey0002",
+              "lines": {
+                "edges": [
+                  {
+                    "node": {
+                      "id": "gid://shopify/CartLine/52c4bbc3-ede3-427d-9179-264873507dc3?cart=hWNHPST9voTdUlBnjfYDfs4m",
+                      "quantity": 1,
+                      "merchandise": {
+                        "id": "gid://shopify/ProductVariant/48079663792180"
+                      },
+                      "sellingPlanAllocation": {
+                        "sellingPlan": {
+                          "id": "gid://shopify/SellingPlan/3667198004",
+                          "name": "Deliver every 30 days"
+                        }
+                      }
+                    }
+                  },
+                  {
+                    "node": {
+                      "id": "gid://shopify/CartLine/2fff63a5-acd8-4ae2-a9f6-fa3476ed4f45?cart=hWNHPST9voTdUlBnjfYDfs4m",
+                      "quantity": 1,
+                      "merchandise": {
+                        "id": "gid://shopify/ProductVariant/48292386373684"
+                      },
+                      "sellingPlanAllocation": null
+                    }
+                  },
+                  {
+                    "node": {
+                      "id": "gid://shopify/CartLine/3565e834-4f2a-4218-b62e-bfb4e23e5d71?cart=hWNHPST9voTdUlBnjfYDfs4m",
+                      "quantity": 1,
+                      "merchandise": {
+                        "id": "gid://shopify/ProductVariant/48037798346804"
+                      },
+                      "sellingPlanAllocation": null
+                    }
+                  },
+                  {
+                    "node": {
+                      "id": "gid://shopify/CartLine/1f838eee-38ba-4dd8-bf55-0bdbdf331009?cart=hWNHPST9voTdUlBnjfYDfs4m",
+                      "quantity": 1,
+                      "merchandise": {
+                        "id": "gid://shopify/ProductVariant/50569884565556"
+                      },
+                      "sellingPlanAllocation": null
+                    }
+                  },
+                  {
+                    "node": {
+                      "id": "gid://shopify/CartLine/faf6b03d-1be1-4299-b145-90d543edbf0a?cart=hWNHPST9voTdUlBnjfYDfs4m",
+                      "quantity": 1,
+                      "merchandise": {
+                        "id": "gid://shopify/ProductVariant/47890355650612"
+                      },
+                      "sellingPlanAllocation": {
+                        "sellingPlan": {
+                          "id": "gid://shopify/SellingPlan/3790110772",
+                          "name": "Deliver every 30 days"
+                        }
+                      }
+                    }
+                  }
+                ]
+              },
+              "cost": {
+                "totalAmount": {
+                  "amount": "59.98",
+                  "currencyCode": "USD"
+                },
+                "subtotalAmount": {
+                  "amount": "59.98",
+                  "currencyCode": "USD"
+                },
+                "totalTaxAmount": null,
+                "totalDutyAmount": null
+              }
+            },
+            "userErrors": []
+          }
+        },
+        "extensions": {
+          "cost": {
+            "requestedQueryCost": 38
+          }
+        }
+      }
+    },
+    {
+      "at": "2026-09-30T00:04:37.050Z",
+      "ms": 33202,
+      "direction": "request",
+      "body": {
+        "query": "\n            mutation updateCartAttributes($cartId: ID!, $attributes: [AttributeInput!]!) {\n                cartAttributesUpdate(cartId: $cartId, attributes: $attributes) {\n                    cart {\n                        id\n                        attributes {\n                            key\n                            value\n                        }\n                    }\n                    userErrors {\n                        field\n                        message\n                    }\n                }\n            }\n        ",
+        "variables": {
+          "cartId": "gid://shopify/Cart/mockCart0001?key=mockKey0002",
+          "attributes": [
+            {
+              "key": "package_type",
+              "value": "2-jars"
+            },
+            {
+              "key": "created_from",
+              "value": "offer_page"
+            },
+            {
+              "key": "offer_code",
+              "value": "EG41QGP"
+            },
+            {
+              "key": "preloaded",
+              "value": "true"
+            },
+            {
+              "key": "purchase_mode",
+              "value": "subscription"
+            },
+            {
+              "key": "environment",
+              "value": "headless"
+            },
+            {
+              "key": "page_type",
+              "value": "offer"
+            },
+            {
+              "key": "offer_name",
+              "value": "EG41-QUIZ-GIFT-PACK"
+            },
+            {
+              "key": "landing_page",
+              "value": "/offers/eg41-bof"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "at": "2026-09-30T00:04:37.789Z",
+      "ms": 33941,
+      "direction": "response",
+      "body": {
+        "data": {
+          "cartAttributesUpdate": {
+            "cart": {
+              "id": "gid://shopify/Cart/mockCart0001?key=mockKey0002",
+              "attributes": [
+                {
+                  "key": "package_type",
+                  "value": "2-jars"
+                },
+                {
+                  "key": "created_from",
+                  "value": "offer_page"
+                },
+                {
+                  "key": "offer_code",
+                  "value": "EG41QGP"
+                },
+                {
+                  "key": "preloaded",
+                  "value": "true"
+                },
+                {
+                  "key": "purchase_mode",
+                  "value": "subscription"
+                },
+                {
+                  "key": "environment",
+                  "value": "headless"
+                },
+                {
+                  "key": "page_type",
+                  "value": "offer"
+                },
+                {
+                  "key": "offer_name",
+                  "value": "EG41-QUIZ-GIFT-PACK"
+                },
+                {
+                  "key": "landing_page",
+                  "value": "/offers/eg41-bof"
+                }
+              ]
+            },
+            "userErrors": []
+          }
+        },
+        "extensions": {
+          "cost": {
+            "requestedQueryCost": 13
+          }
+        }
+      }
+    },
+    {
+      "at": "2026-09-30T00:04:37.800Z",
+      "ms": 33952,
+      "direction": "request",
+      "body": {
+        "query": "\n            mutation cartDiscountCodesUpdate($cartId: ID!, $discountCodes: [String!]) {\n                cartDiscountCodesUpdate(cartId: $cartId, discountCodes: $discountCodes) {\n                    cart {\n                        id\n                        discountCodes {\n                            applicable\n                            code\n                        }\n                        cost {\n                            totalAmount {\n                                amount\n                                currencyCode\n                            }\n                            subtotalAmount {\n                                amount\n                                currencyCode\n                            }\n                            totalTaxAmount {\n                                amount\n                                currencyCode\n                            }\n                            totalDutyAmount {\n                                amount\n                                currencyCode\n                            }\n                        }\n                    }\n                    userErrors {\n                        field\n                        message\n                    }\n                }\n            }\n        ",
+        "variables": {
+          "cartId": "gid://shopify/Cart/mockCart0001?key=mockKey0002",
+          "discountCodes": [
+            "FIRSTORDERDISCOUNT-FP-2PACK",
+            "FREE-SHIPPING-FIRST-TIME",
+            "FIRSTORDERDISCOUNT-60DAY"
+          ]
+        }
+      }
+    },
+    {
+      "at": "2026-09-30T00:04:38.743Z",
+      "ms": 34895,
+      "direction": "response",
+      "body": {
+        "data": {
+          "cartDiscountCodesUpdate": {
+            "cart": {
+              "id": "gid://shopify/Cart/mockCart0001?key=mockKey0002",
+              "discountCodes": [
+                {
+                  "applicable": true,
+                  "code": "FIRSTORDERDISCOUNT-FP-2PACK"
+                },
+                {
+                  "applicable": false,
+                  "code": "FIRSTORDERDISCOUNT-60DAY"
+                },
+                {
+                  "applicable": true,
+                  "code": "FREE-SHIPPING-FIRST-TIME"
+                }
+              ],
+              "cost": {
+                "totalAmount": {
+                  "amount": "39.98",
+                  "currencyCode": "USD"
+                },
+                "subtotalAmount": {
+                  "amount": "39.98",
+                  "currencyCode": "USD"
+                },
+                "totalTaxAmount": null,
+                "totalDutyAmount": null
+              }
+            },
+            "userErrors": []
+          }
+        },
+        "extensions": {
+          "cost": {
+            "requestedQueryCost": 18
+          }
+        }
+      }
+    },
+    {
+      "at": "2026-09-30T00:04:38.752Z",
+      "ms": 34904,
+      "direction": "request",
+      "body": {
+        "query": "\n            query checkoutURL($cartId: ID!) {\n                cart(id: $cartId) {\n                    checkoutUrl\n                }\n            }\n        ",
+        "variables": {
+          "cartId": "gid://shopify/Cart/mockCart0001?key=mockKey0002"
+        }
+      }
+    },
+    {
+      "at": "2026-09-30T00:04:38.904Z",
+      "ms": 35056,
+      "direction": "response",
+      "body": {
+        "data": {
+          "cart": {
+            "checkoutUrl": "https://shop.beautyco.example/cart/c/mockCart0001?key=EgE_k5RCb3MtCZhpHpVZxyw0NgapWgwNzEPHSU64lXoxN5SGwXFLHpVIVSvHwsHFPaLIDMj3KL4mMLASAnpLaFBLrrnrwB5gWGf-TDWEefPljjtBBpOSVKlJKljgH2sh0NK94CPlSsckh1y0y-H_jA%3D%3D&_s=mockParam0003&_y=mockParam0004"
+          }
+        },
+        "extensions": {
+          "cost": {
+            "requestedQueryCost": 1
+          }
+        }
+      }
+    },
+    {
+      "at": "2026-09-30T00:04:58.583Z",
+      "ms": 54735,
+      "direction": "request",
+      "body": {
+        "query": "query {\n        shop {\n          termsOfService { title body }\n          privacyPolicy { title body }\n        }\n      }"
+      }
+    },
+    {
+      "at": "2026-09-30T00:04:58.585Z",
+      "ms": 54737,
+      "direction": "request",
+      "body": {
+        "query": "query shopMetafield{\n    shop {\n      metafield(namespace:\"custom\", key: \"summary_savings_title\") {\n        value\n      }\n    }\n}"
+      }
+    },
+    {
+      "at": "2026-09-30T00:04:58.601Z",
+      "ms": 54753,
+      "direction": "request",
+      "body": {
+        "query": "query shopMetafield{\n    shop {\n      metafield(namespace:\"custom\", key: \"summary_savings_title\") {\n        value\n      }\n    }\n}"
+      }
+    },
+    {
+      "at": "2026-09-30T00:04:58.602Z",
+      "ms": 54754,
+      "direction": "request",
+      "body": {
+        "query": "query shopMetafield{\n    shop {\n      metafield(namespace:\"custom\", key: \"summary_savings_title\") {\n        value\n      }\n    }\n}"
+      }
+    },
+    {
+      "at": "2026-09-30T00:04:58.603Z",
+      "ms": 54755,
+      "direction": "request",
+      "body": {
+        "query": "query shopMetafield{\n    shop {\n      metafield(namespace:\"custom\", key: \"summary_savings_title\") {\n        value\n      }\n    }\n}"
+      }
+    },
+    {
+      "at": "2026-09-30T00:04:58.603Z",
+      "ms": 54755,
+      "direction": "request",
+      "body": {
+        "query": "query shopMetafield{\n    shop {\n      metafield(namespace:\"custom\", key: \"summary_savings_title\") {\n        value\n      }\n    }\n}"
+      }
+    },
+    {
+      "at": "2026-09-30T00:04:58.603Z",
+      "ms": 54755,
+      "direction": "request",
+      "body": {
+        "query": "query shopMetafield{\n    shop {\n      metafield(namespace:\"custom\", key: \"summary_savings_title\") {\n        value\n      }\n    }\n}"
+      }
+    },
+    {
+      "at": "2026-09-30T00:04:58.629Z",
+      "ms": 54781,
+      "direction": "request",
+      "body": {
+        "query": "#graphql\n  query ProductSellingPlans($id: ID!) {\n    node(id: $id) {\n      ... on Product {\n        id\n        sellingPlanGroups(first: 50) {\n          nodes {\n            appName\n            sellingPlans(first: 100) {\n              nodes {\n                id\n              }\n            }\n          }\n        }\n      }\n    }\n  }\n",
+        "variables": {
+          "id": "gid://shopify/Product/8845892681780"
+        }
+      }
+    },
+    {
+      "at": "2026-09-30T00:04:58.629Z",
+      "ms": 54781,
+      "direction": "request",
+      "body": {
+        "query": "#graphql\n  query ProductSellingPlans($id: ID!) {\n    node(id: $id) {\n      ... on Product {\n        id\n        sellingPlanGroups(first: 50) {\n          nodes {\n            appName\n            sellingPlans(first: 100) {\n              nodes {\n                id\n              }\n            }\n          }\n        }\n      }\n    }\n  }\n",
+        "variables": {
+          "id": "gid://shopify/Product/8892458500148"
+        }
+      }
+    },
+    {
+      "at": "2026-09-30T00:04:58.642Z",
+      "ms": 54794,
+      "direction": "request",
+      "body": {
+        "query": "query shopMetafield {\n      shop {\n        tbyb_title: metafield(namespace: \"custom\", key: \"tbyb_title\") {\n          value\n        }\n        tbyb_description: metafield(namespace: \"custom\", key: \"tbyb_description\") {\n          value\n        }\n      }\n    }"
+      }
+    },
+    {
+      "at": "2026-09-30T00:04:58.664Z",
+      "ms": 54816,
+      "direction": "request",
+      "body": {
+        "query": "query shopMetafield {\n      shop {\n        tbyb_title: metafield(namespace: \"custom\", key: \"tbyb_title\") {\n          value\n        }\n        tbyb_description: metafield(namespace: \"custom\", key: \"tbyb_description\") {\n          value\n        }\n      }\n    }"
+      }
+    },
+    {
+      "at": "2026-09-30T00:04:58.679Z",
+      "ms": 54831,
+      "direction": "response",
+      "body": {
+        "data": {
+          "shop": {
+            "termsOfService": {
+              "title": "Terms of Service",
+              "body": "<p>Mock termsOfService text for fixtures.</p>"
+            },
+            "privacyPolicy": {
+              "title": "Privacy Policy",
+              "body": "<p>Mock privacyPolicy text for fixtures.</p>"
+            }
+          }
+        },
+        "extensions": {
+          "cost": {
+            "requestedQueryCost": 3
+          }
+        }
+      }
+    },
+    {
+      "at": "2026-09-30T00:04:58.685Z",
+      "ms": 54837,
+      "direction": "request",
+      "body": {
+        "query": "query {\n            shop {\n              metafield(namespace: \"checkout_extensions\", key: \"coupon_code_gift_mappings\") {\n                value\n              }\n            }\n          }"
+      }
+    },
+    {
+      "at": "2026-09-30T00:04:58.773Z",
+      "ms": 54925,
+      "direction": "response",
+      "body": {
+        "data": {
+          "shop": {
+            "metafield": {
+              "value": "{\"gid://shopify/ProductVariant/41149227499572\":[\"EYE20GIFT\",\"ARM20GIFT\",\"CREAM20GIFT\"],\"gid://shopify/ProductVariant/43161082855476\":[\"EYEGIFT\",\"FIRMING\"],\"gid://shopify/ProductVariant/46976133562420\":[\"CREAMGIFT\",\"AW4NC\",\"FOREVER\",\"LP3CR2K\",\"C1BC1AWC\",\"AFREECREAM\",\"ROSA26\",\"TWO4ONE\"],\"gid://shopify/ProductVariant/45046480076852\":[\"FREEGLOSS\",\"GLOSSGIFT\"],\"gid://shopify/ProductVariant/46975629721652\":[\"SC7X8\",\"TY32B\",\"ACBS45\",\"FREESCRUB\",\"NEWSUB\"],\"gid://shopify/ProductVariant/43318887481396\":[\"CPXE8TR9\",\"S2HGER45\",\"BTG25N\",\"TRAVELSIZE\"],\"gid://shopify/ProductVariant/46067580567604\":[\"BEAUTYCOGIFT\"],\"gid://shopify/ProductVariant/45842407260212\":[\"FIRM50\"],\"gid://shopify/ProductVariant/43718907494452\":[\"50FIRM\"],\"gid://shopify/ProductVariant/43014690177076\":[\"DEWY25\"],\"gid://shopify/ProductVariant/46916063887412\":[\"CPG54R9\",\"DEVTEST\"],\"gid://shopify/ProductVariant/46976708116532\":[\"FREEGIFT2\"],\"gid://shopify/ProductVariant/45030542213172\":[\"MINIGIFT\"],\"gid://shopify/ProductVariant/46975582634036\":[\"WHOOPS\"],\"gid://shopify/ProductVariant/46976314277940\":[\"VITAMINC\"],\"gid://shopify/ProductVariant/46976195199028\":[\"FEBGIFT\"],\"gid://shopify/ProductVariant/46976318111796\":[\"LUCKYME\"],\"gid://shopify/ProductVariant/47443094274100\":[\"SPOOKY\"]}"
+            }
+          }
+        },
+        "extensions": {
+          "cost": {
+            "requestedQueryCost": 2
+          }
+        }
+      }
+    },
+    {
+      "at": "2026-09-30T00:05:00.359Z",
+      "ms": 56511,
+      "direction": "request",
+      "body": {
+        "query": "query shopMetafield{\n    shop {\n      metafield(namespace:\"custom\", key: \"summary_savings_title\") {\n        value\n      }\n    }\n}"
+      }
+    },
+    {
+      "at": "2026-09-30T00:05:00.359Z",
+      "ms": 56511,
+      "direction": "request",
+      "body": {
+        "query": "query shopMetafield{\n    shop {\n      metafield(namespace:\"custom\", key: \"summary_savings_title\") {\n        value\n      }\n    }\n}"
+      }
+    },
+    {
+      "at": "2026-09-30T00:05:00.359Z",
+      "ms": 56511,
+      "direction": "request",
+      "body": {
+        "query": "query shopMetafield{\n    shop {\n      metafield(namespace:\"custom\", key: \"summary_savings_title\") {\n        value\n      }\n    }\n}"
+      }
+    },
+    {
+      "at": "2026-09-30T00:05:00.444Z",
+      "ms": 56596,
+      "direction": "response",
+      "body": {
+        "data": {
+          "shop": {
+            "metafield": {
+              "value": "TOTAL SAVINGS"
+            }
+          }
+        },
+        "extensions": {
+          "cost": {
+            "requestedQueryCost": 2
+          }
+        }
+      }
+    },
+    {
+      "at": "2026-09-30T00:05:03.718Z",
+      "ms": 59870,
+      "direction": "response",
+      "body": {
+        "data": {
+          "shop": {
+            "metafield": {
+              "value": "TOTAL SAVINGS"
+            }
+          }
+        },
+        "extensions": {
+          "cost": {
+            "requestedQueryCost": 2
+          }
+        }
+      }
+    },
+    {
+      "at": "2026-09-30T00:05:03.730Z",
+      "ms": 59882,
+      "direction": "response",
+      "body": {
+        "data": {
+          "shop": {
+            "metafield": {
+              "value": "TOTAL SAVINGS"
+            }
+          }
+        },
+        "extensions": {
+          "cost": {
+            "requestedQueryCost": 2
+          }
+        }
+      }
+    },
+    {
+      "at": "2026-09-30T00:05:03.732Z",
+      "ms": 59884,
+      "direction": "response",
+      "body": {
+        "data": {
+          "shop": {
+            "metafield": {
+              "value": "TOTAL SAVINGS"
+            }
+          }
+        },
+        "extensions": {
+          "cost": {
+            "requestedQueryCost": 2
+          }
+        }
+      }
+    },
+    {
+      "at": "2026-09-30T00:05:03.732Z",
+      "ms": 59884,
+      "direction": "response",
+      "body": {
+        "data": {
+          "shop": {
+            "metafield": {
+              "value": "TOTAL SAVINGS"
+            }
+          }
+        },
+        "extensions": {
+          "cost": {
+            "requestedQueryCost": 2
+          }
+        }
+      }
+    },
+    {
+      "at": "2026-09-30T00:05:03.740Z",
+      "ms": 59892,
+      "direction": "response",
+      "body": {
+        "data": {
+          "shop": {
+            "metafield": {
+              "value": "TOTAL SAVINGS"
+            }
+          }
+        },
+        "extensions": {
+          "cost": {
+            "requestedQueryCost": 2
+          }
+        }
+      }
+    },
+    {
+      "at": "2026-09-30T00:05:03.754Z",
+      "ms": 59906,
+      "direction": "response",
+      "body": {
+        "data": {
+          "node": {
+            "id": "gid://shopify/Product/8892458500148",
+            "sellingPlanGroups": {
+              "nodes": [
+                {
+                  "appName": "5284869",
+                  "sellingPlans": {
+                    "nodes": [
+                      {
+                        "id": "gid://shopify/SellingPlan/3667198004"
+                      },
+                      {
+                        "id": "gid://shopify/SellingPlan/3804397620"
+                      }
+                    ]
+                  }
+                }
+              ]
+            }
+          }
+        },
+        "extensions": {
+          "cost": {
+            "requestedQueryCost": 79
+          }
+        }
+      }
+    },
+    {
+      "at": "2026-09-30T00:05:03.770Z",
+      "ms": 59922,
+      "direction": "response",
+      "body": {
+        "data": {
+          "node": {
+            "id": "gid://shopify/Product/8845892681780",
+            "sellingPlanGroups": {
+              "nodes": [
+                {
+                  "appName": "5284869",
+                  "sellingPlans": {
+                    "nodes": [
+                      {
+                        "id": "gid://shopify/SellingPlan/3561390132"
+                      }
+                    ]
+                  }
+                },
+                {
+                  "appName": "5284869",
+                  "sellingPlans": {
+                    "nodes": [
+                      {
+                        "id": "gid://shopify/SellingPlan/3626663988"
+                      }
+                    ]
+                  }
+                },
+                {
+                  "appName": "5284869",
+                  "sellingPlans": {
+                    "nodes": [
+                      {
+                        "id": "gid://shopify/SellingPlan/3666018356"
+                      },
+                      {
+                        "id": "gid://shopify/SellingPlan/3666051124"
+                      },
+                      {
+                        "id": "gid://shopify/SellingPlan/3666083892"
+                      }
+                    ]
+                  }
+                },
+                {
+                  "appName": "5284869",
+                  "sellingPlans": {
+                    "nodes": [
+                      {
+                        "id": "gid://shopify/SellingPlan/3790110772"
+                      }
+                    ]
+                  }
+                }
+              ]
+            }
+          }
+        },
+        "extensions": {
+          "cost": {
+            "requestedQueryCost": 79
+          }
+        }
+      }
+    },
+    {
+      "at": "2026-09-30T00:05:03.770Z",
+      "ms": 59922,
+      "direction": "response",
+      "body": {
+        "data": {
+          "shop": {
+            "metafield": {
+              "value": "TOTAL SAVINGS"
+            }
+          }
+        },
+        "extensions": {
+          "cost": {
+            "requestedQueryCost": 2
+          }
+        }
+      }
+    },
+    {
+      "at": "2026-09-30T00:05:03.802Z",
+      "ms": 59954,
+      "direction": "response",
+      "body": {
+        "data": {
+          "shop": {
+            "tbyb_title": {
+              "value": "Try a full-size product at home for 14 days."
+            },
+            "tbyb_description": {
+              "value": "Love it? Keep it and pay. Not for you? Return it and don't pay."
+            }
+          }
+        },
+        "extensions": {
+          "cost": {
+            "requestedQueryCost": 3
+          }
+        }
+      }
+    },
+    {
+      "at": "2026-09-30T00:05:03.841Z",
+      "ms": 59993,
+      "direction": "response",
+      "body": {
+        "data": {
+          "shop": {
+            "tbyb_title": {
+              "value": "Try a full-size product at home for 14 days."
+            },
+            "tbyb_description": {
+              "value": "Love it? Keep it and pay. Not for you? Return it and don't pay."
+            }
+          }
+        },
+        "extensions": {
+          "cost": {
+            "requestedQueryCost": 3
+          }
+        }
+      }
+    },
+    {
+      "at": "2026-09-30T00:05:05.193Z",
+      "ms": 61345,
+      "direction": "request",
+      "body": {
+        "query": "query shopMetafield{\n    shop {\n      metafield(namespace:\"custom\", key: \"summary_savings_title\") {\n        value\n      }\n    }\n}"
+      }
+    },
+    {
+      "at": "2026-09-30T00:05:05.194Z",
+      "ms": 61346,
+      "direction": "request",
+      "body": {
+        "query": "query shopMetafield{\n    shop {\n      metafield(namespace:\"custom\", key: \"summary_savings_title\") {\n        value\n      }\n    }\n}"
+      }
+    },
+    {
+      "at": "2026-09-30T00:05:05.194Z",
+      "ms": 61346,
+      "direction": "request",
+      "body": {
+        "query": "query shopMetafield{\n    shop {\n      metafield(namespace:\"custom\", key: \"summary_savings_title\") {\n        value\n      }\n    }\n}"
+      }
+    },
+    {
+      "at": "2026-09-30T00:05:05.194Z",
+      "ms": 61346,
+      "direction": "request",
+      "body": {
+        "query": "query shopMetafield{\n    shop {\n      metafield(namespace:\"custom\", key: \"summary_savings_title\") {\n        value\n      }\n    }\n}"
+      }
+    },
+    {
+      "at": "2026-09-30T00:05:05.195Z",
+      "ms": 61347,
+      "direction": "request",
+      "body": {
+        "query": "query shopMetafield {\n      shop {\n        tbyb_title: metafield(namespace: \"custom\", key: \"tbyb_title\") {\n          value\n        }\n        tbyb_description: metafield(namespace: \"custom\", key: \"tbyb_description\") {\n          value\n        }\n      }\n    }"
+      }
+    },
+    {
+      "at": "2026-09-30T00:05:05.272Z",
+      "ms": 61424,
+      "direction": "response",
+      "body": {
+        "data": {
+          "shop": {
+            "metafield": {
+              "value": "TOTAL SAVINGS"
+            }
+          }
+        },
+        "extensions": {
+          "cost": {
+            "requestedQueryCost": 2
+          }
+        }
+      }
+    },
+    {
+      "at": "2026-09-30T00:05:05.280Z",
+      "ms": 61432,
+      "direction": "response",
+      "body": {
+        "data": {
+          "shop": {
+            "metafield": {
+              "value": "TOTAL SAVINGS"
+            }
+          }
+        },
+        "extensions": {
+          "cost": {
+            "requestedQueryCost": 2
+          }
+        }
+      }
+    },
+    {
+      "at": "2026-09-30T00:05:05.283Z",
+      "ms": 61435,
+      "direction": "response",
+      "body": {
+        "data": {
+          "shop": {
+            "tbyb_title": {
+              "value": "Try a full-size product at home for 14 days."
+            },
+            "tbyb_description": {
+              "value": "Love it? Keep it and pay. Not for you? Return it and don't pay."
+            }
+          }
+        },
+        "extensions": {
+          "cost": {
+            "requestedQueryCost": 3
+          }
+        }
+      }
+    },
+    {
+      "at": "2026-09-30T00:05:05.286Z",
+      "ms": 61438,
+      "direction": "response",
+      "body": {
+        "data": {
+          "shop": {
+            "metafield": {
+              "value": "TOTAL SAVINGS"
+            }
+          }
+        },
+        "extensions": {
+          "cost": {
+            "requestedQueryCost": 2
+          }
+        }
+      }
+    },
+    {
+      "at": "2026-09-30T00:05:05.286Z",
+      "ms": 61438,
+      "direction": "response",
+      "body": {
+        "data": {
+          "shop": {
+            "metafield": {
+              "value": "TOTAL SAVINGS"
+            }
+          }
+        },
+        "extensions": {
+          "cost": {
+            "requestedQueryCost": 2
+          }
+        }
+      }
+    },
+    {
+      "at": "2026-09-30T00:05:05.476Z",
+      "ms": 61628,
+      "direction": "response",
+      "body": {
+        "data": {
+          "shop": {
+            "metafield": {
+              "value": "TOTAL SAVINGS"
+            }
+          }
+        },
+        "extensions": {
+          "cost": {
+            "requestedQueryCost": 2
+          }
+        }
+      }
+    },
+    {
+      "at": "2026-09-30T00:05:05.486Z",
+      "ms": 61638,
+      "direction": "response",
+      "body": {
+        "data": {
+          "shop": {
+            "metafield": {
+              "value": "TOTAL SAVINGS"
+            }
+          }
+        },
+        "extensions": {
+          "cost": {
+            "requestedQueryCost": 2
+          }
+        }
+      }
+    },
+    {
+      "at": "2026-09-30T00:05:06.863Z",
+      "ms": 63015,
+      "direction": "request",
+      "body": {
+        "query": "query shopMetafield{\n    shop {\n      metafield(namespace:\"custom\", key: \"summary_savings_title\") {\n        value\n      }\n    }\n}"
+      }
+    },
+    {
+      "at": "2026-09-30T00:05:06.863Z",
+      "ms": 63015,
+      "direction": "request",
+      "body": {
+        "query": "query shopMetafield{\n    shop {\n      metafield(namespace:\"custom\", key: \"summary_savings_title\") {\n        value\n      }\n    }\n}"
+      }
+    },
+    {
+      "at": "2026-09-30T00:05:06.864Z",
+      "ms": 63016,
+      "direction": "request",
+      "body": {
+        "query": "query shopMetafield{\n    shop {\n      metafield(namespace:\"custom\", key: \"summary_savings_title\") {\n        value\n      }\n    }\n}"
+      }
+    },
+    {
+      "at": "2026-09-30T00:05:06.956Z",
+      "ms": 63108,
+      "direction": "response",
+      "body": {
+        "data": {
+          "shop": {
+            "metafield": {
+              "value": "TOTAL SAVINGS"
+            }
+          }
+        },
+        "extensions": {
+          "cost": {
+            "requestedQueryCost": 2
+          }
+        }
+      }
+    },
+    {
+      "at": "2026-09-30T00:05:06.957Z",
+      "ms": 63109,
+      "direction": "response",
+      "body": {
+        "data": {
+          "shop": {
+            "metafield": {
+              "value": "TOTAL SAVINGS"
+            }
+          }
+        },
+        "extensions": {
+          "cost": {
+            "requestedQueryCost": 2
+          }
+        }
+      }
+    },
+    {
+      "at": "2026-09-30T00:05:06.972Z",
+      "ms": 63124,
+      "direction": "response",
+      "body": {
+        "data": {
+          "shop": {
+            "metafield": {
+              "value": "TOTAL SAVINGS"
+            }
+          }
+        },
+        "extensions": {
+          "cost": {
+            "requestedQueryCost": 2
+          }
+        }
+      }
+    }
+  ],
+  "scriptUrls": [],
+  "offerBundles": [
+    {
+      "url": "https://cdn-wf.beautyco.example/js/offers/eg41-quiz-gift-pack.js",
+      "sha256": "02b0f41e48f19401258783eda3c43078fe13305ba3227b71d9bcaaf97c614cb1",
+      "status": 200
+    }
+  ],
+  "errors": [],
+  "safety": {
+    "emailEntered": false,
+    "phoneEntered": false,
+    "paymentEntered": false,
+    "orderSubmitClicked": false
+  },
+  "didQuiz": true,
+  "beforeCheckout": {
+    "at": "2026-09-30T00:04:40.068Z",
+    "ms": 36220,
+    "state": {
+      "cartId": "gid://shopify/Cart/mockCart0001?key=mockKey0002",
+      "checkoutUrl": "https://shop.beautyco.example/cart/c/mockCart0001?key=EgE_k5RCb3MtCZhpHpVZxyw0NgapWgwNzEPHSU64lXoxN5SGwXFLHpVIVSvHwsHFPaLIDMj3KL4mMLASAnpLaFBLrrnrwB5gWGf-TDWEefPljjtBBpOSVKlJKljgH2sh0NK94CPlSsckh1y0y-H_jA%3D%3D&_s=mockParam0003&_y=mockParam0004&nc=1790726643848",
+      "packageType": "2-jars",
+      "purchaseMode": "subscription",
+      "timestamp": 1790726678911
+    },
+    "ui": {
+      "text": "★★★★★\n180,000+ BEAUTY CO. Reviews\nInstant Lift Eye Gel\nEND OF SUMMER SALE SPECIAL\n01\n:\n45\n:\n40\nHere's what we recommend based on your answers\nYou picked under-eye bags — that calls for our Targeted Fix deal.\n← Change concerns\nBEST DEAL\n3 Pack\n$16.99\nPER TUBE\nSAVE 67%\n2 Pack\n$19.99\nPER TUBE\nSAVE 64%\nRECOMMENDED\n1 Pack\n$23.99\nPER TUBE\nSAVE 20%\nInstant Lift Eye Gel - 2 Pack\n$19.99/each\n$29.99\n\n30 day supply for 2 areas of concern — treat both zones without rationing. Two tubes mean you can treat both areas twice daily without rationing, so you never have to choose.\n\n✓ FREE SHIPPING\n\n🎁 END OF SUMMER SALE SPECIAL\n\nExclusive free gifts on orders placed today — you have unlocked all 4\n\nFREE $6.99\nFREE $29.99\nFREE $39.99\nFREE $10.00\n✓\nFree Shipping\n✓\nPlumping Lip Gloss\n✓\nFull Size Tighten and Lift Neck Cream\n✓\nMystery Gift\n60-day money-back guarantee\n‍Not happy with your results? Get a full refund — no questions asked\n\nSubscribe & Save - Every 30 Days - 64% Off First Order\n\nTRY IT RISK FREE\nMembership club benefits\nRenews every 30 days at full price\nAdjust products, shipments or cancel anytime\nTRY IT ONCE — NO AUTOSHIP, $27.99 EACH\nVisibly reduces the look of:\nCrow’s feet\nEye bags\nFine lines\nPuffiness\nDark circles\nWrinkles\nIngredients\nHow To Use",
+      "cards": [
+        {
+          "option": "3",
+          "class": "pb-quantity__card cc-qgp-vcard",
+          "aria": null,
+          "text": "BEST DEAL\n3 Pack\n$16.99\nPER TUBE\nSAVE 67%"
+        },
+        {
+          "option": "2",
+          "class": "pb-quantity__card cc-qgp-vcard os--selected",
+          "aria": null,
+          "text": "2 Pack\n$19.99\nPER TUBE\nSAVE 64%"
+        },
+        {
+          "option": "1",
+          "class": "pb-quantity__card cc-qgp-vcard",
+          "aria": null,
+          "text": "RECOMMENDED\n1 Pack\n$23.99\nPER TUBE\nSAVE 20%"
+        }
+      ],
+      "toggles": [
+        {
+          "text": "TRY IT ONCE — NO AUTOSHIP, $27.99 EACH",
+          "class": "qz-otp-toggle w-button"
+        }
+      ]
+    },
+    "screenshotAt": {
+      "at": "2026-09-30T00:04:40.205Z",
+      "ms": 36357
+    }
+  },
+  "checkoutClick": {
+    "at": "2026-09-30T00:04:40.205Z",
+    "ms": 36357
+  },
+  "destinationUrl": "https://shop.beautyco.example/cart/c/mockCart0001?key=EgE_k5RCb3MtCZhpHpVZxyw0NgapWgwNzEPHSU64lXoxN5SGwXFLHpVIVSvHwsHFPaLIDMj3KL4mMLASAnpLaFBLrrnrwB5gWGf-TDWEefPljjtBBpOSVKlJKljgH2sh0NK94CPlSsckh1y0y-H_jA%3D%3D&_s=mockParam0003&_y=mockParam0004&nc=1790726643848",
+  "navigationAt": {
+    "at": "2026-09-30T00:04:41.249Z",
+    "ms": 37401
+  },
+  "destinationCart": {
+    "data": {
+      "cart": {
+        "id": "gid://shopify/Cart/mockCart0001?key=mockKey0002",
+        "discountCodes": [
+          {
+            "code": "FIRSTORDERDISCOUNT-FP-2PACK",
+            "applicable": true
+          },
+          {
+            "code": "FIRSTORDERDISCOUNT-60DAY",
+            "applicable": false
+          },
+          {
+            "code": "FREE-SHIPPING-FIRST-TIME",
+            "applicable": true
+          }
+        ],
+        "cost": {
+          "subtotalAmount": {
+            "amount": "39.98",
+            "currencyCode": "USD"
+          },
+          "totalAmount": {
+            "amount": "39.98",
+            "currencyCode": "USD"
+          },
+          "totalTaxAmount": null
+        },
+        "lines": {
+          "nodes": [
+            {
+              "quantity": 1,
+              "merchandise": {
+                "id": "gid://shopify/ProductVariant/48079663792180",
+                "title": "Default Title",
+                "price": {
+                  "amount": "0.01",
+                  "currencyCode": "USD"
+                },
+                "product": {
+                  "title": "60-Day Satisfaction Guarantee"
+                }
+              },
+              "cost": {
+                "amountPerQuantity": {
+                  "amount": "0.0",
+                  "currencyCode": "USD"
+                },
+                "subtotalAmount": {
+                  "amount": "0.0",
+                  "currencyCode": "USD"
+                },
+                "totalAmount": {
+                  "amount": "0.0",
+                  "currencyCode": "USD"
+                }
+              },
+              "discountAllocations": [],
+              "sellingPlanAllocation": {
+                "sellingPlan": {
+                  "id": "gid://shopify/SellingPlan/3667198004",
+                  "name": "Deliver every 30 days",
+                  "recurringDeliveries": true,
+                  "description": ""
+                },
+                "priceAdjustments": [
+                  {
+                    "price": {
+                      "amount": "0.0",
+                      "currencyCode": "USD"
+                    },
+                    "perDeliveryPrice": {
+                      "amount": "0.0",
+                      "currencyCode": "USD"
+                    }
+                  }
+                ]
+              }
+            },
+            {
+              "quantity": 1,
+              "merchandise": {
+                "id": "gid://shopify/ProductVariant/48292386373684",
+                "title": "Default Title",
+                "price": {
+                  "amount": "5.0",
+                  "currencyCode": "USD"
+                },
+                "product": {
+                  "title": "Mystery Gift - Free"
+                }
+              },
+              "cost": {
+                "amountPerQuantity": {
+                  "amount": "5.0",
+                  "currencyCode": "USD"
+                },
+                "subtotalAmount": {
+                  "amount": "5.0",
+                  "currencyCode": "USD"
+                },
+                "totalAmount": {
+                  "amount": "0.0",
+                  "currencyCode": "USD"
+                }
+              },
+              "discountAllocations": [
+                {
+                  "discountedAmount": {
+                    "amount": "5.0",
+                    "currencyCode": "USD"
+                  }
+                }
+              ],
+              "sellingPlanAllocation": null
+            },
+            {
+              "quantity": 1,
+              "merchandise": {
+                "id": "gid://shopify/ProductVariant/48037798346804",
+                "title": "1 Jar",
+                "price": {
+                  "amount": "39.99",
+                  "currencyCode": "USD"
+                },
+                "product": {
+                  "title": "Tighten & Lift Neck Cream - Free Gift"
+                }
+              },
+              "cost": {
+                "amountPerQuantity": {
+                  "amount": "39.99",
+                  "currencyCode": "USD"
+                },
+                "subtotalAmount": {
+                  "amount": "39.99",
+                  "currencyCode": "USD"
+                },
+                "totalAmount": {
+                  "amount": "0.0",
+                  "currencyCode": "USD"
+                }
+              },
+              "discountAllocations": [
+                {
+                  "discountedAmount": {
+                    "amount": "39.99",
+                    "currencyCode": "USD"
+                  }
+                }
+              ],
+              "sellingPlanAllocation": null
+            },
+            {
+              "quantity": 1,
+              "merchandise": {
+                "id": "gid://shopify/ProductVariant/50569884565556",
+                "title": "Default Title",
+                "price": {
+                  "amount": "30.0",
+                  "currencyCode": "USD"
+                },
+                "product": {
+                  "title": "Plumping Lip Gloss Gift - Free Gift"
+                }
+              },
+              "cost": {
+                "amountPerQuantity": {
+                  "amount": "30.0",
+                  "currencyCode": "USD"
+                },
+                "subtotalAmount": {
+                  "amount": "30.0",
+                  "currencyCode": "USD"
+                },
+                "totalAmount": {
+                  "amount": "0.0",
+                  "currencyCode": "USD"
+                }
+              },
+              "discountAllocations": [
+                {
+                  "discountedAmount": {
+                    "amount": "30.0",
+                    "currencyCode": "USD"
+                  }
+                }
+              ],
+              "sellingPlanAllocation": null
+            },
+            {
+              "quantity": 1,
+              "merchandise": {
+                "id": "gid://shopify/ProductVariant/47890355650612",
+                "title": "Default Title",
+                "price": {
+                  "amount": "59.98",
+                  "currencyCode": "USD"
+                },
+                "product": {
+                  "title": "Instant Lift Eye Gel - Double Coverage"
+                }
+              },
+              "cost": {
+                "amountPerQuantity": {
+                  "amount": "59.98",
+                  "currencyCode": "USD"
+                },
+                "subtotalAmount": {
+                  "amount": "59.98",
+                  "currencyCode": "USD"
+                },
+                "totalAmount": {
+                  "amount": "39.98",
+                  "currencyCode": "USD"
+                }
+              },
+              "discountAllocations": [
+                {
+                  "discountedAmount": {
+                    "amount": "20.0",
+                    "currencyCode": "USD"
+                  }
+                }
+              ],
+              "sellingPlanAllocation": {
+                "sellingPlan": {
+                  "id": "gid://shopify/SellingPlan/3790110772",
+                  "name": "Deliver every 30 days",
+                  "recurringDeliveries": true,
+                  "description": ""
+                },
+                "priceAdjustments": [
+                  {
+                    "price": {
+                      "amount": "59.98",
+                      "currencyCode": "USD"
+                    },
+                    "perDeliveryPrice": {
+                      "amount": "59.98",
+                      "currencyCode": "USD"
+                    }
+                  }
+                ]
+              }
+            }
+          ]
+        }
+      }
+    },
+    "extensions": {
+      "cost": {
+        "requestedQueryCost": 82
+      }
+    }
+  },
+  "destinationCartLater": {
+    "data": {
+      "cart": {
+        "id": "gid://shopify/Cart/mockCart0001?key=mockKey0002",
+        "discountCodes": [
+          {
+            "code": "FIRSTORDERDISCOUNT-FP-2PACK",
+            "applicable": true
+          },
+          {
+            "code": "FIRSTORDERDISCOUNT-60DAY",
+            "applicable": false
+          },
+          {
+            "code": "FREE-SHIPPING-FIRST-TIME",
+            "applicable": true
+          }
+        ],
+        "cost": {
+          "subtotalAmount": {
+            "amount": "39.98",
+            "currencyCode": "USD"
+          },
+          "totalAmount": {
+            "amount": "39.98",
+            "currencyCode": "USD"
+          },
+          "totalTaxAmount": null
+        },
+        "lines": {
+          "nodes": [
+            {
+              "quantity": 1,
+              "merchandise": {
+                "id": "gid://shopify/ProductVariant/48079663792180",
+                "title": "Default Title",
+                "price": {
+                  "amount": "0.01",
+                  "currencyCode": "USD"
+                },
+                "product": {
+                  "title": "60-Day Satisfaction Guarantee"
+                }
+              },
+              "cost": {
+                "amountPerQuantity": {
+                  "amount": "0.0",
+                  "currencyCode": "USD"
+                },
+                "subtotalAmount": {
+                  "amount": "0.0",
+                  "currencyCode": "USD"
+                },
+                "totalAmount": {
+                  "amount": "0.0",
+                  "currencyCode": "USD"
+                }
+              },
+              "discountAllocations": [],
+              "sellingPlanAllocation": {
+                "sellingPlan": {
+                  "id": "gid://shopify/SellingPlan/3667198004",
+                  "name": "Deliver every 30 days",
+                  "recurringDeliveries": true,
+                  "description": ""
+                },
+                "priceAdjustments": [
+                  {
+                    "price": {
+                      "amount": "0.0",
+                      "currencyCode": "USD"
+                    },
+                    "perDeliveryPrice": {
+                      "amount": "0.0",
+                      "currencyCode": "USD"
+                    }
+                  }
+                ]
+              }
+            },
+            {
+              "quantity": 1,
+              "merchandise": {
+                "id": "gid://shopify/ProductVariant/48292386373684",
+                "title": "Default Title",
+                "price": {
+                  "amount": "5.0",
+                  "currencyCode": "USD"
+                },
+                "product": {
+                  "title": "Mystery Gift - Free"
+                }
+              },
+              "cost": {
+                "amountPerQuantity": {
+                  "amount": "5.0",
+                  "currencyCode": "USD"
+                },
+                "subtotalAmount": {
+                  "amount": "5.0",
+                  "currencyCode": "USD"
+                },
+                "totalAmount": {
+                  "amount": "0.0",
+                  "currencyCode": "USD"
+                }
+              },
+              "discountAllocations": [
+                {
+                  "discountedAmount": {
+                    "amount": "5.0",
+                    "currencyCode": "USD"
+                  }
+                }
+              ],
+              "sellingPlanAllocation": null
+            },
+            {
+              "quantity": 1,
+              "merchandise": {
+                "id": "gid://shopify/ProductVariant/48037798346804",
+                "title": "1 Jar",
+                "price": {
+                  "amount": "39.99",
+                  "currencyCode": "USD"
+                },
+                "product": {
+                  "title": "Tighten & Lift Neck Cream - Free Gift"
+                }
+              },
+              "cost": {
+                "amountPerQuantity": {
+                  "amount": "39.99",
+                  "currencyCode": "USD"
+                },
+                "subtotalAmount": {
+                  "amount": "39.99",
+                  "currencyCode": "USD"
+                },
+                "totalAmount": {
+                  "amount": "0.0",
+                  "currencyCode": "USD"
+                }
+              },
+              "discountAllocations": [
+                {
+                  "discountedAmount": {
+                    "amount": "39.99",
+                    "currencyCode": "USD"
+                  }
+                }
+              ],
+              "sellingPlanAllocation": null
+            },
+            {
+              "quantity": 1,
+              "merchandise": {
+                "id": "gid://shopify/ProductVariant/50569884565556",
+                "title": "Default Title",
+                "price": {
+                  "amount": "30.0",
+                  "currencyCode": "USD"
+                },
+                "product": {
+                  "title": "Plumping Lip Gloss Gift - Free Gift"
+                }
+              },
+              "cost": {
+                "amountPerQuantity": {
+                  "amount": "30.0",
+                  "currencyCode": "USD"
+                },
+                "subtotalAmount": {
+                  "amount": "30.0",
+                  "currencyCode": "USD"
+                },
+                "totalAmount": {
+                  "amount": "0.0",
+                  "currencyCode": "USD"
+                }
+              },
+              "discountAllocations": [
+                {
+                  "discountedAmount": {
+                    "amount": "30.0",
+                    "currencyCode": "USD"
+                  }
+                }
+              ],
+              "sellingPlanAllocation": null
+            },
+            {
+              "quantity": 1,
+              "merchandise": {
+                "id": "gid://shopify/ProductVariant/47890355650612",
+                "title": "Default Title",
+                "price": {
+                  "amount": "59.98",
+                  "currencyCode": "USD"
+                },
+                "product": {
+                  "title": "Instant Lift Eye Gel - Double Coverage"
+                }
+              },
+              "cost": {
+                "amountPerQuantity": {
+                  "amount": "59.98",
+                  "currencyCode": "USD"
+                },
+                "subtotalAmount": {
+                  "amount": "59.98",
+                  "currencyCode": "USD"
+                },
+                "totalAmount": {
+                  "amount": "39.98",
+                  "currencyCode": "USD"
+                }
+              },
+              "discountAllocations": [
+                {
+                  "discountedAmount": {
+                    "amount": "20.0",
+                    "currencyCode": "USD"
+                  }
+                }
+              ],
+              "sellingPlanAllocation": {
+                "sellingPlan": {
+                  "id": "gid://shopify/SellingPlan/3790110772",
+                  "name": "Deliver every 30 days",
+                  "recurringDeliveries": true,
+                  "description": ""
+                },
+                "priceAdjustments": [
+                  {
+                    "price": {
+                      "amount": "59.98",
+                      "currencyCode": "USD"
+                    },
+                    "perDeliveryPrice": {
+                      "amount": "59.98",
+                      "currencyCode": "USD"
+                    }
+                  }
+                ]
+              }
+            }
+          ]
+        }
+      }
+    },
+    "extensions": {
+      "cost": {
+        "requestedQueryCost": 82
+      }
+    }
+  },
+  "checkoutHost": "shop.beautyco.example",
+  "checkoutOperations": [
+    {
+      "at": "2026-09-30T00:04:53.344Z",
+      "ms": 49496,
+      "url": "https://shop.beautyco.example/checkouts/internal/graphql/persisted?operationName=ActivatedExtensionMetafields",
+      "operationName": "ActivatedExtensionMetafields"
+    },
+    {
+      "at": "2026-09-30T00:04:53.823Z",
+      "ms": 49975,
+      "url": "https://shop.beautyco.example/checkouts/internal/graphql/persisted?operationName=Proposal",
+      "operationName": "Proposal"
+    },
+    {
+      "at": "2026-09-30T00:04:53.904Z",
+      "ms": 50056,
+      "url": "https://shop.beautyco.example/checkouts/internal/graphql/persisted?operationName=PostPurchaseData",
+      "operationName": "PostPurchaseData"
+    },
+    {
+      "at": "2026-09-30T00:04:54.934Z",
+      "ms": 51086,
+      "url": "https://shop.beautyco.example/checkouts/internal/graphql/persisted?operationName=Proposal",
+      "operationName": "Proposal"
+    },
+    {
+      "at": "2026-09-30T00:04:56.152Z",
+      "ms": 52304,
+      "url": "https://shop.beautyco.example/checkouts/internal/graphql/persisted?operationName=PostPurchaseData",
+      "operationName": "PostPurchaseData"
+    },
+    {
+      "at": "2026-09-30T00:04:56.417Z",
+      "ms": 52569,
+      "url": "https://shop.beautyco.example/checkouts/internal/graphql/persisted?operationName=Proposal",
+      "operationName": "Proposal"
+    },
+    {
+      "at": "2026-09-30T00:04:57.892Z",
+      "ms": 54044,
+      "url": "https://shop.beautyco.example/checkouts/internal/graphql/persisted?operationName=PostPurchaseData",
+      "operationName": "PostPurchaseData"
+    },
+    {
+      "at": "2026-09-30T00:04:58.801Z",
+      "ms": 54953,
+      "url": "https://shop.beautyco.example/checkouts/internal/graphql/persisted?operationName=Proposal",
+      "operationName": "Proposal"
+    },
+    {
+      "at": "2026-09-30T00:05:00.372Z",
+      "ms": 56524,
+      "url": "https://shop.beautyco.example/checkouts/internal/graphql/persisted?operationName=PostPurchaseData",
+      "operationName": "PostPurchaseData"
+    },
+    {
+      "at": "2026-09-30T00:05:03.898Z",
+      "ms": 60050,
+      "url": "https://shop.beautyco.example/checkouts/internal/graphql/persisted?operationName=Proposal",
+      "operationName": "Proposal"
+    },
+    {
+      "at": "2026-09-30T00:05:05.197Z",
+      "ms": 61349,
+      "url": "https://shop.beautyco.example/checkouts/internal/graphql/persisted?operationName=PostPurchaseData",
+      "operationName": "PostPurchaseData"
+    },
+    {
+      "at": "2026-09-30T00:05:05.591Z",
+      "ms": 61743,
+      "url": "https://shop.beautyco.example/checkouts/internal/graphql/persisted?operationName=Proposal",
+      "operationName": "Proposal"
+    },
+    {
+      "at": "2026-09-30T00:05:06.866Z",
+      "ms": 63018,
+      "url": "https://shop.beautyco.example/checkouts/internal/graphql/persisted?operationName=PostPurchaseData",
+      "operationName": "PostPurchaseData"
+    }
+  ],
+  "finalCheckoutUrl": "https://shop.beautyco.example/checkouts/cn/mockCheckout0005/en-us?_r=mockParam0006&_s=mockParam0003&_y=mockParam0004&auto_redirect=false&edge_redirect=true&nc=1790726643848&skip_shop_pay=true",
+  "checkoutText": "Skip to content\n\nBeauty Co. Checkout\nExpress checkout\nBy continuing with your payment, you agree to the future charges listed on this page and the \ncancellation policy\n.\n\nOR\n\nContact\nSign in\nEmail\nUsed for your order confirmation and cart reminders\nEmail me with news and offers\nDelivery\nCountry/Region\nAustralia\nCanada\nNew Zealand\nUnited Kingdom\nUnited States\nFirst name\nLast name\nAddress\nApartment, suite, etc. (optional)\nCity\nState\nAlabama\nAlaska\nAmerican Samoa\nArizona\nArkansas\nCalifornia\nColorado\nConnecticut\nDelaware\nMicronesia\nFlorida\nGeorgia\nGuam\nHawaii\nIdaho\nIllinois\nIndiana\nIowa\nKansas\nKentucky\nLouisiana\nMaine\nMarshall Islands\nMaryland\nMassachusetts\nMichigan\nMinnesota\nMississippi\nMissouri\nMontana\nNebraska\nNevada\nNew Hampshire\nNew Jersey\nNew Mexico\nNew York\nNorth Carolina\nNorth Dakota\nNorthern Mariana Islands\nOhio\nOklahoma\nOregon\nPalau\nPennsylvania\nPuerto Rico\nRhode Island\nSouth Carolina\nSouth Dakota\nTennessee\nTexas\nUtah\nVermont\nVirginia\nWashington\nWashington DC\nWest Virginia\nWisconsin\nWyoming\nU.S. Virgin Islands\nArmed Forces Americas\nArmed Forces Europe\nArmed Forces Pacific\nZIP code\nPhone\nText me with news and offers\nShipping method\n\nEnter your shipping address to view available shipping methods.\n\nPayment\n\nAll transactions are secure and encrypted.\n\nCredit card\n+4\nCard number\nExpiration date (MM / YY)\nSecurity code\nName on card\nUse shipping address as billing address\nPayPal\nAdd discount\nSave my information for a faster checkout\nGet secure checkout and sign in on Beauty Co. and millions of stores with a Shop account\nSave\n\nFinalize order\nYes, Complete My Order\nSubmit\nRefund policy\nPrivacy policy\nTerms of service\nCancellations\nOrder summary\nShopping cart\nProduct image\nDescription\nQuantity\nPrice\nQuantity\n1\n\n60-Day Satisfaction Guarantee\n\nDeliver every 30 days\n\n1\nFREE\nQuantity\n1\n\nMystery Gift - Free\n\nDiscount code\n\nFREE GIFT (-$5.00)\n\n1\nOriginal price\n$5.00\nDiscounted price\n\nFREE\n\nQuantity\n1\n\nTighten & Lift Neck Cream - Free Gift\n\n1 Jar\n\nDiscount code\n\nFREE GIFT (-$39.99)\n\n1\nOriginal price\n$39.99\nDiscounted price\n\nFREE\n\nQuantity\n1\n\nPlumping Lip Gloss Gift - Free Gift\n\nDiscount code\n\nFREE GIFT (-$30.00)\n\n1\nOriginal price\n$30.00\nDiscounted price\n\nFREE\n\nQuantity\n1\n\nInstant Lift Eye Gel - Double Coverage\n\nDeliver every 30 days\n\nDiscount code\n\nFIRSTORDERDISCOUNT-FP-2PACK (-$20.00)\n\n1\nOriginal price\n$59.98\nDiscounted price\n\n$39.98\n\nScroll for more items\nDiscount code or gift card\nDiscount code or gift card\nApply\nSubmit\nFIRSTORDERDISCOUNT-FP-2PACK\nFIRSTORDERDISCOUNT-FP-2PACK\nFREE-SHIPPING-FIRST-TIME\nFREE-SHIPPING-FIRST-TIME\nBack to finalize order\nCost summary\nItem\nValue\nSubtotal · 5 items\n$39.98\nShipping\nTaxes\nTotal\nUSD\n$39.98\nSHIPPING & COUPON SAVINGS\n$94.99\nThis order has a recurring charge for multiple items\n\nOpens external website in a new window.\nOpens in a new window.\nOpens external website.",
+  "checkoutInputs": [
+    {
+      "tag": "BUTTON",
+      "type": "button",
+      "name": "",
+      "id": "",
+      "text": "Order summaryTotal price$134.97Discounted price$39.98"
+    },
+    {
+      "tag": "BUTTON",
+      "type": "button",
+      "name": "",
+      "id": "",
+      "text": "Show more options"
+    },
+    {
+      "tag": "BUTTON",
+      "type": "button",
+      "name": "",
+      "id": "CommandInvokerP0-0",
+      "text": "cancellation policy"
+    },
+    {
+      "tag": "INPUT",
+      "type": "email",
+      "name": "email",
+      "id": "email",
+      "autocomplete": "shipping email",
+      "placeholder": "Email",
+      "required": true
+    },
+    {
+      "tag": "BUTTON",
+      "type": "button",
+      "name": "",
+      "id": "",
+      "text": ""
+    },
+    {
+      "tag": "INPUT",
+      "type": "checkbox",
+      "name": "marketing_opt_in",
+      "id": "marketing_opt_in",
+      "autocomplete": "",
+      "placeholder": "",
+      "required": false
+    },
+    {
+      "tag": "SELECT",
+      "type": "select-one",
+      "name": "countryCode",
+      "id": "SelectPS33_32_2t_19_34_2p_2v_2t-40",
+      "autocomplete": "shipping country-name",
+      "required": true
+    },
+    {
+      "tag": "INPUT",
+      "type": "text",
+      "name": "firstName",
+      "id": "TextFieldPS33_32_2t_19_34_2p_2v_2t-41",
+      "autocomplete": "shipping given-name",
+      "placeholder": "First name",
+      "required": true
+    },
+    {
+      "tag": "INPUT",
+      "type": "text",
+      "name": "lastName",
+      "id": "TextFieldPS33_32_2t_19_34_2p_2v_2t-42",
+      "autocomplete": "shipping family-name",
+      "placeholder": "Last name",
+      "required": true
+    },
+    {
+      "tag": "INPUT",
+      "type": "text",
+      "name": "address1",
+      "id": "shipping-address1",
+      "autocomplete": "shipping address-line1",
+      "placeholder": "Address",
+      "required": true
+    },
+    {
+      "tag": "INPUT",
+      "type": "text",
+      "name": "address2",
+      "id": "TextFieldPS33_32_2t_19_34_2p_2v_2t-45",
+      "autocomplete": "shipping address-line2",
+      "placeholder": "Apartment, suite, etc. (optional)",
+      "required": false
+    },
+    {
+      "tag": "INPUT",
+      "type": "text",
+      "name": "city",
+      "id": "TextFieldPS33_32_2t_19_34_2p_2v_2t-46",
+      "autocomplete": "shipping address-level2",
+      "placeholder": "City",
+      "required": true
+    },
+    {
+      "tag": "SELECT",
+      "type": "select-one",
+      "name": "zone",
+      "id": "SelectPS33_32_2t_19_34_2p_2v_2t-47",
+      "autocomplete": "shipping address-level1",
+      "required": true
+    },
+    {
+      "tag": "INPUT",
+      "type": "text",
+      "name": "postalCode",
+      "id": "TextFieldPS33_32_2t_19_34_2p_2v_2t-48",
+      "autocomplete": "shipping postal-code",
+      "placeholder": "ZIP code",
+      "required": true
+    },
+    {
+      "tag": "INPUT",
+      "type": "tel",
+      "name": "phone",
+      "id": "TextFieldPS33_32_2t_19_34_2p_2v_2t-49",
+      "autocomplete": "shipping tel-national",
+      "placeholder": "Phone",
+      "required": true
+    },
+    {
+      "tag": "BUTTON",
+      "type": "button",
+      "name": "",
+      "id": "",
+      "text": ""
+    },
+    {
+      "tag": "INPUT",
+      "type": "checkbox",
+      "name": "sms_marketing_opt_in",
+      "id": "sms_marketing_opt_in",
+      "autocomplete": "",
+      "placeholder": "",
+      "required": false
+    },
+    {
+      "tag": "INPUT",
+      "type": "text",
+      "name": "firstName",
+      "id": "autofill_firstName",
+      "autocomplete": "shipping given-name",
+      "placeholder": "",
+      "required": false
+    },
+    {
+      "tag": "INPUT",
+      "type": "text",
+      "name": "lastName",
+      "id": "autofill_lastName",
+      "autocomplete": "shipping family-name",
+      "placeholder": "",
+      "required": false
+    },
+    {
+      "tag": "INPUT",
+      "type": "text",
+      "name": "address1",
+      "id": "autofill_address1",
+      "autocomplete": "shipping address-line1",
+      "placeholder": "",
+      "required": false
+    },
+    {
+      "tag": "INPUT",
+      "type": "text",
+      "name": "address2",
+      "id": "autofill_address2",
+      "autocomplete": "shipping address-line2",
+      "placeholder": "",
+      "required": false
+    },
+    {
+      "tag": "INPUT",
+      "type": "text",
+      "name": "city",
+      "id": "autofill_city",
+      "autocomplete": "shipping address-level2",
+      "placeholder": "",
+      "required": false
+    },
+    {
+      "tag": "INPUT",
+      "type": "text",
+      "name": "country",
+      "id": "autofill_country",
+      "autocomplete": "shipping country",
+      "placeholder": "",
+      "required": false
+    },
+    {
+      "tag": "INPUT",
+      "type": "text",
+      "name": "zone",
+      "id": "autofill_zone",
+      "autocomplete": "shipping address-level1",
+      "placeholder": "",
+      "required": false
+    },
+    {
+      "tag": "INPUT",
+      "type": "text",
+      "name": "address-level1",
+      "id": "autofill_address_level1",
+      "autocomplete": "shipping address-level1",
+      "placeholder": "",
+      "required": false
+    },
+    {
+      "tag": "INPUT",
+      "type": "text",
+      "name": "province",
+      "id": "autofill_province",
+      "autocomplete": "shipping address-level1",
+      "placeholder": "",
+      "required": false
+    },
+    {
+      "tag": "INPUT",
+      "type": "text",
+      "name": "postalCode",
+      "id": "autofill_postalCode",
+      "autocomplete": "shipping postal-code",
+      "placeholder": "",
+      "required": false
+    },
+    {
+      "tag": "INPUT",
+      "type": "text",
+      "name": "autofill_phone_capture",
+      "id": "autofill_phone",
+      "autocomplete": "shipping tel-national",
+      "placeholder": "",
+      "required": false
+    },
+    {
+      "tag": "INPUT",
+      "type": "radio",
+      "name": "basic",
+      "id": "basic-creditCards",
+      "autocomplete": "",
+      "placeholder": "",
+      "required": false
+    },
+    {
+      "tag": "BUTTON",
+      "type": "button",
+      "name": "",
+      "id": "",
+      "text": "+4"
+    },
+    {
+      "tag": "BUTTON",
+      "type": "button",
+      "name": "",
+      "id": "",
+      "text": ""
+    },
+    {
+      "tag": "INPUT",
+      "type": "checkbox",
+      "name": "billingAddress",
+      "id": "billingAddressCheckbox",
+      "autocomplete": "",
+      "placeholder": "",
+      "required": false
+    },
+    {
+      "tag": "INPUT",
+      "type": "radio",
+      "name": "basic",
+      "id": "basic-PAYPAL_EXPRESS",
+      "autocomplete": "",
+      "placeholder": "",
+      "required": false
+    },
+    {
+      "tag": "INPUT",
+      "type": "text",
+      "name": "shop_pay_approval_id",
+      "id": "shop_pay_approval_id",
+      "autocomplete": "off",
+      "placeholder": "",
+      "required": false
+    },
+    {
+      "tag": "BUTTON",
+      "type": "button",
+      "name": "",
+      "id": "",
+      "text": "Add discount"
+    },
+    {
+      "tag": "BUTTON",
+      "type": "button",
+      "name": "",
+      "id": "",
+      "text": "Save"
+    },
+    {
+      "tag": "BUTTON",
+      "type": "submit",
+      "name": "",
+      "id": "checkout-pay-button",
+      "text": "Yes, Complete My Order"
+    },
+    {
+      "tag": "BUTTON",
+      "type": "submit",
+      "name": "",
+      "id": "",
+      "text": "Submit"
+    },
+    {
+      "tag": "BUTTON",
+      "type": "button",
+      "name": "",
+      "id": "CommandInvokerPS2t_3c_38_2t_32_37_2x_33_32_37-181",
+      "text": "Refund policy"
+    },
+    {
+      "tag": "BUTTON",
+      "type": "button",
+      "name": "",
+      "id": "CommandInvokerPS2t_3c_38_2t_32_37_2x_33_32_37-183",
+      "text": "Privacy policy"
+    },
+    {
+      "tag": "BUTTON",
+      "type": "button",
+      "name": "",
+      "id": "CommandInvokerPS2t_3c_38_2t_32_37_2x_33_32_37-185",
+      "text": "Terms of service"
+    },
+    {
+      "tag": "BUTTON",
+      "type": "button",
+      "name": "",
+      "id": "CommandInvokerPS2t_3c_38_2t_32_37_2x_33_32_37-187",
+      "text": "Cancellations"
+    },
+    {
+      "tag": "INPUT",
+      "type": "text",
+      "name": "reductions",
+      "id": "ReductionsInputPS2t_3c_38_2t_32_37_2x_33_32_37-121",
+      "autocomplete": "on",
+      "placeholder": "Discount code or gift card",
+      "required": false
+    },
+    {
+      "tag": "BUTTON",
+      "type": "submit",
+      "name": "",
+      "id": "",
+      "text": "Apply"
+    },
+    {
+      "tag": "BUTTON",
+      "type": "submit",
+      "name": "",
+      "id": "",
+      "text": "Submit"
+    },
+    {
+      "tag": "BUTTON",
+      "type": "button",
+      "name": "",
+      "id": "",
+      "text": ""
+    },
+    {
+      "tag": "BUTTON",
+      "type": "button",
+      "name": "",
+      "id": "",
+      "text": ""
+    },
+    {
+      "tag": "BUTTON",
+      "type": "button",
+      "name": "",
+      "id": "",
+      "text": "Back to finalize order"
+    },
+    {
+      "tag": "BUTTON",
+      "type": "button",
+      "name": "",
+      "id": "",
+      "text": ""
+    }
+  ],
+  "checkoutStatus": "address entered; inspect rates",
+  "afterAddressText": "Skip to content\nYou Saved $101.98\nBeauty Co. Checkout\nExpress checkout\nBy continuing with your payment, you agree to the future charges listed on this page and the \ncancellation policy\n.\n\nOR\n\nContact\nSign in\nEmail\nUsed for your order confirmation and cart reminders\nEmail me with news and offers\nDelivery\nCountry/Region\nAustralia\nCanada\nNew Zealand\nUnited Kingdom\nUnited States\nFirst name\nLast name\nAddress\nApartment, suite, etc. (optional)\nCity\nState\nAlabama\nAlaska\nAmerican Samoa\nArizona\nArkansas\nCalifornia\nColorado\nConnecticut\nDelaware\nMicronesia\nFlorida\nGeorgia\nGuam\nHawaii\nIdaho\nIllinois\nIndiana\nIowa\nKansas\nKentucky\nLouisiana\nMaine\nMarshall Islands\nMaryland\nMassachusetts\nMichigan\nMinnesota\nMississippi\nMissouri\nMontana\nNebraska\nNevada\nNew Hampshire\nNew Jersey\nNew Mexico\nNew York\nNorth Carolina\nNorth Dakota\nNorthern Mariana Islands\nOhio\nOklahoma\nOregon\nPalau\nPennsylvania\nPuerto Rico\nRhode Island\nSouth Carolina\nSouth Dakota\nTennessee\nTexas\nUtah\nVermont\nVirginia\nWashington\nWashington DC\nWest Virginia\nWisconsin\nWyoming\nU.S. Virgin Islands\nArmed Forces Americas\nArmed Forces Europe\nArmed Forces Pacific\nZIP code\nPhone\nText me with news and offers\nShipping method\nFirst shipment\nChoose a shipping method\n\nShipping\n\nOriginal price\n$11.98\nDiscounted price\nFREE\nRecurring shipments\n\nStandard Shipping · $4.99 every 30 days\n\nPayment\n\nAll transactions are secure and encrypted.\n\nCredit card\n+4\nCard number\nExpiration date (MM / YY)\nSecurity code\nName on card\nUse shipping address as billing address\nPayPal\nAdd discount\nRemember me\nSave my information for a faster checkout\nGet secure checkout and sign in on Beauty Co. and millions of stores with a Shop account\nSave\n\nBy completing your order, you agree to BEAUTY CO.'s \nTerms of Sale\n and \nPrivacy Policy\n. You also agree that you will be enrolled in a membership. You will be billed on a recurring basis at the price and frequency specified in the order summary excluding the first month's discount. Change or cancel anytime by logging into your Portal or by emailing support@beautyco.example.\nFinalize order\nYes, Complete My Order\nSubmit\nRefund policy\nPrivacy policy\nTerms of service\nCancellations\nOrder summary\nShopping cart\nProduct image\nDescription\nQuantity\nPrice\nQuantity\n1\n\n60-Day Satisfaction Guarantee\n\nDeliver every 30 days\n\n1\nFREE\nQuantity\n1\n\nMystery Gift - Free\n\nDiscount code\n\nFREE GIFT (-$5.00)\n\n1\nOriginal price\n$5.00\nDiscounted price\n\nFREE\n\nQuantity\n1\n\nTighten & Lift Neck Cream - Free Gift\n\n1 Jar\n\nDiscount code\n\nFREE GIFT (-$39.99)\n\n1\nOriginal price\n$39.99\nDiscounted price\n\nFREE\n\nQuantity\n1\n\nPlumping Lip Gloss Gift - Free Gift\n\nDiscount code\n\nFREE GIFT (-$30.00)\n\n1\nOriginal price\n$30.00\nDiscounted price\n\nFREE\n\nQuantity\n1\n\nInstant Lift Eye Gel - Double Coverage\n\nDeliver every 30 days\n\nDiscount code\n\nFIRSTORDERDISCOUNT-FP-2PACK (-$20.00)\n\n1\nOriginal price\n$59.98\nDiscounted price\n\n$39.98\n\nScroll for more items\nDiscount code or gift card\nDiscount code or gift card\nApply\nSubmit\nFIRSTORDERDISCOUNT-FP-2PACK\nFIRSTORDERDISCOUNT-FP-2PACK\nFREE-SHIPPING-FIRST-TIME\nFREE-SHIPPING-FIRST-TIME\nBack to finalize order\nCost summary\nItem\nValue\nSubtotal · 5 items\n$39.98\nShipping\nEstimated taxes\nThe final tax and total will be confirmed by email or text after you place your order.\n$2.20\nTotal\nUSD\n$42.18\nSHIPPING & COUPON SAVINGS\n$94.99\nThis order has a recurring charge for multiple items\nSecure Checkout\n60-DAY SATISFACTION GUARANTEE\nIf you're not satisfied, we'll make it right with a 100% money back refund!\nOVER 4 MILLION ORDERS SHIPPED\nHappy customers, end to end tracking and reliable customer service.\n\"Mock review one: works well for me.\"\nCustomer A.\nVerified Buyer\n\"Mock review two: would buy again.\"\nCustomer B.\nVerified Buyer\n\"Mock review three: very satisfied.\"\nCustomer C.\nVerified Buyer\n\"Mock review four: noticeable results.\"\nCustomer D.\nVerified Buyer\nOpens external website in a new window.\nOpens in a new window.\nOpens external website.\nUpdated total price: 42.18 US dollars",
+  "shippingOptions": [
+    {
+      "name": "basic",
+      "value": "on",
+      "checked": true,
+      "label": "Credit card",
+      "parent": "Credit card"
+    },
+    {
+      "name": "basic",
+      "value": "on",
+      "checked": false,
+      "label": "PayPal",
+      "parent": "PayPal"
+    }
+  ],
+  "checkoutFieldAudit": [
+    {
+      "name": "email",
+      "type": "email",
+      "value": "",
+      "checked": false
+    },
+    {
+      "name": "marketing_opt_in",
+      "type": "checkbox",
+      "value": "on",
+      "checked": true
+    },
+    {
+      "name": "phone",
+      "type": "tel",
+      "value": "",
+      "checked": false
+    },
+    {
+      "name": "sms_marketing_opt_in",
+      "type": "checkbox",
+      "value": "on",
+      "checked": false
+    },
+    {
+      "name": "autofill_phone_capture",
+      "type": "text",
+      "value": "",
+      "checked": false
+    },
+    {
+      "name": "basic",
+      "type": "radio",
+      "value": "on",
+      "checked": true
+    }
+  ],
+  "orderSummary": {
+    "items": [
+      {
+        "title": "60-Day Satisfaction Guarantee",
+        "quantity": 1,
+        "source": "DOM row",
+        "raw": "Quantity\n1\n\n60-Day Satisfaction Guarantee\n\nDeliver every 30 days\n\n1\nFREE",
+        "priceTexts": [
+          "FREE"
+        ],
+        "originalPrice": null,
+        "discountedPrice": null
+      },
+      {
+        "title": "Mystery Gift - Free",
+        "quantity": 1,
+        "source": "DOM row",
+        "raw": "Quantity\n1\n\nMystery Gift - Free\n\nDiscount code\n\nFREE GIFT (-$5.00)\n\n1\nOriginal price\n$5.00\nDiscounted price\n\nFREE",
+        "priceTexts": [
+          "FREE",
+          "$5.00",
+          "$5.00",
+          "FREE"
+        ],
+        "originalPrice": "$5.00",
+        "discountedPrice": "FREE"
+      },
+      {
+        "title": "Tighten & Lift Neck Cream - Free Gift",
+        "quantity": 1,
+        "source": "DOM row",
+        "raw": "Quantity\n1\n\nTighten & Lift Neck Cream - Free Gift\n\n1 Jar\n\nDiscount code\n\nFREE GIFT (-$39.99)\n\n1\nOriginal price\n$39.99\nDiscounted price\n\nFREE",
+        "priceTexts": [
+          "FREE",
+          "$39.99",
+          "$39.99",
+          "FREE"
+        ],
+        "originalPrice": "$39.99",
+        "discountedPrice": "FREE"
+      },
+      {
+        "title": "Plumping Lip Gloss Gift - Free Gift",
+        "quantity": 1,
+        "source": "DOM row",
+        "raw": "Quantity\n1\n\nPlumping Lip Gloss Gift - Free Gift\n\nDiscount code\n\nFREE GIFT (-$30.00)\n\n1\nOriginal price\n$30.00\nDiscounted price\n\nFREE",
+        "priceTexts": [
+          "$30.00",
+          "$30.00"
+        ],
+        "originalPrice": "$30.00",
+        "discountedPrice": "$30.00"
+      },
+      {
+        "title": "Instant Lift Eye Gel - Double Coverage",
+        "quantity": 1,
+        "source": "DOM row",
+        "raw": "Quantity\n1\n\nInstant Lift Eye Gel - Double Coverage\n\nDeliver every 30 days\n\nDiscount code\n\nFIRSTORDERDISCOUNT-FP-2PACK (-$20.00)\n\n1\nOriginal price\n$59.98\nDiscounted price\n\n$39.98",
+        "priceTexts": [
+          "$20.00",
+          "$59.98",
+          "$39.98"
+        ],
+        "originalPrice": "$59.98",
+        "discountedPrice": "$39.98"
+      }
+    ],
+    "costRows": [
+      {
+        "label": "Subtotal",
+        "raw": "Subtotal · 5 items\n$39.98",
+        "priceTexts": [
+          "$39.98"
+        ],
+        "originalPrice": null,
+        "discountedPrice": null
+      },
+      {
+        "label": "Shipping",
+        "raw": "Shipping",
+        "priceTexts": [],
+        "originalPrice": null,
+        "discountedPrice": null
+      },
+      {
+        "label": "Estimated taxes",
+        "raw": "Estimated taxes\nThe final tax and total will be confirmed by email or text after you place your order.\n$2.20",
+        "priceTexts": [
+          "$2.20"
+        ],
+        "originalPrice": null,
+        "discountedPrice": null
+      },
+      {
+        "label": "Total",
+        "raw": "Total\nUSD\n$42.18",
+        "priceTexts": [
+          "$42.18"
+        ],
+        "originalPrice": null,
+        "discountedPrice": null
+      }
+    ],
+    "rawCart": "\nProduct image\nDescription\nQuantity\nPrice\nQuantity\n1\n\n60-Day Satisfaction Guarantee\n\nDeliver every 30 days\n\n1\nFREE\nQuantity\n1\n\nMystery Gift - Free\n\nDiscount code\n\nFREE GIFT (-$5.00)\n\n1\nOriginal price\n$5.00\nDiscounted price\n\nFREE\n\nQuantity\n1\n\nTighten & Lift Neck Cream - Free Gift\n\n1 Jar\n\nDiscount code\n\nFREE GIFT (-$39.99)\n\n1\nOriginal price\n$39.99\nDiscounted price\n\nFREE\n\nQuantity\n1\n\nPlumping Lip Gloss Gift - Free Gift\n\nDiscount code\n\nFREE GIFT (-$30.00)\n\n1\nOriginal price\n$30.00\nDiscounted price\n\nFREE\n\nQuantity\n1\n\nInstant Lift Eye Gel - Double Coverage\n\nDeliver every 30 days\n\nDiscount code\n\nFIRSTORDERDISCOUNT-FP-2PACK (-$20.00)\n\n1\nOriginal price\n$59.98\nDiscounted price\n\n$39.98\n\nScroll for more items\nDiscount code or gift card\nDiscount code or gift card\nApply\nSubmit\nFIRSTORDERDISCOUNT-FP-2PACK\nFIRSTORDERDISCOUNT-FP-2PACK\nFREE-SHIPPING-FIRST-TIME\nFREE-SHIPPING-FIRST-TIME\nBack to finalize order\n",
+    "rawCost": "\nItem\nValue\nSubtotal · 5 items\n$39.98\nShipping\nEstimated taxes\nThe final tax and total will be confirmed by email or text after you place your order.\n$2.20\nTotal\nUSD\n$42.18\nSHIPPING & COUPON SAVINGS\n$94.99\nThis order has a recurring charge for multiple items\n",
+    "domRowCandidates": [
+      "Product image\nDescription\nQuantity\nPrice",
+      "Quantity\n1\n\n60-Day Satisfaction Guarantee\n\nDeliver every 30 days\n\n1\nFREE",
+      "Quantity\n1\n\nMystery Gift - Free\n\nDiscount code\n\nFREE GIFT (-$5.00)\n\n1\nOriginal price\n$5.00\nDiscounted price\n\nFREE",
+      "Quantity\n1\n\nTighten & Lift Neck Cream - Free Gift\n\n1 Jar\n\nDiscount code\n\nFREE GIFT (-$39.99)\n\n1\nOriginal price\n$39.99\nDiscounted price\n\nFREE",
+      "Quantity\n1\n\nPlumping Lip Gloss Gift - Free Gift\n\nDiscount code\n\nFREE GIFT (-$30.00)\n\n1\nOriginal price\n$30.00\nDiscounted price\n\nFREE",
+      "Quantity\n1\n\nInstant Lift Eye Gel - Double Coverage\n\nDeliver every 30 days\n\nDiscount code\n\nFIRSTORDERDISCOUNT-FP-2PACK (-$20.00)\n\n1\nOriginal price\n$59.98\nDiscounted price\n\n$39.98",
+      "Item\nValue",
+      "Subtotal · 5 items\n$39.98",
+      "Shipping",
+      "Estimated taxes\nThe final tax and total will be confirmed by email or text after you place your order.\n$2.20",
+      "Total\nUSD\n$42.18",
+      "SHIPPING & COUPON SAVINGS\n$94.99"
+    ]
+  },
+  "checkoutFrameFieldAudits": [
+    {
+      "url": "https://shop.beautyco.example/checkouts/cn/mockCheckout0005/en-us?_r=mockParam0006&_s=mockParam0003&_y=mockParam0004&auto_redirect=false&edge_redirect=true&nc=1790726643848&skip_shop_pay=true",
+      "fields": [
+        {
+          "name": "email",
+          "type": "email",
+          "value": ""
+        },
+        {
+          "name": "phone",
+          "type": "tel",
+          "value": ""
+        },
+        {
+          "name": "autofill_phone_capture",
+          "type": "text",
+          "value": ""
+        }
+      ]
+    },
+    {
+      "url": "https://extensions.shopifycdn.com/shopifycloud/checkout-web/assets/c1/assets/load.D9UyAKTL.html",
+      "fields": []
+    },
+    {
+      "url": "https://shop.beautyco.example/web-pixels@fff817eew048894c6p0347dc4em7b2d6332/app/web-pixel-18284596@7ae63d00911d5ee26809bf1e3232d852/sandbox/modern/checkouts/cn/mockCheckout0005/en-us?_r=mockParam0006&_s=mockParam0003&_y=mockParam0004&auto_redirect=false&edge_redirect=true&nc=1790726643848&skip_shop_pay=true",
+      "fields": []
+    },
+    {
+      "url": "https://shop.beautyco.example/web-pixels@fff817eew048894c6p0347dc4em7b2d6332/app/web-pixel-87621684@8a9a175b11d15038a70fe78d09c59720/sandbox/modern/checkouts/cn/mockCheckout0005/en-us?_r=mockParam0006&_s=mockParam0003&_y=mockParam0004&auto_redirect=false&edge_redirect=true&nc=1790726643848&skip_shop_pay=true",
+      "fields": []
+    },
+    {
+      "url": "https://shop.beautyco.example/web-pixels@fff817eew048894c6p0347dc4em7b2d6332/app/web-pixel-1190461492@dbf16afd37d7bda963909dd4e886232e/sandbox/modern/checkouts/cn/mockCheckout0005/en-us?_r=mockParam0006&_s=mockParam0003&_y=mockParam0004&auto_redirect=false&edge_redirect=true&nc=1790726643848&skip_shop_pay=true",
+      "fields": []
+    },
+    {
+      "url": "https://shop.beautyco.example/web-pixels@fff817eew048894c6p0347dc4em7b2d6332/custom/web-pixel-10125364@18/sandbox/modern/checkouts/cn/mockCheckout0005/en-us?_r=mockParam0006&_s=mockParam0003&_y=mockParam0004&auto_redirect=false&edge_redirect=true&nc=1790726643848&skip_shop_pay=true",
+      "fields": []
+    },
+    {
+      "url": "https://shop.beautyco.example/web-pixels@fff817eew048894c6p0347dc4em7b2d6332/custom/web-pixel-17432628@1/sandbox/modern/checkouts/cn/mockCheckout0005/en-us?_r=mockParam0006&_s=mockParam0003&_y=mockParam0004&auto_redirect=false&edge_redirect=true&nc=1790726643848&skip_shop_pay=true",
+      "fields": []
+    },
+    {
+      "url": "https://shop.beautyco.example/web-pixels@fff817eew048894c6p0347dc4em7b2d6332/custom/web-pixel-23199796@1/sandbox/modern/checkouts/cn/mockCheckout0005/en-us?_r=mockParam0006&_s=mockParam0003&_y=mockParam0004&auto_redirect=false&edge_redirect=true&nc=1790726643848&skip_shop_pay=true",
+      "fields": []
+    },
+    {
+      "url": "https://shop.beautyco.example/web-pixels@fff817eew048894c6p0347dc4em7b2d6332/custom/web-pixel-24346676@11/sandbox/modern/checkouts/cn/mockCheckout0005/en-us?_r=mockParam0006&_s=mockParam0003&_y=mockParam0004&auto_redirect=false&edge_redirect=true&nc=1790726643848&skip_shop_pay=true",
+      "fields": []
+    },
+    {
+      "url": "https://shop.beautyco.example/web-pixels@fff817eew048894c6p0347dc4em7b2d6332/custom/web-pixel-35782708@1/sandbox/modern/checkouts/cn/mockCheckout0005/en-us?_r=mockParam0006&_s=mockParam0003&_y=mockParam0004&auto_redirect=false&edge_redirect=true&nc=1790726643848&skip_shop_pay=true",
+      "fields": []
+    },
+    {
+      "url": "https://shop.beautyco.example/web-pixels@fff817eew048894c6p0347dc4em7b2d6332/custom/web-pixel-42532916@1/sandbox/modern/checkouts/cn/mockCheckout0005/en-us?_r=mockParam0006&_s=mockParam0003&_y=mockParam0004&auto_redirect=false&edge_redirect=true&nc=1790726643848&skip_shop_pay=true",
+      "fields": []
+    },
+    {
+      "url": "https://shop.beautyco.example/web-pixels@fff817eew048894c6p0347dc4em7b2d6332/custom/web-pixel-56066100@1/sandbox/modern/checkouts/cn/mockCheckout0005/en-us?_r=mockParam0006&_s=mockParam0003&_y=mockParam0004&auto_redirect=false&edge_redirect=true&nc=1790726643848&skip_shop_pay=true",
+      "fields": []
+    },
+    {
+      "url": "https://shop.beautyco.example/web-pixels@fff817eew048894c6p0347dc4em7b2d6332/custom/web-pixel-60686388@1/sandbox/modern/checkouts/cn/mockCheckout0005/en-us?_r=mockParam0006&_s=mockParam0003&_y=mockParam0004&auto_redirect=false&edge_redirect=true&nc=1790726643848&skip_shop_pay=true",
+      "fields": []
+    },
+    {
+      "url": "https://shop.beautyco.example/web-pixels@fff817eew048894c6p0347dc4em7b2d6332/custom/web-pixel-62029876@1/sandbox/modern/checkouts/cn/mockCheckout0005/en-us?_r=mockParam0006&_s=mockParam0003&_y=mockParam0004&auto_redirect=false&edge_redirect=true&nc=1790726643848&skip_shop_pay=true",
+      "fields": []
+    },
+    {
+      "url": "https://shop.beautyco.example/web-pixels@fff817eew048894c6p0347dc4em7b2d6332/custom/web-pixel-80511028@1/sandbox/modern/checkouts/cn/mockCheckout0005/en-us?_r=mockParam0006&_s=mockParam0003&_y=mockParam0004&auto_redirect=false&edge_redirect=true&nc=1790726643848&skip_shop_pay=true",
+      "fields": []
+    },
+    {
+      "url": "https://shop.beautyco.example/web-pixels@fff817eew048894c6p0347dc4em7b2d6332/custom/web-pixel-94765108@1/sandbox/modern/checkouts/cn/mockCheckout0005/en-us?_r=mockParam0006&_s=mockParam0003&_y=mockParam0004&auto_redirect=false&edge_redirect=true&nc=1790726643848&skip_shop_pay=true",
+      "fields": []
+    },
+    {
+      "url": "https://shop.beautyco.example/web-pixels@fff817eew048894c6p0347dc4em7b2d6332/custom/web-pixel-101777460@1/sandbox/modern/checkouts/cn/mockCheckout0005/en-us?_r=mockParam0006&_s=mockParam0003&_y=mockParam0004&auto_redirect=false&edge_redirect=true&nc=1790726643848&skip_shop_pay=true",
+      "fields": []
+    },
+    {
+      "url": "https://shop.beautyco.example/web-pixels@fff817eew048894c6p0347dc4em7b2d6332/custom/web-pixel-111444020@6/sandbox/modern/checkouts/cn/mockCheckout0005/en-us?_r=mockParam0006&_s=mockParam0003&_y=mockParam0004&auto_redirect=false&edge_redirect=true&nc=1790726643848&skip_shop_pay=true",
+      "fields": []
+    },
+    {
+      "url": "https://shop.beautyco.example/web-pixels@fff817eew048894c6p0347dc4em7b2d6332/custom/web-pixel-141066292@3/sandbox/modern/checkouts/cn/mockCheckout0005/en-us?_r=mockParam0006&_s=mockParam0003&_y=mockParam0004&auto_redirect=false&edge_redirect=true&nc=1790726643848&skip_shop_pay=true",
+      "fields": []
+    },
+    {
+      "url": "https://shop.beautyco.example/web-pixels@fff817eew048894c6p0347dc4em7b2d6332/custom/web-pixel-shopify-custom-pixel@0520/sandbox/modern/checkouts/cn/mockCheckout0005/en-us?_r=mockParam0006&_s=mockParam0003&_y=mockParam0004&auto_redirect=false&edge_redirect=true&nc=1790726643848&skip_shop_pay=true",
+      "fields": []
+    },
+    {
+      "url": "https://checkout.shopify.com/7430383/sandboxes/wallets?shopHost=shop.beautyco.example&wallet=GOOGLE_PAY&hmac=451ab01efb4e9a10715c48b4d3289d3652a466cc65a83ae68753db21443717c6",
+      "fields": []
+    },
+    {
+      "url": "https://checkout.shopify.com/7430383/sandboxes/wallets?shopHost=shop.beautyco.example&wallet=PAYPAL_EXPRESS&hmac=ecaea54ca940b0fb99044aa45af85c666b8d0e07f1fdb8f2fa389e82011af15f",
+      "fields": []
+    },
+    {
+      "url": "https://shop.app/accounts/login/embedded?analytics_context=loginWithShopCheckoutModal&analytics_trace_id=b2819776-8bba-431a-ad30-6c7688f404c0&auth_state=Nle0qDpGSpsJrATpIx-dTA&authentication_level=phone&avoid_sdk_session=true&checkout_redirect_url=M2lLb0IvYk9QMWV0WkhwcDlaYVF1aEtxcVhYTU1tZXJuOGRyWTBFNTM3MFltQVcyOURDTnNydWIzOE81bW93aWYrSVF2ZUVwaEVnN1ovSUFUMVd3Y0ZtUldqVjRxRm1yZU5RVSt1bWI3RURvNzdiRGNkWko3WVlHY0xTd05pU1NHVjdmSURXMjJxMFdaY0dCU0JLODRPckdRb0JGbjFpeS9iSGRkVE8xTzNxOUJLdHJZRHplYXA4MWZrWm13bEsvZ3ZVT3RRdVJzR2Y5T3FrRlNaeERITHlLS3pmUi9YM3pKSTltV2o0c1BoWGNFOEV0S3dYTWxNY2NRaWJidkszNDNtVFpUOG91MWRhTXRuT2xLb3l5ODNRQmRlekIzRGRQSHFydllLVHhBbjk3WjRYU3o0Mi9tTVV1RWdsUHo1Nmx0R2FIOCtxOW5CNnhZTnQ4dlc1UzNGM2YvSlk4QlR3WTJOR3QwQzB2dmdBNEZKTFEwQ2lMZm1iQUZkcXZ5OVRsNVhpMTBBTTZVQnBHNFBoY1p1bjh5YWdVTE9iUVhjV3BNOXQwS3lhVVd1VVgvRC9hT3p3NThRZ2U0d0htYWtmK04rM3hnQ3R0Nk9lTFlWdlVCTjBLL21VTzNwU0c3UTE5QWxxTzg5S1QwMDFLRFpqcGw0ZHM1UTlFNCsrUUtlU3oxandPQnhySjJTNmc3NmFkTnVhcHZVTjdZMEdmbUFpenF3aDd6MGZxSUlIT25FRGZPMVNuYjJMazNxc0RCbFYrTExQZ3lzUHc3YzhNUGZ3c2hWV29rRkN2UnRTUXR2c2RQc0sxRkVOcmFHMCs1QTVrVzduK0NOQXJsbXZRcmNIbTh6R216WWc3MVpGTGtCdThIVUF1Zk9GSzhyVGIwTEk4d095NmdYWG0wUUw1Q2tFNVZjM0JuYlFWUzNJbVR6U3B1ZUQ5RHE3NUJYclVhSDdSS0pOZSs2K3BET0svMithTyszN01SRFlVdXRCVkJYemZ0ZWNDMzNmVDRiY0I5VlFXWC9XeHAyTm52ZHJCWWxsNkJVazl5dzJJZStDK0pSbm1yUGt1RlZQbCtBSkVuUzNvM1VVeTBEMG90cGgzVlRNSEUwcHU4QTJYc0U0ZjNCaUVmWnRrREc0RjhyTlpNYnZxbjNaL2NxZEdzUTg1S1VVWGhhNDBYaExTemc0OVprODFSelRKSVRyQWx2THJuL0ZaZmhPL2MrTGtNZ1pPMVlKditVNjRFa1lQNklPMlpBMnFoV0VOQlRINklXQWNaNG5wZUg3bXJDWVdOVktUbzZZVk94UlFRUW9nZHBrZGZIR0FPd3pEVzh2Rms3MkJDK2J0MEY2bUFUTys4QnFtVkhsNTZkYnlnRllGQ3lMWWRhSFFsRHJRbXgrZWpsSHgvekhqMXczRFFBbWdjQUsraS9xU2ZsK3JBMkxBbUhrbVVQZnBhbXVKaHNMSzhCNno5V1ZRdDRJMkgydTNzZlZuMytpSVRWTDRiUHVESmhBNlo4dTQ4TEhZY2R4cTNTeCt1dFFXQVZLY2VVM1NHc1lUSGNDOXFqSHRuZ05ocmZZK0dXcjU0YjJENng5R1ZrS1E5ZVNFT1M1RnYyTk1wakg3UGk2eTdma0ExWnRJVjN1VlZxMGNCa1FIUkxNTElUV3NnOXExUm9NZnN0eHZPcE5DQ2ZMZndlejN1c29PMmFWcXo5T2VnUktPRzF6NDBzRVNxU0VNanlGeStJZ3hBUExJZDJuekRFNEJncUVzdWRNR1p5aEMwSmh2aHJxclc3d3Y1eksrTnZjMGdWWThMdEI5ejZhT3dSa0dtMUZzRitsUUdlTEh3MDAzQTd1N0hHUFp2TDRzelF0MFJ6UnRTamZCSEpMUUQ1bXo3S0QrLzZTcFFXalhiSHpCaWZqOHlJVmwxUUZmM3FpZUhZbW1VdnAvTnpJMjI3OGY1ZENtb0YxcUkxMWtVb2UyY3RYOE1rY01jY3RCUUJTdWRITkc1UkN3OUt3ZS85QXJrRjMvOElLa3VEMHk1aVpTSEFqeHU0azN1Nnh6b0JJVXY0UHpXMGxkQnBabHZ5eXFsaGVnSXpRaWI5eEJpUlZZbzVucUJ3WFg4MnczbXZjRTAxaEZBdjQyQkNpSTBXbWlDamJkZ2RuTXp4RkhZYU5pQXF5VEwwRVZUY1ZlUHBZaFpKaGtNQnpLUDZ3eFovdDhEM0M2bHhVZXEzUTdjVmlxa3J5b1VpaEJFMC9heG10V25WR2NwSmM2enJtRnJwRWdUeTg4a3c0PS0tekVCUXRzWWZyUHQ4Wk5wTHdTVDdEdz09--b7dbaf7a895f4b372bcb4a2211d8ef69d560426a&checkout_token=f20a50f11abbe64738d87f187837a654&checkout_version=checkout_one&compact_layout=true&flow=checkout_modal&flow_version=unspecified&layout=embedded&locale=en&next=OAuthContinue&preact=true&redirect_type=iframe&require_verification=false&sign_up_enabled=false&storefront_domain=https%3A%2F%2Fshop.beautyco.example&transaction_params=encrypted_params%3DZlFhN2lSYk9CcEduTUhKZ1ptY21ZT0V2eCt0WEl2Sk9VT3phdk9IZWZJSGxoRmx0Wm5FVWRsc0VTV2RVNUVWUGlBK09oYTJ5RHU5V1Z1Y0JhN3VMQnV6Tk91MmpEL3E5R0F0clRUbDI5UHpKVGVGa0RROFpyT3BYOUNxY3JkdUxMVGFrT2drQ25oZ2ZPTURMc3lLYTcyOW1WNDFhY3U1ZXp6OXFBZHp2bXhuNWZ2Wjh4ZXc2RzZyMVdWRUtnWklhcnBIUDlCS1phMkFPc1BYYjJ2SXVjdz09LS1iMFdkME5TUkxvV2xrdkRvRGR3dDR3PT0%253D--de3d9d79bad340ffc1bf75f20ce10aa4efa0d977&uniq_token=d5353208-cd80-414a-bf02-2bc841065e06&ux_mode=iframe&visit_token=00000000-0000-4000-8000-000000000010",
+      "fields": []
+    },
+    {
+      "url": "https://www.paypal.com/web-sdk/v6.65.0/pixel#origin=https://checkout.shopify.com&page-session-id=6c0b9f6c-8aa6-4e04-9410-802e66519417",
+      "fields": []
+    },
+    {
+      "url": "https://checkout.shopify.com/7430383/sandboxes/autocomplete?shopHost=shop.beautyco.example&hmac=0c4e36739139ac01f1aee0353b62659f7bad1d920244547e42ae80762c212bdd",
+      "fields": []
+    },
+    {
+      "url": "about:blank",
+      "fields": []
+    },
+    {
+      "url": "https://cdn.shopify.com/cdn/shopifycloud/checkout-web/assets/c1/assets/load.D9UyAKTL.html",
+      "fields": []
+    },
+    {
+      "url": "https://cdn.shopify.com/cdn/shopifycloud/checkout-web/assets/c1/assets/load.D9UyAKTL.html",
+      "fields": []
+    },
+    {
+      "url": "https://checkout.pci.shopifyinc.com/build/09497de/number-ltr.html?identifier=&locationURL=&localFonts[]=%7B%22name%22%3A%22Lato%22%2C%22source%22%3A%22local(%27Lato%20Regular%27)%2C%20local(%27Lato-Regular%27)%2C%20url(https%3A%2F%2Ffonts.shopifycdn.com%2Flato%2Flato_n4.c3b93d431f0091c8be23185e15c9d1fee1e971c5.woff2)%20format(%27woff2%27)%2Curl(https%3A%2F%2Ffonts.shopifycdn.com%2Flato%2Flato_n4.d5c00c781efb195594fd2fd4ad04f7882949e327.woff)%20format(%27woff%27)%22%7D&localFonts[]=%7B%22name%22%3A%22Poppins%22%2C%22source%22%3A%22local(%27Poppins%20Regular%27)%2C%20local(%27Poppins-Regular%27)%2C%20url(https%3A%2F%2Ffonts.shopifycdn.com%2Fpoppins%2Fpoppins_n4.0ba78fa5af9b0e1a374041b3ceaadf0a43b41362.woff2)%20format(%27woff2%27)%2Curl(https%3A%2F%2Ffonts.shopifycdn.com%2Fpoppins%2Fpoppins_n4.214741a72ff2596839fc9760ee7a770386cf16ca.woff)%20format(%27woff%27)%22%7D",
+      "fields": []
+    },
+    {
+      "url": "https://checkout.pci.shopifyinc.com/build/09497de/expiry-ltr.html?identifier=&locationURL=&localFonts[]=%7B%22name%22%3A%22Lato%22%2C%22source%22%3A%22local(%27Lato%20Regular%27)%2C%20local(%27Lato-Regular%27)%2C%20url(https%3A%2F%2Ffonts.shopifycdn.com%2Flato%2Flato_n4.c3b93d431f0091c8be23185e15c9d1fee1e971c5.woff2)%20format(%27woff2%27)%2Curl(https%3A%2F%2Ffonts.shopifycdn.com%2Flato%2Flato_n4.d5c00c781efb195594fd2fd4ad04f7882949e327.woff)%20format(%27woff%27)%22%7D&localFonts[]=%7B%22name%22%3A%22Poppins%22%2C%22source%22%3A%22local(%27Poppins%20Regular%27)%2C%20local(%27Poppins-Regular%27)%2C%20url(https%3A%2F%2Ffonts.shopifycdn.com%2Fpoppins%2Fpoppins_n4.0ba78fa5af9b0e1a374041b3ceaadf0a43b41362.woff2)%20format(%27woff2%27)%2Curl(https%3A%2F%2Ffonts.shopifycdn.com%2Fpoppins%2Fpoppins_n4.214741a72ff2596839fc9760ee7a770386cf16ca.woff)%20format(%27woff%27)%22%7D",
+      "fields": []
+    },
+    {
+      "url": "https://checkout.pci.shopifyinc.com/build/09497de/verification_value-ltr.html?identifier=&locationURL=&localFonts[]=%7B%22name%22%3A%22Lato%22%2C%22source%22%3A%22local(%27Lato%20Regular%27)%2C%20local(%27Lato-Regular%27)%2C%20url(https%3A%2F%2Ffonts.shopifycdn.com%2Flato%2Flato_n4.c3b93d431f0091c8be23185e15c9d1fee1e971c5.woff2)%20format(%27woff2%27)%2Curl(https%3A%2F%2Ffonts.shopifycdn.com%2Flato%2Flato_n4.d5c00c781efb195594fd2fd4ad04f7882949e327.woff)%20format(%27woff%27)%22%7D&localFonts[]=%7B%22name%22%3A%22Poppins%22%2C%22source%22%3A%22local(%27Poppins%20Regular%27)%2C%20local(%27Poppins-Regular%27)%2C%20url(https%3A%2F%2Ffonts.shopifycdn.com%2Fpoppins%2Fpoppins_n4.0ba78fa5af9b0e1a374041b3ceaadf0a43b41362.woff2)%20format(%27woff2%27)%2Curl(https%3A%2F%2Ffonts.shopifycdn.com%2Fpoppins%2Fpoppins_n4.214741a72ff2596839fc9760ee7a770386cf16ca.woff)%20format(%27woff%27)%22%7D",
+      "fields": []
+    },
+    {
+      "url": "https://checkout.pci.shopifyinc.com/build/09497de/issue_date-ltr.html?identifier=&locationURL=&localFonts[]=%7B%22name%22%3A%22Lato%22%2C%22source%22%3A%22local(%27Lato%20Regular%27)%2C%20local(%27Lato-Regular%27)%2C%20url(https%3A%2F%2Ffonts.shopifycdn.com%2Flato%2Flato_n4.c3b93d431f0091c8be23185e15c9d1fee1e971c5.woff2)%20format(%27woff2%27)%2Curl(https%3A%2F%2Ffonts.shopifycdn.com%2Flato%2Flato_n4.d5c00c781efb195594fd2fd4ad04f7882949e327.woff)%20format(%27woff%27)%22%7D&localFonts[]=%7B%22name%22%3A%22Poppins%22%2C%22source%22%3A%22local(%27Poppins%20Regular%27)%2C%20local(%27Poppins-Regular%27)%2C%20url(https%3A%2F%2Ffonts.shopifycdn.com%2Fpoppins%2Fpoppins_n4.0ba78fa5af9b0e1a374041b3ceaadf0a43b41362.woff2)%20format(%27woff2%27)%2Curl(https%3A%2F%2Ffonts.shopifycdn.com%2Fpoppins%2Fpoppins_n4.214741a72ff2596839fc9760ee7a770386cf16ca.woff)%20format(%27woff%27)%22%7D",
+      "fields": []
+    },
+    {
+      "url": "https://checkout.pci.shopifyinc.com/build/09497de/issue_number-ltr.html?identifier=&locationURL=&localFonts[]=%7B%22name%22%3A%22Lato%22%2C%22source%22%3A%22local(%27Lato%20Regular%27)%2C%20local(%27Lato-Regular%27)%2C%20url(https%3A%2F%2Ffonts.shopifycdn.com%2Flato%2Flato_n4.c3b93d431f0091c8be23185e15c9d1fee1e971c5.woff2)%20format(%27woff2%27)%2Curl(https%3A%2F%2Ffonts.shopifycdn.com%2Flato%2Flato_n4.d5c00c781efb195594fd2fd4ad04f7882949e327.woff)%20format(%27woff%27)%22%7D&localFonts[]=%7B%22name%22%3A%22Poppins%22%2C%22source%22%3A%22local(%27Poppins%20Regular%27)%2C%20local(%27Poppins-Regular%27)%2C%20url(https%3A%2F%2Ffonts.shopifycdn.com%2Fpoppins%2Fpoppins_n4.0ba78fa5af9b0e1a374041b3ceaadf0a43b41362.woff2)%20format(%27woff2%27)%2Curl(https%3A%2F%2Ffonts.shopifycdn.com%2Fpoppins%2Fpoppins_n4.214741a72ff2596839fc9760ee7a770386cf16ca.woff)%20format(%27woff%27)%22%7D",
+      "fields": []
+    },
+    {
+      "url": "https://checkout.pci.shopifyinc.com/build/09497de/name-ltr.html?identifier=&locationURL=&localFonts[]=%7B%22name%22%3A%22Lato%22%2C%22source%22%3A%22local(%27Lato%20Regular%27)%2C%20local(%27Lato-Regular%27)%2C%20url(https%3A%2F%2Ffonts.shopifycdn.com%2Flato%2Flato_n4.c3b93d431f0091c8be23185e15c9d1fee1e971c5.woff2)%20format(%27woff2%27)%2Curl(https%3A%2F%2Ffonts.shopifycdn.com%2Flato%2Flato_n4.d5c00c781efb195594fd2fd4ad04f7882949e327.woff)%20format(%27woff%27)%22%7D&localFonts[]=%7B%22name%22%3A%22Poppins%22%2C%22source%22%3A%22local(%27Poppins%20Regular%27)%2C%20local(%27Poppins-Regular%27)%2C%20url(https%3A%2F%2Ffonts.shopifycdn.com%2Fpoppins%2Fpoppins_n4.0ba78fa5af9b0e1a374041b3ceaadf0a43b41362.woff2)%20format(%27woff2%27)%2Curl(https%3A%2F%2Ffonts.shopifycdn.com%2Fpoppins%2Fpoppins_n4.214741a72ff2596839fc9760ee7a770386cf16ca.woff)%20format(%27woff%27)%22%7D",
+      "fields": []
+    },
+    {
+      "url": "https://cdn.shopify.com/cdn/shopifycloud/checkout-web/assets/c1/assets/load.D9UyAKTL.html",
+      "fields": []
+    },
+    {
+      "url": "https://pay.google.com/gp/p/ui/payframe?origin=https%3A%2F%2Fcheckout.shopify.com&mid=",
+      "fields": []
+    },
+    {
+      "url": "about:blank",
+      "fields": []
+    },
+    {
+      "url": "https://cdn.shopify.com/cdn/shopifycloud/checkout-web/assets/c1/assets/load.D9UyAKTL.html",
+      "fields": []
+    },
+    {
+      "url": "https://imgs.signifyd.com/fwodwqkcz9sllpii.htm?bkfz4jiii4o5md81=w2txo5aa&txtbi8k2ck47ee7n=hWNHPST9voTdUlBnjfYDfs4m",
+      "fields": []
+    },
+    {
+      "url": "https://imgs.signifyd.com/rK0l0y_mb-kR6R3G?7abbd938557e3768=ganLBrj979Q4Gzm9vxsXqAKqsy4baZC-OPGl9vgWKDVbZTwoAWnSQ-Crr2rr0G7eZmD3Iv67aWMo7vN97QXEDr3Zgh-3Rf9FXuy7ZbyPRw0oXTuvTMfEq_OZb7qIg-GtwpMK7atUG6_iXOko-8kzmJsv2YQlB5nJKahD9lRvNONKu3WAqQHH3HQLispuhjuEk90&csp_nonce=10117fec0e29aa19",
+      "fields": []
+    },
+    {
+      "url": "https://h.online-metrix.net/tKc6Dg2Hnuf-bbmT?c4011ff25c94baaf=rqJem-rf7myuh-vD3F-2clxlZi6e1ocvPm6GI09nVHKSkwaxc7V_JEELOeye5Skv9QjwTCspyUlg1eAC3s_l6wT1s-eezi34Dh-RzjMbW89UnKk3HcuChQkX3CbQ9WeqNOb20iVdwPYOPUdTfBFZYD8Ytsj07LCga-bCeCuqDa2orPz_M7ISPdr6GmBRx60s9hqu&csp_nonce=10117fec0e29aa19",
+      "fields": []
+    },
+    {
+      "url": "https://imgs.signifyd.com/w8mURgejRLRQXuCq?501ac702a31627e3=hcgWhIi3VwwZ9P_QfqQ1di9BPKaJPPkIZw0QsAKakKdGR9kRGlbJU7kGv8emNe-YvSJcaN-4gXExk1eVisPrRR96MnUa4ICfefQvrrXzyf5xmtd5x0z3-Ukvc7AEkFYKXa_2dLL-ZigR3-XnKFX7EInbjpwSM2cmxofn62-rYKO2FhcNMkyU9x7jA1W1gxDDAE-d&csp_nonce=10117fec0e29aa19",
+      "fields": []
+    },
+    {
+      "url": "https://cdn.shopify.com/cdn/shopifycloud/checkout-web/assets/c1/assets/load.D9UyAKTL.html",
+      "fields": []
+    }
+  ],
+  "destinationCartAfterAddress": {
+    "data": {
+      "cart": {
+        "id": "gid://shopify/Cart/mockCart0001?key=mockKey0002",
+        "discountCodes": [
+          {
+            "code": "FIRSTORDERDISCOUNT-FP-2PACK",
+            "applicable": true
+          },
+          {
+            "code": "FREE-SHIPPING-FIRST-TIME",
+            "applicable": true
+          }
+        ],
+        "cost": {
+          "subtotalAmount": {
+            "amount": "39.98",
+            "currencyCode": "USD"
+          },
+          "totalAmount": {
+            "amount": "42.18",
+            "currencyCode": "USD"
+          },
+          "totalTaxAmount": {
+            "amount": "2.2",
+            "currencyCode": "USD"
+          }
+        },
+        "lines": {
+          "nodes": [
+            {
+              "quantity": 1,
+              "merchandise": {
+                "id": "gid://shopify/ProductVariant/48292386373684",
+                "title": "Default Title",
+                "price": {
+                  "amount": "5.0",
+                  "currencyCode": "USD"
+                },
+                "product": {
+                  "title": "Mystery Gift - Free"
+                }
+              },
+              "cost": {
+                "amountPerQuantity": {
+                  "amount": "5.0",
+                  "currencyCode": "USD"
+                },
+                "subtotalAmount": {
+                  "amount": "5.0",
+                  "currencyCode": "USD"
+                },
+                "totalAmount": {
+                  "amount": "0.0",
+                  "currencyCode": "USD"
+                }
+              },
+              "discountAllocations": [
+                {
+                  "discountedAmount": {
+                    "amount": "5.0",
+                    "currencyCode": "USD"
+                  }
+                }
+              ],
+              "sellingPlanAllocation": null
+            },
+            {
+              "quantity": 1,
+              "merchandise": {
+                "id": "gid://shopify/ProductVariant/48037798346804",
+                "title": "1 Jar",
+                "price": {
+                  "amount": "39.99",
+                  "currencyCode": "USD"
+                },
+                "product": {
+                  "title": "Tighten & Lift Neck Cream - Free Gift"
+                }
+              },
+              "cost": {
+                "amountPerQuantity": {
+                  "amount": "39.99",
+                  "currencyCode": "USD"
+                },
+                "subtotalAmount": {
+                  "amount": "39.99",
+                  "currencyCode": "USD"
+                },
+                "totalAmount": {
+                  "amount": "0.0",
+                  "currencyCode": "USD"
+                }
+              },
+              "discountAllocations": [
+                {
+                  "discountedAmount": {
+                    "amount": "39.99",
+                    "currencyCode": "USD"
+                  }
+                }
+              ],
+              "sellingPlanAllocation": null
+            },
+            {
+              "quantity": 1,
+              "merchandise": {
+                "id": "gid://shopify/ProductVariant/47890355650612",
+                "title": "Default Title",
+                "price": {
+                  "amount": "59.98",
+                  "currencyCode": "USD"
+                },
+                "product": {
+                  "title": "Instant Lift Eye Gel - Double Coverage"
+                }
+              },
+              "cost": {
+                "amountPerQuantity": {
+                  "amount": "59.98",
+                  "currencyCode": "USD"
+                },
+                "subtotalAmount": {
+                  "amount": "59.98",
+                  "currencyCode": "USD"
+                },
+                "totalAmount": {
+                  "amount": "39.98",
+                  "currencyCode": "USD"
+                }
+              },
+              "discountAllocations": [
+                {
+                  "discountedAmount": {
+                    "amount": "20.0",
+                    "currencyCode": "USD"
+                  }
+                }
+              ],
+              "sellingPlanAllocation": {
+                "sellingPlan": {
+                  "id": "gid://shopify/SellingPlan/3790110772",
+                  "name": "Deliver every 30 days",
+                  "recurringDeliveries": true,
+                  "description": ""
+                },
+                "priceAdjustments": [
+                  {
+                    "price": {
+                      "amount": "59.98",
+                      "currencyCode": "USD"
+                    },
+                    "perDeliveryPrice": {
+                      "amount": "59.98",
+                      "currencyCode": "USD"
+                    }
+                  }
+                ]
+              }
+            }
+          ]
+        }
+      }
+    },
+    "extensions": {
+      "cost": {
+        "requestedQueryCost": 82
+      }
+    }
+  },
+  "result": {
+    "task": "G",
+    "target": "2s",
+    "cartMatches": true,
+    "cartLipGlossTotal": {
+      "amount": "0.0",
+      "currencyCode": "USD"
+    },
+    "checkoutLipGloss": {
+      "title": "Plumping Lip Gloss Gift - Free Gift",
+      "quantity": 1,
+      "source": "DOM row",
+      "raw": "Quantity\n1\n\nPlumping Lip Gloss Gift - Free Gift\n\nDiscount code\n\nFREE GIFT (-$30.00)\n\n1\nOriginal price\n$30.00\nDiscounted price\n\nFREE",
+      "priceTexts": [
+        "FREE",
+        "$30.00",
+        "$30.00",
+        "FREE"
+      ],
+      "originalPrice": "$30.00",
+      "discountedPrice": "FREE"
+    },
+    "costRows": [
+      {
+        "label": "Subtotal",
+        "raw": "Subtotal · 5 items\n$39.98",
+        "priceTexts": [
+          "$39.98"
+        ],
+        "originalPrice": null,
+        "discountedPrice": null
+      },
+      {
+        "label": "Shipping",
+        "raw": "Shipping",
+        "priceTexts": [],
+        "originalPrice": null,
+        "discountedPrice": null
+      },
+      {
+        "label": "Estimated taxes",
+        "raw": "Estimated taxes\nThe final tax and total will be confirmed by email or text after you place your order.\n$2.20",
+        "priceTexts": [
+          "$2.20"
+        ],
+        "originalPrice": null,
+        "discountedPrice": null
+      },
+      {
+        "label": "Total",
+        "raw": "Total\nUSD\n$42.18",
+        "priceTexts": [
+          "$42.18"
+        ],
+        "originalPrice": null,
+        "discountedPrice": null
+      }
+    ],
+    "subtotal": {
+      "amount": "39.98",
+      "currencyCode": "USD"
+    },
+    "lines": [
+      {
+        "variantId": "gid://shopify/ProductVariant/48079663792180",
+        "quantity": 1,
+        "price": {
+          "amountPerQuantity": {
+            "amount": "0.0",
+            "currencyCode": "USD"
+          },
+          "subtotalAmount": {
+            "amount": "0.0",
+            "currencyCode": "USD"
+          },
+          "totalAmount": {
+            "amount": "0.0",
+            "currencyCode": "USD"
+          }
+        },
+        "sellingPlan": {
+          "sellingPlan": {
+            "id": "gid://shopify/SellingPlan/3667198004",
+            "name": "Deliver every 30 days",
+            "recurringDeliveries": true,
+            "description": ""
+          },
+          "priceAdjustments": [
+            {
+              "price": {
+                "amount": "0.0",
+                "currencyCode": "USD"
+              },
+              "perDeliveryPrice": {
+                "amount": "0.0",
+                "currencyCode": "USD"
+              }
+            }
+          ]
+        }
+      },
+      {
+        "variantId": "gid://shopify/ProductVariant/48292386373684",
+        "quantity": 1,
+        "price": {
+          "amountPerQuantity": {
+            "amount": "5.0",
+            "currencyCode": "USD"
+          },
+          "subtotalAmount": {
+            "amount": "5.0",
+            "currencyCode": "USD"
+          },
+          "totalAmount": {
+            "amount": "0.0",
+            "currencyCode": "USD"
+          }
+        },
+        "sellingPlan": null
+      },
+      {
+        "variantId": "gid://shopify/ProductVariant/48037798346804",
+        "quantity": 1,
+        "price": {
+          "amountPerQuantity": {
+            "amount": "39.99",
+            "currencyCode": "USD"
+          },
+          "subtotalAmount": {
+            "amount": "39.99",
+            "currencyCode": "USD"
+          },
+          "totalAmount": {
+            "amount": "0.0",
+            "currencyCode": "USD"
+          }
+        },
+        "sellingPlan": null
+      },
+      {
+        "variantId": "gid://shopify/ProductVariant/50569884565556",
+        "quantity": 1,
+        "price": {
+          "amountPerQuantity": {
+            "amount": "30.0",
+            "currencyCode": "USD"
+          },
+          "subtotalAmount": {
+            "amount": "30.0",
+            "currencyCode": "USD"
+          },
+          "totalAmount": {
+            "amount": "0.0",
+            "currencyCode": "USD"
+          }
+        },
+        "sellingPlan": null
+      },
+      {
+        "variantId": "gid://shopify/ProductVariant/47890355650612",
+        "quantity": 1,
+        "price": {
+          "amountPerQuantity": {
+            "amount": "59.98",
+            "currencyCode": "USD"
+          },
+          "subtotalAmount": {
+            "amount": "59.98",
+            "currencyCode": "USD"
+          },
+          "totalAmount": {
+            "amount": "39.98",
+            "currencyCode": "USD"
+          }
+        },
+        "sellingPlan": {
+          "sellingPlan": {
+            "id": "gid://shopify/SellingPlan/3790110772",
+            "name": "Deliver every 30 days",
+            "recurringDeliveries": true,
+            "description": ""
+          },
+          "priceAdjustments": [
+            {
+              "price": {
+                "amount": "59.98",
+                "currencyCode": "USD"
+              },
+              "perDeliveryPrice": {
+                "amount": "59.98",
+                "currencyCode": "USD"
+              }
+            }
+          ]
+        }
+      }
+    ],
+    "discountCodes": [
+      {
+        "code": "FIRSTORDERDISCOUNT-FP-2PACK",
+        "applicable": true
+      },
+      {
+        "code": "FIRSTORDERDISCOUNT-60DAY",
+        "applicable": false
+      },
+      {
+        "code": "FREE-SHIPPING-FIRST-TIME",
+        "applicable": true
+      }
+    ],
+    "checkoutStatus": "address entered; inspect rates"
+  },
+  "shippingSection": "First shipment\nChoose a shipping method\n\nShipping\n\nOriginal price\n$11.98\nDiscounted price\nFREE\nRecurring shipments\n\nStandard Shipping · $4.99 every 30 days",
+  "shippingOutcome": "free rate shown",
+  "finishedAt": "2026-09-30T00:05:07.177Z",
+  "mockFixture": "Synthetic fixture derived from a staging capture; tokens, reviews, policies and request logs are mocked or removed."
+}

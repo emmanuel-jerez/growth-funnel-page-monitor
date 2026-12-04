@@ -1,0 +1,276 @@
+{
+  "$schema": "https://cdn-wf.beautyco.example/assets/funnel-intents.schema.json",
+  "version": "2026-09-29.4",
+  "updatedAt": "2026-09-29",
+  "owner": "Victor Lane (funnel platform)",
+  "description": "Intended behaviors of Beauty Co. funnel pages. Anything listed here is by design and is NOT a bug. Anything outside these rules, or a price/plan/gift that disagrees with the offers catalog, is a bug — report it in #cro-prod-health.",
+  "sourceOfTruth": {
+    "prices_plans_gifts": "https://cdn-wf.beautyco.example/offers-catalog (offer-configurations.ts per offer code)",
+    "humanReadable": "docs/funnel-intents.md in the headless-funnel repo",
+    "reportBugs": "#cro-prod-health"
+  },
+  "testingProtocol": {
+    "runAgainst": "https://beauty-co-funnels.webflow.io/<path> (staging mirror of every prod page)",
+    "prodTestsAllowed": "Read-only page loads only. No add-to-cart or checkout runs on deals.beautyco.example / amazon.beautyco.example — they pollute GA4, Meta and Intelligems and create real carts.",
+    "checkoutQa": "Reveal shipping rates with the test address 100 Example Ave, Gray ME 04039. Never complete an order.",
+    "cacheNote": "Compare with cache-busting (?nc=<timestamp>) before reporting a stale page; the Webflow CDN can serve a stale 200 for minutes after publish."
+  },
+  "global": [
+    {
+      "id": "g1",
+      "rule": "Cart totals, pack prices, % OFF, renewal prices, one-time prices and selling-plan IDs must match the offers catalog for the page's offer code. Any mismatch is a bug."
+    },
+    {
+      "id": "g2",
+      "rule": "Subscription checkout applies a first-order coupon (FP-1PACK / FP-2PACK / FP-3PACK on EG41 offers) automatically. The renewal price equals MSRP. A coupon field left empty by the buyer is expected."
+    },
+    {
+      "id": "g3",
+      "rule": "A '60-Day Guarantee' line item at $0 rides along with every subscription pack. It is intended and must not be removed or priced."
+    },
+    {
+      "id": "g4",
+      "rule": "Buy-once (one-time) purchases carry no free gifts and no guarantee line. Gifts are a subscription incentive."
+    },
+    {
+      "id": "g5",
+      "rule": "Free gifts are shown to the buyer only after the quiz (first buybox) or unlocked by default in the second buybox further down the page. A locked gift tile before the quiz is intended."
+    },
+    {
+      "id": "g6",
+      "rule": "The gift deadline text ('FREE gifts on orders placed by <date>') is a rolling date (today + 2 days). It is not a real campaign end date."
+    },
+    {
+      "id": "g7",
+      "rule": "The sale banner countdown is a per-visitor urgency timer, not a real sale deadline. Banner copy (sale name, % OFF) is marketing-owned and may differ between product families (EG pages say 67% OFF, NC pages say 40% OFF)."
+    },
+    {
+      "id": "g8",
+      "rule": "Pack badges: 3-pack = BEST DEAL, 2-pack = RECOMMENDED / MOST POPULAR. The quiz may move a 'Recommended for you' note to a different pack; that is intended."
+    },
+    {
+      "id": "g9",
+      "rule": "Checkout happens on shop.beautyco.example. Cookie consent state set on any *.beautyco.example page carries into checkout (Cookiebot, .beautyco.example cookie)."
+    },
+    {
+      "id": "g10",
+      "rule": "Reviews count and star rating in the hero are static marketing copy ('180,000 BEAUTY CO. Reviews'), not a live feed. The Yotpo reviews section further down IS live."
+    },
+    {
+      "id": "g11",
+      "rule": "Split-tested URLs (Intelligems) redirect a visitor once on first visit and keep them in their group afterwards. Landing on a different variant than the URL you typed is intended on those URLs."
+    },
+    {
+      "id": "g12",
+      "rule": "Tracking meta (gp-tracking-tag offerName / bridgeName) must be unique per page. Two live pages sharing one tracking name is a bug unless listed under knownIssues."
+    },
+    {
+      "id": "g13",
+      "rule": "Buybox buttons are JS-driven: their href is '#' or empty and the click builds a Shopify cart (Storefront API) before redirecting to shop.beautyco.example checkout. A '#' CTA is not a broken link."
+    }
+  ],
+  "pages": [
+    {
+      "match": [
+        "deals.beautyco.example/eg41-bof",
+        "deals.beautyco.example/eg41-bof-gifts",
+        "deals.beautyco.example/eg41-redesign",
+        "deals.beautyco.example/offers/eg41-bof",
+        "deals.beautyco.example/offers/eg41-redesign"
+      ],
+      "offerCode": "EG41QGP",
+      "family": "Instant Lift Eye Gel",
+      "intents": [
+        {
+          "id": "eg41-1",
+          "rule": "Packs: 1 Pack $23.99 first order → $29.99 renewal (plan 3790078004); 2 Pack $39.98 → $59.98 (3790110772); 3 Pack $50.97 → $89.97 (3790143540). Buy-once: $29.99 / $55.98 / $77.97."
+        },
+        {
+          "id": "eg41-2",
+          "rule": "Free gifts unlock on 2 Pack and 3 Pack subscriptions only. 1 Pack subscription gets the guarantee line but no gifts."
+        },
+        {
+          "id": "eg41-3",
+          "rule": "Buy-once 1 Pack ships free on eg41-bof, eg41-bof-gifts and eg41-redesign, and the bof pages say so (callout added 2026-09-18; redesign joined 2026-09-22 at Wren's request). Other EG41QGP pages charge the $4.99 profile rate on a one-time 1 Pack on purpose."
+        },
+        {
+          "id": "eg41-4",
+          "rule": "eg41-redesign is the new design of the same offer: darker text, hero image with benefits, new CTA style, 10-slide carousel (slide 10 = comparison table). Same prices and plans as eg41-bof; gift retail values, the S&S percent and the membership copy differ on purpose (see eg41-6..8)."
+        },
+        {
+          "id": "eg41-5",
+          "rule": "The FrontrowMD 'Clinicians' Choice' badge (live clinician count, opens their modal) is shown above the reviews in both buyboxes on eg41-redesign and eg41-bof (approved by Riley and Wren 2026-09-25). A visible badge with a live, changing count is intended; the count is not static copy."
+        },
+        {
+          "id": "eg41-6",
+          "rule": "Gift tile values differ by page on purpose: eg41-redesign shows lip gloss $29.99 / neck cream $39.99 / mystery gift $6.99 / shipping $6.99 = '$84 Value' (lip gloss replaced the towels 2026-09-28); the eg41-bof family keeps its own tile values (lip gloss $29.99, neck cream $39.99, mystery gift $10.00, shipping $6.99) under an 'End of Summer Sale Special' header with no Value pill. Marketing-owned numbers, not cart prices."
+        },
+        {
+          "id": "eg41-7",
+          "rule": "'Subscribe & Save - Every 30 Days - X% off first order' on the EG41QGP pages is marketing copy, not a computed discount: 2 Pack is hard-pinned to 64% on every EG page (Wren 2026-09-28, so the 3 Pack always reads as the better deal), 3 Pack is pinned to 67% on every EG page (matches the sale banner; Wren 2026-09-29 for the bof family, which previously showed the clamped 70%), 1 Pack shows the price-only 20%. On the bof family the subscription card badges ('Save N%') carry the same 67 / 64 pins (1 Pack and buy-once badges stay price-only); eg41-redesign card badges stay price-only 43 / 33 / 20. None of these equal the price-only 20 / 33 / 43 in the offers catalog; the difference is intended."
+        },
+        {
+          "id": "eg41-8",
+          "rule": "eg41-redesign membership bullets read 'Free US shipping, gifts & savings on your first shipment' / 'Adjust shipments or cancel anytime' / 'N eye gel refills ship every 30 days at $X/ea' (Figma 7058-1250). The $/ea refill price is intended there; eg41-bof keeps 'Renews every 30 days at full price'."
+        },
+        {
+          "id": "eg41-9",
+          "rule": "Review cards (Benefits tab, Michele G. and Sheila J.) carry two customer before/after photos with a lightbox. The photos are real customer submissions but are not the named reviewers — marketing-approved pairing (2026-09-22). The quiz callout has no 'Here's what we recommend' heading on the redesign; that removal is intended."
+        },
+        {
+          "id": "eg41-10",
+          "rule": "Gifts on 2/3 Pack subscriptions since 2026-09-28: Plumping Lip Gloss ($29.99 retail, product 10332477358132, zeroed at checkout by the gift function — it is a $30 product, not a $0 variant), Mystery Gift, full-size Neck Cream, free first shipment. Header pill reads '$84 Value' on eg41-redesign. Clean Towels are no longer a gift anywhere on the funnel."
+        }
+      ]
+    },
+    {
+      "match": [
+        "deals.beautyco.example/eg41-bof-otp-gifts"
+      ],
+      "offerCode": "EG41QGP",
+      "family": "Instant Lift Eye Gel",
+      "intents": [
+        {
+          "id": "eg41otp-1",
+          "rule": "Variant page: buy-once 2 Pack and 3 Pack also receive a free-shipping gift. This is the only EG41 page where one-time packs carry a gift."
+        },
+        {
+          "id": "eg41-10",
+          "rule": "Gifts on 2/3 Pack subscriptions since 2026-09-28: Plumping Lip Gloss ($29.99 retail, product 10332477358132, zeroed at checkout by the gift function — it is a $30 product, not a $0 variant), Mystery Gift, full-size Neck Cream, free first shipment. Header pill reads '$84 Value' on eg41-redesign. Clean Towels are no longer a gift anywhere on the funnel."
+        }
+      ]
+    },
+    {
+      "match": [
+        "deals.beautyco.example/eg41-flip-game"
+      ],
+      "offerCode": "EG41FLIP",
+      "family": "Instant Lift Eye Gel",
+      "intents": [
+        {
+          "id": "flip-1",
+          "rule": "Gamified gift page: 9 cards, 4 flips, prize order is shuffled per visitor. 'Claim my gifts' sends the visitor to /offers/eg41-bof-gifts. No cart is created on the game page itself."
+        },
+        {
+          "id": "flip-2",
+          "rule": "Prize values shown ($6.99 shipping, $6.99 towels, $6.99 mystery gift, $39.99 full-size neck cream) are marketing values, not cart line prices."
+        }
+      ]
+    },
+    {
+      "match": [
+        "deals.beautyco.example/nc41-redesign",
+        "deals.beautyco.example/nc41-redesign-nq",
+        "deals.beautyco.example/offers/nc41-redesign",
+        "deals.beautyco.example/offers/nc41-redesign-nq"
+      ],
+      "offerCode": "NC44",
+      "family": "Tighten & Lift Neck Cream",
+      "intents": [
+        {
+          "id": "nc41-1",
+          "rule": "Two variations of one offer: /nc41-redesign has the concern quiz before the offer; /nc41-redesign-nq skips the quiz and shows static pack badges. Both are intended to be live at the same time."
+        },
+        {
+          "id": "nc41-2",
+          "rule": "Badges: 3-Jar = BEST DEAL, 2-Jar = green RECOMMENDED."
+        },
+        {
+          "id": "nc41-3",
+          "rule": "Free gifts are applied by a Shopify checkout function (product gift mapping), not by coupons. The Instant Lift Eye Gel gift appears at checkout at $0 with no coupon code visible. That is intended."
+        },
+        {
+          "id": "nc41-4",
+          "rule": "First shipment ships free when gifts are in the cart (first-time free-shipping code). Renewal shipments follow the normal shipping profile."
+        },
+        {
+          "id": "nc41-5",
+          "rule": "Hero carousel is 8 slides alternating before/after and product shots; thumbnail strip mirrors the main slider."
+        },
+        {
+          "id": "nc41-6",
+          "rule": "nc41-redesign(-nq) share the redesign behaviors of eg41-redesign: three membership bullets with an 'N neck cream refills ship every 30 days at $X/ea' line, ingredients headline above the image on mobile. Gifts on 2/3 Jar subscriptions (Wren 2026-09-29, replaced the lip gloss and eye gel): Glow Getter Eye Patches, Purple ($19.99 retail), full-size Anti Wrinkle Moisturizer ($39.99), Mystery Gift, free first shipment, all zeroed at checkout by the gift function; header pill '$74 Value'. Subscribe & Save percent shown per pack is a marketing figure that includes the gift value, pinned by decision 2026-09-24: 3 Jar 67% (also the banner and the 'off first order' line), 2 Jar 57%, 1 Jar 20%. It will not equal the price-only percent in the offers catalog (20 / 33 / 43); that difference is intended. Subscriptions renew at full price since 2026-09-29 (Wren): Loop plans 6227755060 / 6227787828 / 6227820596 at $39.99 / $79.98 / $119.97, first order stays $31.99 / $53.98 / $68.97 via FIRSTORDERDISCOUNT-NC-FP-{1,2,3}JAR; the 'refills ship every 30 days at $39.99/ea' bullet is intended. Pack cards on both neck cream redesign pages (both buyboxes) show dollar badges 'SAVE $51' / 'SAVE $26' / 'SAVE $8' (MSRP $39.99 x jars minus the subscription price), not percent tags; there is no '20% OFF' badge on the 1 Jar card by design. Buy-once 1 Jar ships free on nc41-redesign and nc41-redesign-nq (Wren 2026-09-28; FREE-SHIPPING-FIRST-TIME on the one-time cart, 'Free Shipping' bullet shown). Other NC44 pages still charge the $4.99 profile rate on a one-time 1 Jar."
+        }
+      ]
+    },
+    {
+      "match": [
+        "deals.beautyco.example/nc41-newdesign",
+        "deals.beautyco.example/nc10-featured-article"
+      ],
+      "family": "Tighten & Lift Neck Cream",
+      "intents": [
+        {
+          "id": "nc-banner-1",
+          "rule": "Sale banner reads END OF SUMMER SALE | 40% OFF (set 2026-09-18). Different % than the Eye Gel pages is intended."
+        }
+      ]
+    },
+    {
+      "match": [
+        "amazon.beautyco.example/*",
+        "target.beautyco.example/*"
+      ],
+      "family": "Amazon / Target bridge pages",
+      "intents": [
+        {
+          "id": "amz-1",
+          "rule": "Bridge (advertorial) pages have no cart. Every CTA is an outbound Amazon attribution URL (or Target URL). No add-to-cart, no checkout, no price logic on the page."
+        },
+        {
+          "id": "amz-2",
+          "rule": "amazon.beautyco.example/nc10-confidence, -science, -weightloss, -prevention, -agingskin, -blackwomen and -bwmn are 1:1 content copies of /nc10 with their own bridgeName for Mario's angle test. Identical content across them is intended until angle copy lands."
+        }
+      ]
+    },
+    {
+      "match": [
+        "deals.beautyco.example/eg10-main-shopify",
+        "deals.beautyco.example/eg10-general",
+        "deals.beautyco.example/eg10-hark-redo",
+        "deals.beautyco.example/bridge/*"
+      ],
+      "family": "Instant Lift Eye Gel advertorials",
+      "intents": [
+        {
+          "id": "eg10-1",
+          "rule": "Advertorial pages have no cart. CTAs go to the EG41 offer page (eg41-bof or a fixed non-split URL). The 'last updated' date on eg10 pages is dynamic (yesterday) by design."
+        },
+        {
+          "id": "eg10-2",
+          "rule": "/eg10-main-shopify serves the HARK-REDO advertorial content under that short URL; the name is historical, the content is intended."
+        }
+      ]
+    }
+  ],
+  "knownIssues": [
+    {
+      "id": "ki-1",
+      "page": "amazon.beautyco.example/nc10-blackwomen + /nc10-bwmn",
+      "note": "Both slugs live with the same bridgeName NC10_BlackWomen after the 2026-09-18 rename request. Decision pending: retire the old slug and rename the tracking tag.",
+      "owner": "Victor / Mario",
+      "since": "2026-09-18"
+    },
+    {
+      "id": "ki-2",
+      "page": "deals.beautyco.example/nc41-redesign + /nc41-redesign-nq",
+      "note": "RESOLVED 2026-09-28: both pages showed '$54 Value' (now '$74 Value' with the lip gloss since 2026-09-28) with towels $9.99 / mystery $6.99 / free shipping $6.99 / eye gel $29.99 (Wren's call). Kept for history.",
+      "owner": "Victor / Wren",
+      "since": "2026-09-22"
+    },
+    {
+      "id": "ki-3",
+      "page": "deals.beautyco.example/nc41-redesign-nq",
+      "note": "The Alia popup ('Pick One To Reveal Your Discount') shows an Eye Gel tube on a Neck Cream page — Alia campaign targeting, not page code.",
+      "owner": "Victor",
+      "since": "2026-09-22"
+    },
+    {
+      "id": "ki-4",
+      "page": "deals.beautyco.example/nc10-target (/bridge/nc10-target) + /bridge/nc10-featured-article",
+      "note": "Both pages write bridgeName NC10, so their orders collapse into one line in reports keyed on bridge_name. The Target campaign went live 2026-09-25 with real traffic; renaming the tag mid-flight would split its report, so NC10 stays on nc10-target until the campaign ends, then it gets its own tag (NC10-TARGET).",
+      "owner": "Victor / Mario",
+      "since": "2026-09-25"
+    }
+  ]
+}

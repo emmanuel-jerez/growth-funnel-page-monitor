@@ -1,0 +1,11 @@
+{
+  "passed": true,
+  "syntheticOfflineCases": [
+    "charged_lip",
+    "corroborated",
+    "other_missing",
+    "summary_absent"
+  ],
+  "assertions": 6,
+  "note": "Fixtures intentionally lack other evidence; only ko-1 classification evaluated"
+}

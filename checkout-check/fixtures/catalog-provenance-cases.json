@@ -1,0 +1,7 @@
+[
+  {"name": "matches", "metadata": {}, "expectedIds": ["catalog-unbound-deploy"]},
+  {"name": "hash-mismatch", "metadata": {}, "recordHash": "0000000000000000000000000000000000000000000000000000000000000000", "expectedIds": ["catalog-hash-mismatch", "catalog-unbound-deploy"]},
+  {"name": "version-drift", "metadata": {"intentsVersion": "fixture-other-registry"}, "expectedIds": ["catalog-registry-drift", "catalog-unbound-deploy"]},
+  {"name": "unbound-deploy", "metadata": {}, "expectedIds": ["catalog-unbound-deploy"]},
+  {"name": "historical", "historical": true, "metadata": {}, "expectedIds": []}
+]

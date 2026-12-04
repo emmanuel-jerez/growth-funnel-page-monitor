@@ -1,0 +1,5 @@
+{
+  "passed": true,
+  "scope": "Actual guard predicate, offline DOM mocks; no browser or network",
+  "checks": 8
+}

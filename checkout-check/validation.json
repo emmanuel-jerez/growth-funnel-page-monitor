@@ -1,0 +1,81 @@
+[
+  {
+    "command": [
+      "node",
+      "--check",
+      "checkout-check/harness.mjs"
+    ],
+    "exit": 0,
+    "stdout": "",
+    "stderr": ""
+  },
+  {
+    "command": [
+      "node",
+      "--check",
+      "checkout-check/run.mjs"
+    ],
+    "exit": 0,
+    "stdout": "",
+    "stderr": ""
+  },
+  {
+    "command": [
+      "node",
+      "--check",
+      "checkout-check/expectations.mjs"
+    ],
+    "exit": 0,
+    "stdout": "",
+    "stderr": ""
+  },
+  {
+    "command": [
+      "bash",
+      "-n",
+      "checkout-check/trigger-check.sh"
+    ],
+    "exit": 0,
+    "stdout": "",
+    "stderr": ""
+  },
+  {
+    "command": [
+      "node",
+      "checkout-check/run.mjs",
+      "checkout-check/cases/eg41-matrix.json",
+      "staging-runs/2026-09-29-matrix",
+      "--max-sessions",
+      "13",
+      "--only",
+      "M-bof-1s"
+    ],
+    "exit": 1,
+    "stdout": "",
+    "stderr": "file:///home/emi/webpage-monitor/checkout-check/run.mjs:8\nif(!Number.isInteger(cap)||cap<1||cap>12)throw Error('Session cap must be 1..12');\n                                               ^\n\nError: Session cap must be 1..12\n    at file:///home/emi/webpage-monitor/checkout-check/run.mjs:8:48\n\nNode.js v24.21.0\n"
+  },
+  {
+    "command": [
+      "node",
+      "checkout-check/run.mjs",
+      "checkout-check/cases/eg41-matrix.json",
+      "staging-runs/2026-09-29-matrix",
+      "--only",
+      "M-bof-1s"
+    ],
+    "exit": 1,
+    "stdout": "",
+    "stderr": "file:///home/emi/webpage-monitor/checkout-check/run.mjs:16\nfor(const t of selected){if(!/^[A-Za-z0-9][A-Za-z0-9_-]*$/.test(t.id))throw Error('Invalid id');try{await fs.stat(`${out}/cases/${t.id}`);throw Error('Refusing existing case '+t.id);}catch(e){if(e.code!=='ENOENT')throw e;}}\n                                                                                                                                                ^\n\nError: Refusing existing case M-bof-1s\n    at file:///home/emi/webpage-monitor/checkout-check/run.mjs:16:145\n\nNode.js v24.21.0\n"
+  },
+  {
+    "command": [
+      "python3",
+      "checkout-check/analyze.py",
+      "checkout-check/fixtures/missing-fields",
+      "--stdout-only"
+    ],
+    "exit": 1,
+    "stdout": "case | lines before/later/after | gift display | subtotal | shipping | total | result\nempty | MISSING/MISSING/MISSING | MISSING | MISSING | MISSING | MISSING | FAIL\n\nEvery assertion result:\nempty:\n  FAIL evidence_complete_and_readable \"CalledProcessError: Command '['node', '--input-type=module', '-e', \\\"import fs from 'node:fs';import {expectedFor} from './expectations.mjs';const x=JSON.parse(fs.readFileSync(0,'utf8'));console.log(JSON.stringify(expectedFor(x.t,x.catalog,x.registry)));\\\"]' returned non-zero exit status 1.\"\nCheckout sessions: 0; unique carts created: 0; retries: 0.\nFAIL log-derived safety: no email/phone/payment entered; checkout click/submit attempts=0; sensitive-input attempts=0; forbidden-host allowed=0.\nAssertions: 0 PASS / 1 FAIL; rows: 1; overall: FAIL\n",
+    "stderr": ""
+  }
+]

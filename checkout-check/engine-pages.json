@@ -1,0 +1,18 @@
+{
+  "eg41-3pack": {
+    "offerCode": "EG41V1",
+    "stagingUrl": "https://beauty-co-funnels.webflow.io/offers/eg41-3pack",
+    "bundleUrl": "https://cdn-wf.beautyco.example/js/offers/eg41-3pack-v1.js",
+    "buyboxes": [1],
+    "numericSource": {
+      "catalog": "catalog-snapshots/2026-09-29/qa-targets.json lists /offers/eg41-3pack with offerCodes [] and offers []: no EG41V1 numeric entry",
+      "used": "headless-funnel origin/main 3b59d54 headless-cdn/src/data/offer-configurations.ts EG41V1; the same values are in the loaded bundle 5d0cf4a45eb033ffffcea69642ea2fa5165e0d060d9c969c917dbd40c87c406a",
+      "catalogCrossCheck": "1-pack and 2-pack variant IDs, the 1-pack oneTimePrice and the comparePrices equal the catalog EG41QGP packages on eg41-bof"
+    },
+    "packages": {
+      "1": {"variantId": "47890348998708", "name": "Instant Lift Eye Gel - 1 Pack", "oneTimePrice": 29.99, "comparePrice": 29.99, "otpCodes": []},
+      "2": {"variantId": "47890355650612", "name": "Instant Lift Eye Gel - 2 Pack", "oneTimePrice": 55.98, "comparePrice": 59.98, "otpCodes": ["OTPDISCOUNT-2PACK"]},
+      "3": {"variantId": "47890355814452", "name": "Instant Lift Eye Gel - 3 Pack", "oneTimePrice": 77.97, "comparePrice": 89.97, "otpCodes": ["OTPDISCOUNT-3PACK"]}
+    }
+  }
+}
