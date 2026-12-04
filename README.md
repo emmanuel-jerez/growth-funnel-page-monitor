@@ -1,156 +1,192 @@
-# Beauty Co. funnel investigation and monitoring handoff
+# Growth Funnel Page Monitor
 
-This investigation workspace holds the September 17–29, 2026 Beauty Co. Eye Gel offer work and a reusable, operator-run staging Checkout Check prototype. Upstream Offer QA covers page/screenshot monitoring; local checkout coverage now exists, with no scheduler, Slack posting or approved production-parity sign-off. Older dated sections remain historical records.
+## What this is
 
-**October 1 update:** shared-engine rapid-switch wrong-pack is **OPEN** on staging `/offers/eg41-3pack`: [10/10 with valid timing](staging-runs/2026-10-01-engine-rapid-switch/README.md), 7 desktop and 3 mobile on the only buybox, bundle `5d0cf4a4…`, registry v2026-10-01.2. The September 30 eg41-bof-family per-offer confirmation stays **CLOSED**. No report has been sent; reporting to Victor / #cro-prod-health awaits Emmanuel's explicit decision. Production parity and shopper impact remain unverified.
+A workspace that checked whether Beauty Co.'s Eye Gel offer pages send
+shoppers to checkout with the right product, price, gifts and shipping. It
+holds the findings from September 17 to October 1, 2026, and a reusable
+checkout-testing tool called [Checkout Check](checkout-check/README.md).
 
-**October 1 bundle sweep:** the [read-only HTTP sweep](source-snapshots/2026-10-01-engine-bundles/README.md) (registry v2026-10-01.3) confirms all 6 engine catalog pages reference unguarded CDN bundles on staging and production. Upstream `7111349` still lacks the guard in `headless-cdn/src/js/offers/engine/cart.ts`, unchanged after `3b59d54`. Bof/bof-gifts/bof-otp-gifts reference guarded `a6839205…` in both environments; redesign delegates to an excluded external loader, so its offer bundle is undetermined. Matching offer URLs with a shared byte sample is only a bundle-parity slice; full parity, production checkout behavior and shopper impact remain unverified.
+## Why it exists
 
-**October 1 timing boundary:** the [staging eg41-3pack matrix](staging-runs/2026-10-01-engine-timing-boundary/README.md#matrix--2026-10-01-20412048-utc), registry v2026-10-01.3, completed 9 fresh cases: 5 correct / 4 wrong-pack, all with valid timing and matching predictions. Desktop outcomes changed between requested return→CTA waits of 800 and 1300 ms; mobile between 1300 and 1800 ms. Wrong cases decided before the 2-pack state save and reused $55.98 carts; correct cases decided after save and created fresh 1-pack $29.99 carts. The replacement desktop pilot was wrong at the same requested 1300 ms wait, so response variation and one repetition per cell cannot establish a safe cutoff or incidence. The shared-engine finding stays **OPEN**; the eg41-bof-family confirmation stays **CLOSED**.
+A **funnel** is the path a shopper takes: ad → article page → offer page →
+checkout. On the offer page, the shopper picks a pack (1, 2 or 3 jars) and
+either a subscription or a one-time purchase. The page then builds a Shopify
+cart behind the scenes.
 
-**October 1 impact and renewal check:** [read-only data](impact-check/2026-10-01-engine/README.md), registry v2026-10-01.3, found 0 confirmed shopper wrong-pack cases, 4 rapid A→B→A reversals in 4 sessions (1 starting from the page's implicit source-default pack, 1 spanning a pageview reset), and 1 unconfirmed timing-dependent checkout candidate at both 3- and 5-second return thresholds. That candidate last selected 2-pack at checkout initiation, with no captured subsequent checkout-host observation or purchase. The inspected nonrecurring-code-cohort range is 0–18 orders, with very low confidence; it is not an incidence estimate or store-wide bound. All 3 EG41QGP catalog-plan policies and 67/67 sampled EG41QGP-plan renewal lines match. The other 2 EG41QGP-attributed renewals match current engine/other-page plan 3665985588's declared $26.99, below $29.99 compare/MSRP: a g2 reconciliation lead, not a confirmed billing bug. Recorded merchandise amounts do not verify payment captures. Full production parity and shopper order joins remain unknown. No report sent; reporting to Victor / #cro-prod-health still awaits Emmanuel's explicit decision.
+If the cart does not match what the page shows, shoppers can be charged the
+wrong amount, miss a promised gift or pay shipping they were told was free.
+Screenshots and page-text checks cannot catch this, because the problem only
+appears in the cart and checkout. This workspace looks there.
 
-## Status as of 2026-09-29 (evening)
+## What it produces
 
-The requested EG41 untested-case matrix is **done**, [Checkout Check](checkout-check/README.md) is **built**, and these living docs are updated. The [morning staging run](staging-runs/2026-09-29/README.md), [gift run](staging-runs/2026-09-29-gift/README.md) and [matrix with r2 follow-up](staging-runs/2026-09-29-matrix/README.md#follow-up-r2) all use registry **v2026-09-29.4** and loaded bundle SHA-256 **`02b0f41e48f19401258783eda3c43078fe13305ba3227b71d9bcaaf97c614cb1`**. Local `headless-funnel` HEAD was `c875753` at that evening snapshot (fast-forwarded to `3b59d54` on October 1); `origin/main` was `bcc4ae5` at that evening snapshot (GTM helper and ignore rules, no offer/checkout changes). **September 30 update:** `origin/main` is now `b5485dd`, including `c6861aa` (preloader fix across offer files) and `b5485dd` (nc41 redesign percentage pins). The [reused proof](staging-runs/2026-09-29-matrix/cases/M-bof-2s-reused/README.md) loaded registry v2026-09-30.1 and bundle `a6839205…`; it did not exercise rapid-switch timing. The earlier September 30 documentation update made no network calls or browser runs. The later [rapid-switch confirmation](staging-runs/2026-09-30-rapid-switch/README.md) is now complete: 10/10 correct, valid timing, bundle `a6839205…`.
+- **Findings** about each offer page: what works, what is broken and what is
+  still unknown. The main ones are summarized below.
+- A **plain-language report for marketing**:
+  [purchase-validation-marketing-report.md](purchase-validation-marketing-report.md).
+- **Checkout Check**, a tool that runs automated checkout tests on the test
+  (staging) site and grades the results.
+- **Draft Slack messages** for the team. Nothing is posted automatically; a
+  person reviews and sends each one.
 
-- **Rapid-switch wrong-pack CLOSED for eg41-bof-family per-offer scripts: confirmed fixed on staging 2026-09-30 against bundle `a6839205…` after upstream `c6861aa`.** On September 29 it reproduced 10/10 across desktop/mobile and both buyboxes at about 0.95 s between pack changes and 0.15 s from returning to 1-pack until checkout. Checkout received the 2-pack at $55.98 while the page showed 1-pack/$29.99. The [realistic-timing run](staging-runs/2026-09-29/realistic/README.md) found 0/8 at requested 1.3–2.6 s gaps plus 2–4 s waits. This supports a timing-dependent overlap, not a universal safe cutoff. The [read-only impact check](impact-check/2026-09-29/README.md#answer) confirmed no shopper hit; its bound is 0–578 placed orders within the inspected attributable cohort, with very low confidence, not an incidence estimate. **Update 2026-09-30:** upstream `headless-funnel` commit `c6861aa` (Victor, September 30) makes `isSynced()` return false while a cart update is in flight, so a quick flip back falls through to a fresh cart; Victor reports 4/4 staging reproductions before and 4/4 correct 1-pack checkouts after the patch. The reused-cart proving case on this branch already loaded the new bundle `a6839205…`. Our [September 30 rapid-switch confirmation](staging-runs/2026-09-30-rapid-switch/README.md) now passes 10/10 with valid timing, both buyboxes and desktop/mobile: gaps 945–985 ms, return→checkout 118–191 ms, 1 Storefront request in flight at every return. Both reads received exactly 1-pack OTP $29.99 on fresh destination carts. The eg41-bof-family #cro-prod-health report is no longer needed; production parity remains unverified.
-- **1-pack OTP free shipping is verified and closed for the tested staging paths/histories:** bof, bof-gifts and redesign, each fresh and reused, with $0 shipping to the QA Maine address. Other addresses and production parity remain unverified.
-- **Gifts and pack pricing:** bof/redesign 2-/3-pack subscriptions show lip gloss FREE with $30.00 struck, subtotals $39.98/$50.97, FREE shipping and totals equal to subtotal plus estimated tax. Today's supplied read-only Shopify Admin finding identifies lip-gloss product `10332477358132` as ACTIVE at $30.00 with stock; it is the gift function that makes the checkout gift $0. The matrix extends coverage to bof-gifts 2s/3s, second-buybox 2s and mobile 2s. Bof/redesign 1-pack subscriptions show only eye gel $23.99 plus a $0 guarantee, no merchandise gifts, and FREE shipping. On bof-otp-gifts, 2o/3o carts contain the 3 merchandise gifts at $0, with OTPDISCOUNT-2PACK/-3PACK yielding $55.98/$77.97 and FREE shipping. That merchandise-gift scope still needs Victor's answer: eg41otp-1 promises only a free-shipping gift.
-- **Harness fixes:** state reverting to California after ZIP Tab is now caught by address readback and bounded repair; collapsed mobile summaries can be opened through a narrowly allowed disclosure click. All 3 `-r2` cases pass. The exact upstream cause of the state revert remains unknown. Current offline analysis has **12 matrix rows: 9 PASS / 3 superseded FAIL**, with **820 PASS / 52 WARN / 29 FAIL assertions**; the gift run has **4 PASS**, with **300 PASS / 28 WARN / 0 FAIL assertions**. Only the original M-bof-gifts-2s, M-bof-gifts-3s and M-bof-2s-mobile fail. See the [analyzer note](staging-runs/2026-09-29-matrix/README-analyzer-note.md) for the later historical-no-readback policy; older reports retain their original totals.
-- **ko-1 is an open observation, not a bug:** historical post-address Storefront omissions of lip gloss/guarantee and 60DAY remain unexplained; WARN requires FREE checkout rows and correct totals. The [September 30 Proposal r2 capture](staging-runs/2026-09-30-ko1-proposal-r2/README.md) followed 1 authorized redirect to a different checkout token and saved 5 bodies: top-level gift lines retained stable IDs, and both final original-cart reads retained all 5 variants. Omissions were not reproduced; cause remains unknown. The redirected session shows $59.98 eye gel and $4.99 shipping, with FP-2PACK/free-shipping codes only in note metadata. Their missing active application is unexplained (blocked extension calls may have contributed); no pricing bug is established. No further dedicated ko-1 capture is planned; re-check only if a future authorized checkout run shows the omission again, ideally saving Proposal bodies in that same session.
+## How it works
 
-[Checkout Check](checkout-check/README.md) provides a parameterized browser harness, catalog/script expectations, sequential runner, offline analyzer and bundle/registry trigger probe. There is no API-only pricing layer, scheduler or Slack posting. Ownership versus upstream Offer QA is pending with Victor. No order, payment, renewal or fulfillment was tested.
+1. Look up what each page is *supposed* to do. Two sources define this: the
+   **offers catalog** (official prices, packs and product IDs) and the
+   **intents registry** (marketing decisions, such as "the 1-pack one-time
+   purchase ships free").
+2. Open the offer page on the **staging** site (a private copy of the live
+   site used for testing) in an automated browser.
+3. Pick a pack and purchase type, as a shopper would, and go to checkout.
+4. Read the real cart and checkout: items, prices, gifts, discount codes,
+   shipping and estimated tax.
+5. Compare what was observed with what was expected, and record a PASS, WARN
+   or FAIL for each check.
+6. Write up the results. Real problems are drafted as reports for the team.
 
-**Emmanuel's decisions today:** the rapid-switch report was **DEFERRED**; after the September 30 staging confirmation passed 10/10, the eg41-bof-family per-offer finding is **CLOSED** and its #cro-prod-health report is no longer needed. Sending the [Victor follow-up draft](followups/2026-09-29-vlad.md) is also **DEFERRED**. Neither decision authorizes an external write. The earlier September 29 status below is the pre-staging catalog reconciliation, retained as history.
+The tool never enters payment details and never places an order. On the live
+site it only loads pages; it never clicks or adds to cart.
 
-## Status as of 2026-09-29
+## Main findings (as of October 1, 2026)
 
-Compared the supplied [catalog snapshot](catalog-snapshots/2026-09-29/qa-targets.json) with September 18 measurements and the September 24 interpretation. The [full comparison](catalog-snapshots/2026-09-29/comparison.md) records per-pack facts for eg41-bof, bof-gifts, bof-otp-gifts and redesign, registry changes, source findings and limits. Catalog access is resolved for qa-targets.json; numeric comparison is complete for the historical eg41-bof prices, plan/variant IDs, price-only percentages and per-unit basis. This is a comparison with build expectations, not new cart or checkout validation. Other page variants remain untested here.
+Terms used below:
 
-The single live registry GET returned [v2026-09-29.4](intents/funnel-intents-2026-09-29.4.json), `updatedAt: 2026-09-29`, SHA-256 `19fa6b117a1d55929209616af20ce7e3703497781b03f9f60927a308dbf60b65`, matching catalog `intentsVersion`. Catalog `generatedAt` is `2026-09-29T18:28:23.531Z`; SHA-256 `39545b4a47493e6127d1a5384aa40b5a8efecfea6db97a8c5f283f09e7dc5c4c`. No catalog re-fetch, credential access, browser, cart, or external write was performed.
+- **OTP**: one-time purchase (not a subscription).
+- **Buybox**: the pack-selection area on the page. Some pages have two.
+- **Rapid switch**: a shopper changes packs and returns within about a second,
+  then clicks checkout right away.
 
-Current intent supersedes the old 66% rule: the EG41 subscription line is 67% / 64% / 20% for 3/2/1 packs; bof-family subscription card badges carry the same 67/64 pins, while redesign cards retain price-only 43/33/20 (`eg41-7`). Lip gloss replaced towels on September 28 (`eg41-10`); redesign shows $84 Value and bof has no Value pill (`eg41-6`). The recurring $0 guarantee remains intended (`g3`). Empty catalog gift arrays and null discountCode omit script-level data; they do not remove these benefits.
+| Finding | Status |
+|---|---|
+| **Rapid switch on the original Eye Gel offer pages** (eg41-bof family). Page showed 1-pack $29.99; checkout got a 2-pack at $55.98. | **Fixed.** The platform team shipped a fix. It passed 10 of 10 staging tests on September 30. No shopper was confirmed affected. |
+| **Rapid switch on pages built on the shared "engine"** (tested on eg41-3pack). Same symptom. | **Open.** Reproduced 10 of 10 times on staging on October 1. The fix above did not cover the shared engine code. All 6 engine pages load the unfixed code on staging and live. With longer pauses before checkout, 4 of 9 tests still got the wrong pack, so no pause length is proven safe. No shopper was confirmed affected; 1 unconfirmed possible case. Not reported yet; the decision is pending. |
+| **Free shipping on 1-pack OTP** (eg41-bof, eg41-bof-gifts, eg41-redesign). | **Verified** at $0 on staging with the test address. Other addresses and the live site are not verified. |
+| **Free gifts on 2- and 3-pack subscriptions** (lip gloss replaced towels on September 28). | **Verified** on staging: gifts show as FREE with the original price struck through. 1-pack subscriptions show only the eye gel and a $0 guarantee, as intended. |
+| **Gifts on eg41-bof-otp-gifts 2- and 3-pack OTP.** Checkout shows 3 free merchandise gifts. | **Open question.** The registry only promises a free-shipping gift. Waiting on the platform team. |
+| **One 1-pack renewal plan** charges $26.99 instead of the $29.99 list price. | **Open lead**, not a confirmed billing bug. Needs reconciliation. |
+| **ko-1**: after the address step, some older cart reads dropped the lip gloss, guarantee and one discount code, while checkout still showed them FREE. | **Open observation**, not a bug. Could not be reproduced; cause unknown. Recheck only if it happens again. |
 
-Source was read at `origin/main = ba35383521d588f5cec42ad165da397f4eaa8feb` without changing local HEAD `c875753`. Checkout/preloader classes and the shared checkout utility are unchanged in the 23-commit range; rapid-switch reproduction and actual $0 shipping verification remain open. Upstream [Offer QA source](headless-funnel/headless-cdn/bin/offer-qa.mjs) and [workflow](headless-funnel/.github/workflows/offer-qa.yml) implement deploy text checks, daily mobile screenshots and manual audits against catalog/intents, but no checkout validation. These files are present in the local clone since its October 1 fast-forward to `3b59d54`. See the [source review and limits](catalog-snapshots/2026-09-29/comparison.md#upstream-offer-qa-and-remaining-gap).
+Many other page behaviors were confirmed as intended. Examples: the 67%
+banner and urgency timer, gifts locked until the quiz, the advertorial's
+rolling date, and split-test redirects. See the documents below for details.
 
-## Status as of 2026-09-24
+**Not tested:** placing real orders, payment, fulfillment, subscription
+renewals beyond sampled records, other shipping addresses, other product
+families and whether staging fully matches the live site.
 
-Dated history: the following status and [September 24 source review](#september-24-source-review) retain that day's scope and registry. Current interpretation is above and in the reconciliation table.
+## Documents
 
-**Source review updated 2026-09-24:** local `headless-funnel` at `c875753`, after the 17-commit fast-forward from `6336da1`; no new checkout tests.
+| Document | What it covers |
+|---|---|
+| [Marketing report](purchase-validation-marketing-report.md) | Plain-language summary of the September 18 purchase tests |
+| [Checkout Check](checkout-check/README.md) | The checkout-testing tool |
+| [Page map](page-map.md) | How the pages route shoppers and build carts (September 17) |
+| [Rendered behavior](rendered-behavior.md) | Desktop and mobile page behavior (September 17) |
+| [Purchase validation](purchase-validation.md) | Detailed September 18 cart and checkout measurements |
+| [Checkout Check idea](ideas/03-checkout-check.md) | The original idea and how far the prototype got |
+| [Slack style](slack-style.md) | How to write Slack drafts from this workspace |
+| [Agent rules](AGENTS.md) | Short rules for AI agents working here |
 
-The September 24 reconciliation used the [saved intents registry](intents/funnel-intents-2026-09-22.1.json), version **2026-09-22.1**, `updatedAt: 2026-09-22`. Its SHA-256 is `9f20144469dcc61b17f1c42950f162200d7fd9ba2914c38ef2e693ddbf795bf8`. Intent IDs in the September 24 source review refer to that snapshot. The [September 18–22 Slack thread](https://beautyco.slack.com/archives/C0EXAMPLE07/p1789755231189269) in `#C0EXAMPLE07` supplies the follow-up from Wren Parker and platform owner Victor Lane: 1-pack one-time free shipping was always intended but initially unadvertised to favor larger packs; the callout was added September 18. The 11:28 PDT bundle change captured during testing matches the intended callout rollout; this is inferred from the timing and the `/eg41-bof` + `/eg41-bof-gifts` pathname exception, not a confirmed mapping to that deployment. Wren reported the redesign launched Monday, September 21; the registry records its free-shipping rule joining September 22. `eg41-redesign` has never been functionally tested here.
+The older documents are dated records. Their notes at the top say what has
+changed since. Some of them link to evidence folders that were removed from
+this repository.
 
-Read-only checks run September 24 found production `/eg41-bof` and `/eg41-redesign` returning 200. Staging returned 200 for the internal paths below, but 404 for aliases `/eg41-bof` and `/eg10-main-shopify`. These are availability checks, not staging-parity or checkout validation. The September 24 documentation update read local source and the saved September 24 bundle; it added no new network checks or interactive runs.
+---
 
-## Read first
+## For developers
 
-- Upstream `headless-funnel` source is the authority for mechanisms only (2026-10-01): how prices, plans and variants are wired (numeric truth stays the offers catalog), cart sync/preloading, proxy routing/split tests, and catalog generation logic (gift mappings; how shipping profiles are read live from Shopify Admin). It cannot establish production parity, which bundle/registry is deployed, what Shopify checkout shows after the address step (ko-1), or shopper impact. Browser/staging checks and read-only production page loads remain required for parity, deployment and checkout questions; shopper impact needs a read-only data check (see [impact check](impact-check/2026-09-29/README.md)). Cite full or short commit SHA + path.
-- Upstream source is a separate, gitignored clone at `./headless-funnel`, not tracked here: `git clone git@github.com:beauty-co/headless-funnel.git headless-funnel`. GitLab clones and new git worktrees lack it; links into `headless-funnel/` resolve only where cloned. For a worktree, clone it there or read from the primary checkout. After a fetch, read reconciliation source with `git -C headless-funnel show origin/main:<path>`. Never `git add` it as an embedded repo or submodule. Preserved scripts, logs, transcripts and link audits recorded before 2026-10-01 use the former sibling path `/home/emi/headless-funnel` or relative `../headless-funnel/` links; keep them unchanged as history. For reruns, substitute the nested path (e.g. `/home/emi/webpage-monitor/headless-funnel`) in a new copy; never edit the originals.
-- At the start of every future investigation/monitoring run, fetch the [live intents JSON](https://cdn-wf.beautyco.example/assets/funnel-intents.json), check `version` and `updatedAt`, and log the version beside findings. It republishes every deploy but is hand-maintained; by-design changes include registry updates in the same commit and it is at most one deploy behind production. Read `knownIssues`: pending decisions are not bugs. Read the [human-readable registry](headless-funnel/docs/funnel-intents.md) and [repository JSON](headless-funnel/headless-cdn/assets/funnel-intents.json) through `git show origin/main:<path>` for this reconciliation; the local clone was fast-forwarded to `3b59d54` on October 1; origin/main keeps moving, so fetch first. The latest saved live JSON is the [September 30 reused-proof registry](staging-runs/2026-09-29-matrix/cases/M-bof-2s-reused/source/live-intents.json), v2026-09-30.1; some human-readable historical text is stale.
-- Compare prices, plans, percentages, and gift data with the [offers catalog](https://cdn-wf.beautyco.example/offers-catalog) for the offer code (`g1`), respecting page-specific marketing intents. Screenshots are observations, not numeric authority. The September 24 401 is resolved by the supplied September 29 [qa-targets.json](catalog-snapshots/2026-09-29/qa-targets.json); see the [completed historical comparison and limits](catalog-snapshots/2026-09-29/comparison.md). Future authorized catalog access uses Basic auth user `beauty-co-admin`, with BWS secret `OFFER_CATELOG_PASSWORD` only through the machine's `bws-secret-run` wrapper; never print credentials. This update did not access secrets. Behavior outside the intents or disagreeing with the catalog is a bug; honor explicit intents and `knownIssues` exceptions.
-- Run interactive flows, including add-to-cart and checkout, **only on staging**, using internal paths:
+### Testing rules
+
+These rules protect the live store and its analytics.
+
+- **Run interactive flows only on staging**, using internal paths:
 
   | Page | Staging URL |
   |---|---|
   | Advertorial | https://beauty-co-funnels.webflow.io/bridge/eg10-main-shopify |
   | Original offer | https://beauty-co-funnels.webflow.io/offers/eg41-bof |
   | Redesign | https://beauty-co-funnels.webflow.io/offers/eg41-redesign |
+  | Engine page | https://beauty-co-funnels.webflow.io/offers/eg41-3pack |
 
-- Production (`deals.beautyco.example` / `amazon.beautyco.example`) allows read-only page loads only. Prevent automatic cart preloads and other writes during browser inspection; the offer can create a cart without a click. Do not let staging navigation or redirects turn into production interaction.
-- All September 17–18 cart/checkout runs preserved in `purchase-evidence/`, `discount-investigation/`, and `shipping-patterns/` used **production**, before this protocol was communicated. They created real anonymous carts and can pollute GA4, Meta, and Intelligems. **Do not run the preserved harnesses as written:** they hardcode production URLs. Future reruns require separately retargeted staging harnesses and reviewed navigation/preload behavior; preserve the original evidence.
-- For staging checkout QA, reveal shipping rates with **100 Example Ave, Gray ME 04039**. Never complete an order.
-- Before reporting a stale page, compare with `?nc=<timestamp>`; Webflow CDN can serve stale 200 responses for minutes after publishing.
-- The eg41-bof-family per-offer rapid-switch finding is CLOSED after the September 30 10/10 staging confirmation against `a6839205…`; no #cro-prod-health report is needed for those scripts. The [October 1 engine-page finding](staging-runs/2026-10-01-engine-rapid-switch/README.md) remains OPEN and awaits Emmanuel's reporting decision. Emmanuel has deferred the Victor follow-up. Report authorized reproduced real bugs to **#cro-prod-health** (`C0EXAMPLE06`), where the health bot triages. **Nothing in this workspace authorizes external writes; confirm with the user first**, including before posting to Slack or any other external service.
-- Never modify or delete existing evidence, including scripts, JSON, PNGs, and logs in the evidence folders and the saved registry snapshot. Put new code and runs in new files/directories. This workspace is now the `beauty-co/growth-funnel-page-monitor` GitLab repository; the evidence preservation rule still applies.
+  Staging aliases such as `/eg41-bof` can return 404.
+- **Live site (`deals.beautyco.example`, `amazon.beautyco.example`): read-only
+  page loads only.** Offer pages can create a cart without a click, so block
+  automatic cart preloads. Do not let staging redirects lead to live-site
+  interaction.
+- Staging carts are still real anonymous carts on the production-connected
+  Shopify store. Keep runs small.
+- For shipping rates, use the test address **100 Example Ave, Gray ME 04039**.
+  **Never complete an order.**
+- Before calling a page stale, reload with `?nc=<timestamp>`. The Webflow CDN
+  can serve old pages for minutes after publishing.
+- **Do not run the September 17–18 harnesses** referenced in the older
+  documents. They hardcode the live site and create real carts.
+- **No external writes without the user's confirmation**, including Slack.
+  Draft Slack messages per [slack-style.md](slack-style.md).
+- Never edit or delete existing evidence (scripts, JSON, screenshots, logs).
+  Put new code and runs in new files and directories.
 
-## Finding reconciliation
+### Sources of truth
 
-OTP means one-time purchase. The September 29 findings use registry **v2026-09-29.4** and that day’s catalog; the September 30 reused proof and rapid-switch confirmation use **v2026-09-30.1**. Current status incorporates the per-offer upstream fix and our 10/10 valid staging confirmation, plus the [October 1 engine run](staging-runs/2026-10-01-engine-rapid-switch/README.md) (registry v2026-10-01.2): 10/10 wrong-pack, still open. September 18 production measurements remain historical; staging results do not establish production parity.
+- **Intents registry:** fetch
+  `https://cdn-wf.beautyco.example/assets/funnel-intents.json` at the start of
+  every run. Log its `version` and `updatedAt` beside findings. It is
+  hand-maintained and republished on each deploy. Read `knownIssues`: a
+  pending decision is not a bug. Its schema URL returned 404 on September 24.
+- **Offers catalog:** numeric truth for prices, plans, variant IDs and gifts
+  (`https://cdn-wf.beautyco.example/offers-catalog`). Screenshots are
+  observations, not numeric authority. Access uses Basic auth user
+  `beauty-co-admin` with the BWS secret `OFFER_CATELOG_PASSWORD`, injected only
+  through the machine's `bws-secret-run` wrapper. Never print credentials.
+- **Upstream source:** the `headless-funnel` repository explains mechanisms
+  (how prices, plans, carts and split tests are wired). It cannot prove what
+  is deployed, whether staging matches live, what checkout shows after the
+  address step, or shopper impact. Cite commit SHA + path.
 
-| Finding | Status | Intent ID | Where documented |
-|---|---|---|---|
-| eg41-bof-family per-offer rapid 1-pack OTP → 2-pack → ~0.95 s → 1-pack → ~0.15 s → checkout | **CLOSED — confirmed fixed on staging 2026-09-30 against bundle `a6839205…`: 10/10 correct with valid timing.** Historical September 29 wrong-pack: 10/10, desktop/mobile and both buyboxes; 0/8 at realistic timing. Upstream fix `c6861aa`; #cro-prod-health report no longer needed. No confirmed shopper hit; 0–578 attributable orders is a very-low-confidence bound. | g1 | [Confirmation](staging-runs/2026-09-30-rapid-switch/README.md), [Fast run](staging-runs/2026-09-29/README.md#task-a-case-table), [realistic timing](staging-runs/2026-09-29/realistic/README.md), [impact](impact-check/2026-09-29/README.md#answer) |
-| Shared-engine rapid-switch on staging /offers/eg41-3pack | **OPEN — 10/10 wrong-pack with valid timing, 7 desktop / 3 mobile, only buybox.** Page shows 1-pack OTP $29.99; both checkout reads hold 2-pack variant 47890355650612, $55.98 after OTPDISCOUNT-2PACK, on the reused pre-switch cart. Bundle `5d0cf4a4…` lacks the guard: `c6861aa` fixed 36 per-offer clones, excluding shared `headless-cdn/src/js/offers/engine/cart.ts`, unchanged at `3b59d54`. October 1 HTTP sweep at upstream `7111349` confirms the shared engine remains unguarded and all 6 engine catalog pages reference unguarded bundles in both environments. Separate from the closed eg41-bof confirmation; matching offer URLs/shared byte samples are only a bundle-parity slice. October 1 timing matrix: 9 cases, 5 correct / 4 wrong-pack, all valid and prediction-matched; requested return→CTA outcomes change between 800/1300 ms desktop and 1300/1800 ms mobile. The replacement desktop 1300-ms pilot was wrong, so no safe cutoff is established. Read-only impact: 0 confirmed cases, 1 unconfirmed timing-dependent candidate; inspected nonrecurring-code-cohort range 0–18 orders, very low confidence, not incidence. Full parity and production checkout behavior remain unverified; shopper order joins unknown; no report sent, Emmanuel's reporting decision pending. | g1 | [Engine-page run](staging-runs/2026-10-01-engine-rapid-switch/README.md), [Bundle sweep](source-snapshots/2026-10-01-engine-bundles/README.md), [Timing boundary](staging-runs/2026-10-01-engine-timing-boundary/README.md), [Impact](impact-check/2026-10-01-engine/README.md#part-a-answer-and-results) |
-| Reused 1-pack OTP retains applicable free shipping | Intended outcome; retained FP-*/60DAY/OTPDISCOUNT codes were inapplicable and changed no price. | eg41-3 | [Discount follow-up](purchase-validation.md#discount-state-follow-up) |
-| September 18 fresh 1-pack OTP carts lacked the free-shipping code | **Verified $0 shipping; closed for tested staging paths/histories:** bof, bof-gifts and redesign, fresh and reused, QA Maine address. The historical builder fix is supported; preserve intended codes. | eg41-3 | [Shipping cases](staging-runs/2026-09-29/README.md#task-b-case-table) |
-| Proposed `[]` correction | Historical override remains superseded. Current builder includes free shipping on the three pages; `[]` → `undefined` still skips clearing where the intended list is empty. Reconcile the full intended list; failure handling still needs hardening. | eg41-3 | [Proposed correction](purchase-validation.md#proposed-correction) |
-| First-order prices, renewal plan prices/IDs, and OTP prices | First-order and OTP prices/plans match the catalog in the tested staging cases. Renewal price metadata matches historical expectations. October 1 read-only check: all 3 EG41QGP catalog-plan policies and 67/67 sampled EG41QGP-plan lines match; payment captures and future renewals remain unverified. | g1, eg41-1, g2 | [Gift run](staging-runs/2026-09-29-gift/README.md#results), [matrix](staging-runs/2026-09-29-matrix/README.md#results), [Renewal check](impact-check/2026-10-01-engine/README.md#part-b-answer-and-results) |
-| Engine/other-page 1-pack renewal-plan lead | **Open g2 reconciliation lead, not a confirmed billing bug.** October 1: plan 3665985588 declares $26.99 renewal versus $29.99 compare/MSRP; 2 EG41QGP-attributed renewal lines match that declared amount. It is a current configured plan, not established as legacy. Attribution does not establish the originating page or agreement; source mappings alone do not establish production pricing. | g1, g2 | [Renewal evidence](impact-check/2026-10-01-engine/README.md#part-b-answer-and-results) |
-| Automatic subscription first-order coupons; guarantee coupon initially inapplicable | Automatic first-order coupons and the $0 guarantee are intended; guarantee-coupon inapplicability was observed, not specified by the registry. | g2, g3 | [Discounts](purchase-validation.md#discounts) |
-| Subscription gifts and guarantee; lip gloss replacing towels | **Verified on the tested EG41 staging variants:** bof/redesign/bof-gifts 2-/3-pack subscriptions, plus bof second-buybox/mobile 2s. Gift rows FREE with originals struck; 1-pack bof/redesign has only eye gel + $0 guarantee, no merchandise gifts. See ko-1 for later Storefront omissions. | g3, g4, eg41-2, eg41-10 | [Gift run](staging-runs/2026-09-29-gift/README.md), [matrix r2](staging-runs/2026-09-29-matrix/README.md#follow-up-r2) |
-| Historical “66% Off First Order” on eg41-bof | **Superseded intent**: current 3/2/1 S&S line 67/64/20; bof subscription card badges also pinned 67/64. Redesign cards remain price-only 43/33/20. Catalog price-only savings differ intentionally. | eg41-7 | [Findings](purchase-validation.md#findings) |
-| Recorded $10 gift tiles versus Shopify $5/$0 | Historical marketing values, not cart prices. Current lip gloss $29.99 / neck cream $39.99 / shipping $6.99; mystery $10 on bof, $6.99 on redesign. Bof no Value pill; redesign $84 Value. No current tile measurement. | eg41-6 | [Findings](purchase-validation.md#findings) |
-| $0 guarantee appears as recurring line | Intended; customer-clarity wording is only a suggestion. | g3 | [Findings](purchase-validation.md#findings) |
-| Advertorial yesterday date, no cart, and HARK-REDO content under historical slug | Intended. | eg10-1, eg10-2 | [Article page](page-map.md#article-page) |
-| 67% banner and urgency timer | Marketing-owned percentage and per-visitor timer; not a real sale deadline. | g7 | [BOF offer page](page-map.md#bof-offer-page) |
-| Locked gifts before quiz; lower-buybox gifts unlocked; rolling gift date | Intended; gift date is today + 2 days, not a campaign deadline. | g5, g6 | [BOF offer page](page-map.md#bof-offer-page) |
-| Pack recommendation changes after quiz | Intended. | g8 | [Confirmed behavior](rendered-behavior.md#confirmed-behavior) |
-| Static hero review count versus live Yotpo content | Intended distinction. | g10 | [Interpretation notes](rendered-behavior.md#findings-requiring-care-in-interpreting-the-results) |
-| Intelligems redirects to /eg41-flip-game | Intended split-test routing; experiments were blocked in controlled purchase runs. | g11 | [Controlled reproduction](purchase-validation.md#controlled-reproduction) |
-| eg41-bof-otp-gifts one-time gifts | 2-/3-pack staging carts and checkout **show 3 merchandise gifts at $0**, $55.98/$77.97 subtotal and FREE shipping. Merchandise-gift scope remains open with Victor; registry promises only the free-shipping gift. | eg41otp-1, eg41-10 | [Matrix](staging-runs/2026-09-29-matrix/README.md#results), [Victor draft](followups/2026-09-29-vlad.md) |
-| Rendered controls, sticky visibility, sliders, and modal geometry | Tested controls worked; exploratory probe errors were superseded, not established site defects. No approved visual baseline. | — | [Interpretation notes](rendered-behavior.md#findings-requiring-care-in-interpreting-the-results) |
-| Video decoding, Chromium crash, blocked tracking/checkout errors, cart endpoint 404s | Environment limitations or unresolved observations; not confirmed purchase bugs. | — | [Method and limits](rendered-behavior.md#method-and-limits), [interpretation notes](rendered-behavior.md#findings-requiring-care-in-interpreting-the-results) |
-| Lower-buybox rendered checkout | Bof second-buybox 2-pack subscription verified on staging: 5 checkout rows, gifts FREE, $39.98 subtotal, FREE shipping, $42.18 total. Earlier verification-wall results remain historical. | — | [Matrix results](staging-runs/2026-09-29-matrix/README.md#results) |
-| Shipping with address, taxes, payment and lifecycle | First-shipment shipping and estimated-tax arithmetic verified for tested staging cases/address. October 1 read-only renewal policies/sample amounts are partially checked; actual payment, tax charge, fulfillment, subscription creation, future renewals and customer-specific eligibility remain unverified; never complete an order. | — | [Matrix r2](staging-runs/2026-09-29-matrix/README.md#follow-up-r2) |
-| eg41-redesign | Staging 1-pack OTP shipping, 1-pack subscription, and 2-/3-pack subscription gifts/pricing verified. FrontrowMD approval and marketing intents remain unchanged. | eg41-3 through eg41-10 | [Shipping cases](staging-runs/2026-09-29/README.md#task-b-case-table), [gift run](staging-runs/2026-09-29-gift/README.md), [matrix](staging-runs/2026-09-29-matrix/README.md) |
-| Offers catalog comparison | Access resolved; saved numeric facts now also underpin staging cart/checkout checks. Gift/code exports remain incomplete and require script/registry rules. | g1, eg41-1, eg41-6, eg41-7, eg41-10 | [Comparison](catalog-snapshots/2026-09-29/comparison.md), [expectation rules](checkout-check/README.md#what-is-checked) |
-| ko-1: post-address Storefront omits lip gloss/guarantee and 60DAY code | **Open observation, not a bug.** WARN only with FREE checkout rows and total = subtotal + estimated tax. R2 saved 5 Proposal bodies after a redirect to a different session: gift stable IDs unchanged; both final original-cart reads retain all 5 variants. Historical omissions not reproduced; cause unknown. The redirected session's missing active FP-2PACK/free-shipping codes are unexplained (blocked extension calls may have contributed); no pricing bug is established. Re-check only on recurrence in a future authorized run, saving same-session Proposal bodies if possible. | ko-1 (local observation) | [Warning rule](checkout-check/README.md#follow-up-r2-and-known-observation-ko-1), [matrix evidence](staging-runs/2026-09-29-matrix/README.md#post-address-discrepancy), [Proposal r2](staging-runs/2026-09-30-ko1-proposal-r2/README.md) |
-| Buybox href is # or empty | Intended JS-driven cart creation; a static link check cannot validate checkout. | g13 | [Purchase wiring](page-map.md#purchase-wiring-found-in-local-source-and-deployed-offer-bundle) |
+Behavior that disagrees with the catalog or the intents is a bug, except where
+an intent or `knownIssues` entry says otherwise.
 
-## September 24 source review
+### Upstream clone
 
-The [offer source](headless-funnel/headless-cdn/src/js/offers/eg41-quiz-gift-pack.ts) at `c875753` resolves the shipping mechanism: both discount builders add `FREE-SHIPPING-FIRST-TIME` for 1-pack OTP on `eg41-bof`, `eg41-bof-gifts`, and `eg41-redesign`.
+Upstream source is a separate, gitignored clone at `./headless-funnel`. It is
+not tracked here and is absent from fresh clones and new worktrees.
 
-- `0073dff` (September 18) added the bof/bof-gifts display callout only. `de6533e` (September 21, 20:06 +0300) added the code to both preload and checkout builders. `1b3cedc` (September 22) extended the shared pathname rule to redesign.
-- The [live-bundle snapshot](source-snapshots/2026-09-24/eg41-quiz-gift-pack.js), fetched read-only with a cache-buster on September 24, contains `B=/\/eg41-(bof(-gifts)?|redesign)$/.test(window.location.pathname)` and `(P[e].servings>=2||B)&&r.push(w)`, where `w="FREE-SHIPPING-FIRST-TIME"`. SHA-256: `77d5cc4dc3d416fb53d8e9de5eec441c17d1381eb63dc10293885bd055e3f8f7`. This supports deployment of the rule, not tested shipping rates.
-- `updateExistingCart` still passes `discountCodes.length > 0 ? discountCodes : undefined`; [shared `updateCart`](headless-funnel/headless-cdn/src/utils/shopifyCheckout.ts) only calls `applyDiscountCodes` when `discountCodes` is truthy. The current three-page 1-pack OTP list is `[FREE-SHIPPING-FIRST-TIME]` (plus any URL code), so the empty-list omission no longer applies to that selection. It still matters on other EG41QGP pages where the intended list is empty and the 1-pack OTP profile rate is $4.99 (`eg41-3`). Historically retained inapplicable codes were harmless but untidy.
-- No change found in `6336da1..c875753` to `CartPreloader.getCheckoutUrl`, `isSynced`, `preloadCart` in-flight handling, `updateCartDebounced`, or `EyeGelSelector.checkout`; the shared `headless-cdn/src/utils/shopifyCheckout.ts` is unchanged. The discount builders changed, but the rapid-switch race remains open pending staging reproduction.
-- `f9204a1` / `97ec427` implement redesign-specific gift values, membership/callout copy, and per-pack percentages with 3-pack pinned to 67%; bof retains its 66/66/20 rule, consistent with the registry. These are source findings, not new rendered checks.
-- For the existing #cro-prod-health bot, `faa2538` accepts registered loader markers (including redesign) and penalizes test pages in target selection. `2c82a94` adds top-20 ranking by seven-day GA4 sessions, excluding test pages and allowing zero-session pages only if published within seven days; heuristic ranking remains the fallback without GA4. This workspace still has no monitor.
+```sh
+git clone <headless-funnel repository URL> headless-funnel
+git -C headless-funnel fetch
+git -C headless-funnel show origin/main:<path>
+```
 
-## Open questions
+Never add it as an embedded repo or submodule.
 
-- Where is the registry schema? Its advertised [schema URL](https://cdn-wf.beautyco.example/assets/funnel-intents.schema.json) returned 404 on September 24.
-- Does staging match the relevant production bundle, offer configuration, experiments, and checkout behavior? Ask Victor. Internal-path availability alone does not establish parity.
-- Does Offer QA actually post to #cro-prod-health, and how should this workspace relate to it? Source implements posting, but the workflow gate expression appears to force `--no-slack`; runtime configuration and delivery are unverified. See [Offer QA review](catalog-snapshots/2026-09-29/comparison.md#upstream-offer-qa-and-remaining-gap).
-- Clarify otp-gifts merchandise scope, missing per-page percentage rules, and stale registry/source gift references before treating them as current page bugs; see [contradictions and limits](catalog-snapshots/2026-09-29/comparison.md#differences-versus-contradictions).
+### Key code references
 
-## Next steps
+- Rapid-switch fix for per-offer scripts: upstream `c6861aa` makes `isSynced()`
+  return false while a cart update is in flight.
+- Still unguarded: shared `headless-cdn/src/js/offers/engine/cart.ts`
+  (unchanged at upstream `7111349`).
+- Free-shipping rule: both discount builders in
+  `headless-cdn/src/js/offers/eg41-quiz-gift-pack.ts` add
+  `FREE-SHIPPING-FIRST-TIME` for 1-pack OTP on eg41-bof, eg41-bof-gifts and
+  eg41-redesign (`de6533e`, `1b3cedc`).
+- `updateExistingCart` passes `undefined` for an empty discount list, so
+  `updateCart` skips clearing codes. This still matters on other EG41 pages
+  whose intended list is empty.
+- Upstream Offer QA (`headless-cdn/bin/offer-qa.mjs`,
+  `.github/workflows/offer-qa.yml`) checks page text and screenshots against
+  the catalog and intents. It does not check carts or checkout.
 
-1. **CLOSED 2026-09-30 for eg41-bof-family per-offer scripts:** upstream `c6861aa` is confirmed fixed on staging against bundle `a6839205…`: [10/10 correct rapid-switch cases](staging-runs/2026-09-30-rapid-switch/README.md), all with valid timing. The report for those scripts is no longer needed. Production parity remains unverified; any external posting still requires a separate explicit decision.
-2. **Deferred:** keep the [Victor draft](followups/2026-09-29-vlad.md), including ko-1 and observed OTP merchandise gifts, ready for Emmanuel to review/send when he decides.
-3. No further dedicated ko-1 capture planned: [Proposal r2](staging-runs/2026-09-30-ko1-proposal-r2/README.md) did not reproduce the omissions or establish their cause. Re-check only if a future authorized checkout run shows the omission again, ideally saving Proposal bodies in that same session; no charging or fulfillment defect is established.
-4. Agree with Victor who owns [Checkout Check](checkout-check/README.md) versus upstream Offer QA, and whether/how reporting should integrate. No scheduler or Slack integration is installed.
-5. Renewal billing is partially checked by [October 1 read-only policies and sampled merchandise amounts](impact-check/2026-10-01-engine/README.md#part-b-answer-and-results); reconcile the engine/other-page g2 lead. Payment captures, future renewals, other shipping addresses, other offer families and full production parity remain untested. The requested EG41 matrix is complete. Any authorized future run uses current intents/catalog facts, new immutable case IDs and the staging-only harness; never complete an order.
-6. **OPEN engine-page rapid-switch:** decide whether to report the [October 1 eg41-3pack finding](staging-runs/2026-10-01-engine-rapid-switch/README.md) to Victor / #cro-prod-health; no report sent, external writes require Emmanuel's explicit decision. The [October 1 HTTP sweep](source-snapshots/2026-10-01-engine-bundles/README.md) confirms 4 source importers and all 6 catalog pages reference unguarded bundles on staging/production, at upstream `7111349` and registry v2026-10-01.3. Only the bundle-parity slice is established; redesign's external loader prevents determining its offer bundle. The [timing-boundary pilots and matrix](staging-runs/2026-10-01-engine-timing-boundary/README.md) and [read-only shopper-impact check](impact-check/2026-10-01-engine/README.md) are complete: no universal safe cutoff or confirmed shopper case. Remaining work is Emmanuel's reporting decision, behavior on other engine pages and full production parity; shopper order joins remain unresolved.
+### Open questions
 
-## Document index
+- Does staging match the live bundle, offer config, experiments and checkout?
+- Who owns checkout checks: this workspace or upstream Offer QA? Should
+  results feed the team's production-health Slack channel?
+- What is the intended merchandise-gift scope on eg41-bof-otp-gifts?
+- Where is the registry schema?
 
-| Document | Record date and production use | Purpose |
-|---|---|---|
-| [Agent rules](AGENTS.md) | September 29 handoff; no test run | Short operational rules |
-| [Page map](page-map.md) | September 17; production read-only HTML/JS retrieval | Routing, markup, purchase wiring; updated with September 24 notes |
-| [Rendered behavior](rendered-behavior.md) | September 17; production browser interaction with cart writes blocked | Historical desktop/mobile observations; future interaction must use staging |
-| [Purchase validation](purchase-validation.md) | September 18; real production anonymous carts/checkout | Historical measurements, traces, and studies; classifications updated September 24 |
-| [Marketing report](purchase-validation-marketing-report.md) | September 18 production tests; dated September 29 note | Shareable plain-language interpretation |
-| [Source snapshots](source-snapshots/) | September 24; read-only CDN bundle retrieval | Deployed shipping-rule evidence; hash and source comparison above |
-| [Catalog snapshots](catalog-snapshots/) / [September 29 comparison](catalog-snapshots/2026-09-29/comparison.md) | September 29; supplied catalog, no new cart tests | Expected facts, historical comparison and upstream source review |
-| [Current intents snapshot](intents/funnel-intents-2026-09-29.4.json) | September 29; one read-only GET | Registry v2026-09-29.4, hash above |
-| [Old intents snapshot](intents/funnel-intents-2026-09-22.1.json) | September 22 version, used September 24 | Preserved prior interpretation |
-| [Checkout Check idea](ideas/03-checkout-check.md) | September 24 idea; September 29 evening note | Historical design and current prototype boundary |
-| [Rapid-switch confirmation](staging-runs/2026-09-30-rapid-switch/README.md) | September 30; staging, production-connected carts | CLOSED for eg41-bof-family per-offer scripts: 10/10 correct, valid timing, bundle a6839205… |
-| [Engine-page rapid-switch](staging-runs/2026-10-01-engine-rapid-switch/README.md) | October 1; staging, production-connected carts | OPEN: eg41-3pack 10/10 wrong-pack, valid timing; shared engine outside c6861aa, reporting undecided |
-| [Engine bundle sweep](source-snapshots/2026-10-01-engine-bundles/README.md) | October 1; 26 HTTP GETs, inert staging/production HTML and CDN bytes | 6 engine pages unguarded in both environments; 3 bof-family pages guarded; redesign offer unresolved; bundle-only parity slice |
-| [Engine timing boundary](staging-runs/2026-10-01-engine-timing-boundary/README.md) | October 1; staging, production-connected carts | 9-case matrix: 5 correct / 4 wrong-pack, valid timing and prediction matches; replacement pilot wrong-pack, first pilot a setup failure; no safe cutoff |
-| [Engine impact and renewal check](impact-check/2026-10-01-engine/README.md) | October 1; read-only historical Shopify/PostHog data | 0 confirmed cases, 1 unconfirmed candidate; 0–18 nonrecurring cohort bound, very low confidence; sampled renewals and g2 plan lead |
-| [Morning staging QA](staging-runs/2026-09-29/README.md) / [realistic timing](staging-runs/2026-09-29/realistic/README.md) | September 29; staging, production-connected carts | Rapid-switch window and 1-pack OTP shipping |
-| [Gift run](staging-runs/2026-09-29-gift/README.md) | September 29; staging | Bof/redesign 2-/3-pack subscription gift presentation |
-| [Matrix run](staging-runs/2026-09-29-matrix/README.md) / [analyzer note](staging-runs/2026-09-29-matrix/README-analyzer-note.md) | September 29; staging | Completed EG41 cases, r2 fixes, current analyzer interpretation |
-| [ko-1 first attempt](staging-runs/2026-09-30-ko1-proposal/README.md) | September 30; existing production-connected checkout, redirect blocked | Original-session guard stopped capture; no Proposal bodies |
-| [ko-1 Proposal r2](staging-runs/2026-09-30-ko1-proposal-r2/README.md) | September 30; redirected production-connected checkout, original-cart reads | 5 Proposal bodies; omissions not reproduced, cause unknown; session credentials redacted October 1 |
-| [Impact check](impact-check/2026-09-29/README.md) | September 29; read-only historical Shopify/PostHog data | No confirmed shopper hit; bounded cohort and uncertainty |
-| [Checkout Check tooling](checkout-check/README.md) | September 29; manual staging prototype | Harness, expectations, runner, analyzer and trigger probe; no scheduler/Slack |
+### Checkout Check
 
-Each investigation document is a dated historical record. Evidence folders are `discovery-evidence/`, `purchase-evidence/`, `discount-investigation/`, and `shipping-patterns/`; the registry snapshot is in `intents/`, and later bundle evidence is in `source-snapshots/`. Catalog evidence and comparisons are in `catalog-snapshots/`; both registry snapshots are preserved in `intents/`. The former `/tmp/funnel-discovery` directory no longer exists.
+Setup, commands, case format and grading rules are in
+[checkout-check/README.md](checkout-check/README.md). There is no scheduler and
+no Slack posting.

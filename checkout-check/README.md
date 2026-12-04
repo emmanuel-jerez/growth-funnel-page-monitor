@@ -1,132 +1,278 @@
 # Checkout Check
 
-Reusable, operator-run staging checkout checks for EG41QGP. The harness verifies the actual destination cart, rendered item prices, discounts, first-shipment shipping and estimated totals, while preserving each case as evidence. This is an investigation tool, not production sign-off.
+## What this is
 
-## Run
+A tool that tests Eye Gel offer pages the way a shopper would, then checks
+that checkout received the right product, price, gifts and shipping. It runs
+only on the staging (test) copy of the site, and only when a person starts it.
 
-From the workspace root, use a **new run directory** and a cases JSON containing `cases` and optional `registryFile` and `catalogFile` paths. The default registry path is the run directory's `source/live-intents.json`. The supplied [matrix](cases/eg41-matrix.json) explicitly points to this dated run's registry; copy that configuration into a new file and update the path for a future run.
+## Why it exists
+
+An offer page can look right while the cart behind it is wrong. Page and
+screenshot checks cannot see this. Checkout Check reads the real cart and
+checkout, so it catches problems such as:
+
+- the wrong pack reaching checkout;
+- a promised free gift missing or charged;
+- shipping charged when it should be free;
+- totals that do not add up.
+
+## What it produces
+
+- For each test (a **case**): saved evidence, including screenshots, every cart
+  read, the page script that was loaded and a safety log.
+- A graded report with **PASS**, **WARN** or **FAIL** for every check, and an
+  overall result per case.
+- Results are read by the person who ran it. Nothing is posted to Slack and
+  nothing runs on a schedule.
+
+It is an investigation tool, not a sign-off that the live site is correct.
+
+## How it works
+
+1. **Optional change check.** A small probe downloads the current page script
+   and the intents registry (marketing's list of intended behavior). It
+   reports whether either changed since last time.
+2. **Run cases.** For each case, an automated browser opens the staging offer
+   page on desktop or mobile, takes the quiz if there is one, and picks the
+   requested pack and purchase type.
+3. **Go to checkout.** It clicks the checkout button and reads the cart twice,
+   2.5 seconds apart. If asked, it fills in a test name and shipping address
+   to reveal shipping and tax. It never enters email, phone or payment, and
+   never places an order.
+4. **Grade offline.** An analyzer compares the saved evidence with the offers
+   catalog (official prices and product IDs) and the page's rules, and writes
+   the report.
+
+Special test modes reproduce known problems, such as a shopper switching packs
+very quickly ("rapid switch"). See [Test modes](#test-modes).
+
+---
+
+## For developers
+
+### Requirements and known gaps
+
+- Node.js with Playwright, and Python 3. No package install is done by the
+  scripts.
+- `harness.mjs` imports Playwright from a hardcoded absolute path on the
+  original Linux machine (first line of the file). Point it at your own
+  Playwright install before running.
+- The default catalog path (`catalog-snapshots/2026-09-29/qa-targets.json`)
+  and the dated run folders (`staging-runs/`) were removed from this
+  repository. Pass `catalogFile` in your cases JSON.
+- Because of that removal, the offline tests in `fixtures/` and
+  `check-safeguards-r2.py` fail as-is: they read the removed evidence.
+
+### Files
+
+| File | Purpose |
+|---|---|
+| `trigger-check.sh` | Read-only change probe for the page script and intents registry |
+| `run.mjs` | Sequential runner with session and cart budgets |
+| `harness.mjs` | Browser flow for one case; exports `run(caseSpec, runDir)` |
+| `expectations.mjs` | Pure function: expected cart and checkout for a case |
+| `engine-pages.json` / `engine-pages.mjs` | Pages on the shared buybox engine, with their numbers and bundle capture |
+| `catalog-provenance.mjs` / `catalog_provenance.py` | Saves and checks the exact catalog used per case |
+| `analyze.py` | Offline grader |
+| `previous-state.json` | Last recorded probe state (bundle hash, registry version) |
+| `fixtures/` | Offline tests (no browser, no carts) |
+
+### Run
+
+Use a **new run directory** and a cases JSON with `cases` and optional
+`registryFile` and `catalogFile` paths. The default registry path is
+`<run>/source/live-intents.json`. Run from the workspace root.
 
 ```sh
 probe_status=0
-bash checkout-check/trigger-check.sh checkout-check/previous-state.json staging-runs/NEW-RUN/source || probe_status=$?
-# Exit 3 is a successful probe that detected change; other nonzero codes are errors.
+bash checkout-check/trigger-check.sh checkout-check/previous-state.json runs/NEW-RUN/source || probe_status=$?
+# Exit 3 = changed, 0 = unchanged, anything else = error.
 [ "$probe_status" -eq 0 ] || [ "$probe_status" -eq 3 ] || exit "$probe_status"
-node checkout-check/run.mjs NEW-CASES.json staging-runs/NEW-RUN --only PILOT-ID
-python3 checkout-check/analyze.py staging-runs/NEW-RUN --stdout-only
-# Inspect the pilot's cart reads and relevant screenshots before the remaining cases.
-node checkout-check/run.mjs NEW-CASES.json staging-runs/NEW-RUN --only NEXT-ID,ANOTHER-ID
-python3 checkout-check/analyze.py staging-runs/NEW-RUN
+node checkout-check/run.mjs NEW-CASES.json runs/NEW-RUN --only PILOT-ID
+python3 checkout-check/analyze.py runs/NEW-RUN --stdout-only
+# Inspect the pilot's cart reads and screenshots before running more.
+node checkout-check/run.mjs NEW-CASES.json runs/NEW-RUN --only NEXT-ID,ANOTHER-ID
+python3 checkout-check/analyze.py runs/NEW-RUN
 ```
 
-The trigger performs only 2 read-only CDN GETs: the EG41 bundle and intents registry. It follows no redirects, stores the fetched bytes with exclusive creation, prints bundle SHA-256, registry version/updatedAt and CHANGED/UNCHANGED, and exits **3 for CHANGED, 0 for UNCHANGED**. Network or file errors use another nonzero exit code. It never starts a browser or sends a notification. Compare future probes against a previous `source/trigger-state.json`. By default it leaves the comparison state unchanged. Explicit `--update-state <file>` atomically writes the newly observed hash/version/updatedAt to a separate local comparison file after printing; it never overwrites its captured source files. Unsafe update targets are refused with a clear error and **exit 2**, before any fetch: paths under `staging-runs/` or other evidence directories, directories containing case evidence, symlink targets, and existing files that are not trigger-state JSON with a 64-character hexadecimal `bundleSha256` and a nonempty `version`. The target is checked again before replacement. Keep mutable comparison state in an isolated directory such as `checkout-check/state/`, away from case evidence. Read `knownIssues` before interpreting failures.
-
-A wrapper can run checkout checks only when the probe reports a change. Match exit 3 explicitly so a network failure cannot start a checkout:
+To run checkout only when something changed, match exit 3 explicitly so a
+network error never starts a checkout:
 
 ```sh
 status=0
-bash checkout-check/trigger-check.sh STATE.json staging-runs/NEW-RUN/source || status=$?
+bash checkout-check/trigger-check.sh STATE.json runs/NEW-RUN/source || status=$?
 case "$status" in
-  3) node checkout-check/run.mjs NEW-CASES.json staging-runs/NEW-RUN --only PILOT-ID ;;
+  3) node checkout-check/run.mjs NEW-CASES.json runs/NEW-RUN --only PILOT-ID ;;
   0) printf '%s\n' 'No change; no checkout run' ;;
   *) exit "$status" ;;
 esac
-# To advance a mutable comparison state explicitly on a later probe:
-# bash checkout-check/trigger-check.sh STATE.json NEW-SOURCE-DIR --update-state STATE.json
 ```
 
+### Change probe (`trigger-check.sh`)
 
-The runner is sequential and defaults to a hard cap of 12 sessions; `--max-sessions N` can lower it but cannot exceed 12. Immutable `sessions/session-N` directories reserve the budget across invocations, even if a process crashes. The runner also counts case directories made by explicitly bounded callers of the exported harness, including unfinished cases, so they consume the same budget. An existing `cases/<id>` is refused. Never remove reservations or case directories to retry. A retry requires a new case ID, such as `M-bof-1s-r2`, chosen by the operator. There are no automatic browser retries; the batch stops on a harness fatal error. Product assertions run offline and retain observed failures.
+- Makes exactly 2 read-only GETs (EG41 bundle and intents registry), follows
+  no redirects, and saves the bytes without overwriting.
+- Prints bundle SHA-256, registry `version`/`updatedAt` and CHANGED or
+  UNCHANGED. Exits **3** for CHANGED, **0** for UNCHANGED.
+- Leaves the comparison state alone unless you pass `--update-state <file>`.
+  That file must live away from evidence (for example
+  `checkout-check/state/`). Unsafe targets exit **2** before any fetch: evidence
+  folders, folders with case evidence, symlinks, or files that are not
+  trigger-state JSON.
+- Never starts a browser or sends a notification.
 
-`harness.mjs` exports `run(caseSpec, runDir)`. A case has `{id, slug, box: 1|2, mobile: boolean, target: '1s'|'2s'|'3s'|'1o'|'2o'|'3o', address: boolean, history?: 'settled'|'reused'|'rapid', delay?: 900}`. It accepts `registryFile` as an optional additional field; no registry is fetched in the browser run. The CLI supplies it from the cases JSON; every new case saves its own immutable registry copy and records that path. Logs declare `harnessFeatures: {addressReadback: true, orderSummaryDisclosure: true}`. Use the CLI for session-budget enforcement. The existing Playwright installation and headless shell paths are inherited from the [gift harness](../staging-runs/2026-09-29-gift/scripts/harness-g1.mjs); no package installation is needed.
+### Runner (`run.mjs`)
 
-## What is checked
-
-Each isolated context loads a cache-busted staging offer, settles its default cart, runs the first-buybox quiz if present, settles again, selects the requested card and reads that buybox's mode before deciding whether to toggle. Box 2 uses `#main-offer-2`, where gifts are already unlocked. Desktop is 1440×1000; mobile is 390×844 with touch and mobile emulation.
-
-`history: 'settled'` is the default and retains the original flow. `history: 'reused'` selects a decoy after the quiz/settleAny: 2s→3s, 3s→2s, 1s→2s (and the same pack mapping for one-time). It settles and verifies the decoy's state, cart ID, pack, plan and price before selecting and settling the final target. `historyDecoy`, `historyCartReuse` and `historyUpdateOperations` capture the two selections and update requests. The analyzer independently checks the decoy and applies the same final pricing expectations; cart reuse and cart replacement are both acceptable and explicitly reported. The matrix contains disabled reused variants plus the enabled `M-bof-2s-reused` proof case. Run only explicitly chosen fresh IDs.
-
-`history: 'rapid'` reproduces the [September 29 fast sequence](../staging-runs/2026-09-29/README.md#task-a-case-table) to check upstream `c6861aa`. It is restricted to eg41-bof or a page listed in [engine-pages.json](engine-pages.json), target `1o`, `delay: 900`, `address: false`; see [engine pages](#engine-pages-rapid-switch). After the default cart and quiz settle, it selects and verifies a real 1-pack OTP cart with session state and a Storefront read, then uses real Playwright clicks: 2-pack → requested 900 ms pause → 1-pack → checkout CTA. The rapid branch stops after two destination cart reads 2.5 seconds apart; it fills no fields and does not wait for checkout rendering. [September 30 cases](cases/rapid-switch-2026-09-30.json) select desktop/mobile and both buyboxes with fresh IDs.
-
-Rapid evidence adds exact DOM timestamps from its window capture listener (`rapid.clicks`, the canonical timing clock), page-originated Storefront request IDs with sent/response-arrived/request-finished times and payloads, operations, in-flight IDs at both return and CTA, initial cart proof, displayed state, actual cartCreate count and destination reuse/replacement. Response-arrived times come from Playwright's browser response event after the inherited route delivers the response; these are not server timestamps. The inherited `graphql` route log remains the complete response-body source: optional browser body re-reads can become unavailable on navigation. The unchanged guard's separate DOM log can timestamp the same event 1 ms later; the analyzer derives all rapid intervals from `rapid.clicks` consistently. A CDP viewport screenshot starts immediately after displayed-state capture and is awaited only after the CTA click, so font/screenshot completion cannot lengthen the timed interval. Its request/completion times are saved; screenshot frame time is not a separately instrumented clock. Numeric expectations come from the saved catalog.
-
-The offline analyzer recomputes the click gap and return→CTA interval, requires 850–1100 ms / ≤250 ms and at least 1 page Storefront cart-update mutation targeting the verified initial (pre-switch) cart still in flight at return. Unrelated reads and other-cart mutations do not qualify. It compares saved timing/in-flight records with the independent evidence. Timing assertion details name each qualifying request ID, update operation and cart ID. Correct cart contents with a missed window produce **INVALID-TIMING**, never a fix confirmation. A 2-pack in either destination read produces **FAIL wrong-pack**, taking precedence over INVALID-TIMING; the separate timing assertion and its detail remain recorded. Both reads must contain exactly the catalog 1-pack variant, quantity 1, no plan and $29.99 merchandise. Displayed state must be 1-pack OTP at the catalog price. The analyzer verifies saved bundle bytes and requires every loaded hash to match the confirmation baseline `a6839205…` or an explicit operator-attested SHA-256 in the per-case `acceptedBundleSha256` array (copied into the saved case spec). Missing or unaccepted hashes **FAIL [unaccepted-bundle]**, never WARN: a hash alone cannot establish deployment age. Closure must name the actual tested hash and requires all 10 intended cases to pass valid timing. The [September 30 run](../staging-runs/2026-09-30-rapid-switch/README.md) records the result.
-
-The selected buybox's CTA supplies an actual checkout URL token. The harness matches that token to an observed cart ID, queries it twice 2.5 seconds apart, and, when requested, fills only QA Test / 100 Example Ave / Gray / ME / 04039 / US. It tabs after ZIP, waits 1.5 seconds and reads countryCode, zone, address1, city and postalCode. Mismatches are repaired only through the same allowlisted fills/selects, up to 3 times. A second read 1.5 seconds later confirms stability before the 12-second wait. `addressVerified: {ok, observed, repairs}` and the readback history are saved, and checked again after the wait and summary capture. Unresolved drift becomes `address mismatch`. It then captures the summary and screenshot, audits contact/payment inputs in all available frames, and queries the same cart again.
-
-[expectations.mjs](expectations.mjs) is a pure function using the selected catalog (default: [September 29 catalog](../catalog-snapshots/2026-09-29/qa-targets.json)) and script-level rules from the [saved offer source](../staging-runs/2026-09-29/source/offer-origin-main.ts). The analyzer recomputes it offline and compares the saved expectations. It checks each cart read separately, IDs/plans/quantities, required lines, zero gift prices, intended codes and applicability, structured checkout rows, subtotal, shipping and tax arithmetic. FIRSTORDERDISCOUNT-60DAY inapplicability is recorded without failing. Its post-address disappearance is handled only by the conditional ko-1 rule below. OTP merchandise gifts on eg41-bof-otp-gifts are optional pending Victor's scope decision: observed gifts must be free. No assertion establishes their intended eligibility.
-
-When the cost-summary Shipping cell is loading, the analyzer uses the explicitly captured **first-shipment** shipping-method rate. It never substitutes recurring rates or silently treats missing values as zero. Missing evidence becomes an assertion failure, not a crash, except for the explicitly classified historical-no-readback warning below. Address-validation messages also fail acceptance; a logged ME selection alone does not prove that the checkout retained Maine. `--stdout-only` avoids creating an interim analysis. New standalone run directories receive `analysis.json` exclusively, with a content-hash suffix if a later report differs. Reports written under [analyses](analyses/) always use `<run>-analysis-<sha256-prefix>.json`; the content-hash-suffixed report is canonical. The duplicate plain matrix report was removed explicitly during review and is not recreated. The [canonical matrix analysis](analyses/2026-09-29-matrix-analysis-e245b65f68ce.json) contains the normalized update operations. Reports for all three dated September 29 runs stay in this tooling directory to preserve case evidence. The [new run](../staging-runs/2026-09-29-matrix/README.md) and [earlier gift report](../staging-runs/2026-09-29-gift/README.md) explain the unresolved post-address Storefront omissions.
-
-Each case saves all Storefront request/response JSON, checkout operation names, allowed/blocked request logs, safety events, 3 screenshots when address entry succeeds, and structured item/cost rows plus raw text slices. New cases save loaded offer bundle bytes once per SHA-256 under their own `source/`, with per-case URL/hash records and `sourceDirectory`; historical cases retain the run-level `source/` layout. [Safeguard comparison](safeguard-comparison.json) verifies the inherited critical blocks byte-for-byte for the original run. The [r2 comparison](safeguard-comparison-r2.json) verifies unchanged safety blocks and isolates the authorized disclosure exception.
-
-## Catalog provenance
-
-An optional top-level `catalogFile` in the cases JSON selects a newer snapshot; a per-case `catalogFile` overrides it. Paths resolve from the working directory, like `registryFile`. The default remains the [September 29 catalog](../catalog-snapshots/2026-09-29/qa-targets.json). [The recorder](catalog-provenance.mjs) saves exact bytes exclusively at each case's `source/qa-targets.json` and records its case-relative path, SHA-256, `generatedAt`, `intentsVersion`, `sourceUrl`, `fetchedAt`, and `deployBinding: null` with a reason. The default download URL is known; its exact fetch time is unknown. Build time is never substituted for fetch time.
-
-[The offline checker](catalog_provenance.py) uses that captured catalog for numeric expectations and rapid wrong-pack detection. Engine pages, which have no catalog packages, take their numbers from the case's pinned `engine-pages.json` instead; their catalog is still captured and checked. Hash mismatch or missing/unreadable catalog evidence **FAIL**. Catalog/case-registry drift is **WARN [catalog-registry-drift]**; absent deploy binding is **WARN [catalog-unbound-deploy]**. These warnings use `pass: true`. Binding is not published or supported yet, so new readable catalogs always warn. Historical cases without provenance retain their prior output and exit codes. Run `python3 checkout-check/fixtures/test_catalog_provenance.py` from the workspace root; fixtures use no browser or carts.
-
-## Safety and cost
-
-The context route is installed before page creation and blocks production offer hosts `deals.beautyco.example` and `amazon.beautyco.example`, Intelligems and named trackers. Every intercepted fetch uses `maxRedirects: 0` and inspects Location. Main-frame navigation permits only staging `/offers/` and the known Shopify checkout hosts. Order/payment operations, non-commerce writes, and checkout POST operations outside Proposal, Negotiate, ActivatedExtensionMetafields and PostPurchaseData are denied. Capture-phase handlers block checkout clicks except the explicitly authorized order-summary disclosure: a button/summary on a known checkout host whose accessible text matches order summary, or whose aria-controls points to the order summary region. Submit buttons and names containing payment/pay/submit/continue/complete/finalize are still denied. If structured items are empty after the address wait, the harness clicks at most 1 qualifying disclosure, logs `allowed order-summary disclosure click`, waits 2 seconds and re-extracts. All other checkout controls, form submits and sensitive text input stay blocked. Only firstName/lastName/address1/city/postalCode and countryCode/zone selects may be filled. The only key press is Tab after ZIP. No challenge is bypassed.
-
-The harness will never load production offer pages, enter email/phone/payment, click a checkout submit/continue/pay control, place an order, change store settings, or send Slack messages. Default marketing checkboxes and payment radios are left untouched. Available frame audits can establish empty observed fields; loading payment iframes do not establish functional payment forms.
-
-Cost: **one anonymous cart per settled/reused case in the prior observed runs on the production-connected store**, plus cart updates and address/rate negotiations. Rapid cases may create a fresh destination cart in addition to the initial cart; their request-derived cartCreate counts are recorded separately. Actual cartCreate counts are recorded, since upstream behavior could create more. Session caps limit checkout attempts, not Shopify billing. There is no scheduler, no Slack posting, and ownership versus upstream Offer QA is pending with Victor. Production parity, payment, fulfillment, subscription creation/renewal and other addresses remain outside scope.
-
-## Engine pages (rapid switch)
-
-Pages built on the shared buybox engine (`headless-cdn/src/js/offers/engine/`) use the same rapid branch. [engine-pages.json](engine-pages.json) lists each page's offer code, bundle URL, buyboxes and pack numbers. [engine-pages.mjs](engine-pages.mjs) supplies their expectations and an independent observer that saves the actual engine bundle bytes, since the pinned route saves only `eg41-quiz-gift-pack`. It also records engine provenance, including the loaded `isSynced()` body and any staging navigation outside `/offers/` that the unchanged route refused. Today only `eg41-3pack` (EG41V1, 1 buybox) is listed. The September 29 catalog has no packages for it, so its numbers come from upstream `offer-configurations.ts` at `3b59d54`, cross-checked against catalog variant IDs and the loaded bundle. Cases must attest the loaded hash in `acceptedBundleSha256`. Each new engine case saves the `engine-pages.json` bytes it used into `cases/<id>/source/`, with their SHA-256 in `enginePages`. The analyzer evaluates that saved copy and fails the case on a hash mismatch; cases without a saved copy use the current file. Inherited guards, clicks and timing are unchanged, and the analyzer applies the same PASS / FAIL wrong-pack / INVALID-TIMING rules. Run `python3 fixtures/test_engine_rapid.py` for the offline engine fixtures. The [October 1 run](../staging-runs/2026-10-01-engine-rapid-switch/README.md) reproduced the wrong pack 10/10 with valid timing on bundle `5d0cf4a4…`.
-
-## Engine timing boundary (pilot)
-
-`history: "boundary"` is restricted to pages/buyboxes in [engine-pages.json](engine-pages.json), `target: "1o"`, `address: false`, and explicit nonnegative integer `gapMs` and `returnToCtaMs`. It settles the default cart, verifies settled 1-pack OTP, then uses real Playwright clicks for 2-pack → requested gap → 1-pack → requested wait → CTA. It matches the destination URL token and reads that cart twice at least 2.5 seconds apart, then stops. The existing `rapid` mode and its acceptance rules are unchanged.
-
-A 50 ms observer records sessionStorage; the CDP probes also capture internal cart state. CDP conditional method-entry probes observe `updateCartDebounced`, `saveCartState` and `getCheckoutUrl`; their conditions return false, so no debugger pause or method replacement occurs. Probe locations come from the loaded script bytes; missing/ambiguous methods abort the case. The staging `debug=true` parameter selects localhost assets, so this mode never adds it. These probes read state and call the side-effect-free `isSynced`; they never alter cart state, network delays or method return values. `boundary.events` contains browser-clock decision/save/return/navigation timestamps, while `boundary.requests` records all page Storefront operations. `boundary.harnessReads` times the separate API-client cart reads. Instrumentation overhead and network variation still limit extrapolation to shoppers.
-
-The analyzer recomputes actual click intervals and uses **±150 ms** tolerance for both requested intervals. An interval outside tolerance gives **INVALID-TIMING**, including a wrong-pack observation. Otherwise exact 1-pack OTP is **PASS** and observed 2-pack is **FAIL wrong-pack**; incomplete or contradictory evidence fails. Independently, it predicts wrong-pack iff the return probe shows already-synced skipping and the checkout decision precedes the 2-pack state timestamp generated by the application. It reports predicted/actual/match and save/decision offsets from the 2-pack click. Missing probes or a save censored by navigation produce UNKNOWN prediction and fail evidence completeness; UNKNOWN cannot confirm a boundary.
-
-[The pilot configuration](cases/engine-timing-boundary-pilot-2026-10-01.json) enables only desktop gap 1100 / return→CTA 1300. All 9 full-matrix cases are listed disabled. The runner enforces at most 12 cumulative session reservations (including failed attempts), and each case in a configuration declaring `budget.maxCartCreates` reserves every cartCreate field before dispatch using immutable `cart-create-operations/op-N` directories, capped at the configured limit (at most 24) across invocations and all histories. Aliased fields count separately; JSON-array batches sum their elements for both reservations and recorded/analyzed counts. Interrupted reservations consume budget conservatively; actual counts still come from request evidence. Budgeted and boundary runs refuse incomplete prior cases or prior saved case specs without a numeric `test.cartCreateCap`, since uncapped cases have uncounted cartCreate usage; prior capped cases are accepted regardless of history. Direct boundary harness invocations use the same cartCreate guard; session reservations belong to the runner, which operators must use. Boundary cases retain the default 24-cart guard even without an explicit budget; configurations without a cart budget retain the prior behavior for other histories. Correct boundary cases can create 2 carts: initial preload plus on-demand checkout.
-
-```sh
-# Executes only this authorized pilot, with a stricter 1-session CLI cap.
-node checkout-check/run.mjs checkout-check/cases/engine-timing-boundary-pilot-2026-10-01.json staging-runs/2026-10-01-engine-timing-boundary --max-sessions 1 --only B-pilot-D-g1100-w1300-20261001T2020Z
-PYTHONPYCACHEPREFIX=/tmp/wm-t2-pycache python3 checkout-check/fixtures/test_engine_boundary.py
+```
+node checkout-check/run.mjs <cases.json> <runDir> [--max-sessions N] [--only id,...]
 ```
 
-Run the read-only gate first; a guarded or unclassifiable loaded bundle means stop before cases. Use new run directories and fresh IDs for future authorized runs. The [pilot evidence](../staging-runs/2026-10-01-engine-timing-boundary/README.md) records the gate and the failed attempt before timing: the initial observer incorrectly added `debug=true`. That case is preserved; corrected observation is verified offline, with no staging retry. This pilot does not authorize the full matrix. The separately authorized replacement is recorded in the run README; it reproduced wrong-pack with a matching prediction. Boundary cases also record `probeTiming` (Debugger.enable and total setup round trips before timed clicks) and `debuggerPauseCount` for overhead assessment. Changed boundary analyses remain in their run directory as `analysis-<content-hash>.json`, preserving the initial report.
+- Runs cases one at a time. Cases with `"enabled": false` are skipped.
+- Hard cap of **12 browser sessions** per run directory. `--max-sessions` can
+  lower it, not raise it. Reservations in `sessions/session-N` persist across
+  crashes.
+- An existing `cases/<id>` is refused. Never delete reservations or case
+  folders to retry; use a new case ID (for example `M-bof-1s-r2`).
+- No automatic retries. The batch stops on a harness error.
+- If the config sets `budget.maxCartCreates` (at most 24), every cart creation
+  is reserved in `cart-create-operations/op-N` before it is sent. Boundary
+  cases always keep a 24-cart guard.
 
-## Add a case or page
+### Case format
 
-Copy the configuration to a new JSON file, add an enabled case with a unique ID and one of the supported targets, and supply the live registry file from the trigger probe. `previousCoverage` in the supplied matrix documents every retained case from both earlier runs and is never executed. Their rapid-switch sequences remain historical metadata; new settled, reused and rapid histories are selected explicitly through `history`. To add another EG41 slug, first ensure it exists in the catalog, review its script/registry exceptions, then run and inspect one pilot. Other offer families require explicit expectation and selector work; do not infer their rules from EG41.
+```json
+{
+  "id": "M-bof-2s-r3",
+  "slug": "eg41-bof",
+  "box": 1,
+  "mobile": false,
+  "target": "2s",
+  "address": true,
+  "history": "settled"
+}
+```
 
-## Follow-up r2 and known observation ko-1
+- `target`: pack and purchase type. `1s`/`2s`/`3s` = subscription;
+  `1o`/`2o`/`3o` = one-time.
+- `box`: buybox 1 or 2. Box 2 (`#main-offer-2`) has gifts unlocked already.
+- `mobile`: desktop is 1440×1000; mobile is 390×844 with touch.
+- `address`: fill the test address to reveal shipping and tax.
+- Optional: `registryFile`, `catalogFile` (per case overrides top level),
+  `acceptedBundleSha256` (array), `delay`, `gapMs`, `returnToCtaMs`.
 
-`ko-1` is an **open question for Victor**, not an established charging bug. The cause is unknown. Historical post-address Storefront reads dropped lip gloss 50569884565556, guarantee 48079663792180 and FIRSTORDERDISCOUNT-60DAY while captured checkout rows remain FREE. No charge was observed for those rows.
+Each case saves its own copy of the registry, catalog and (for engine pages)
+`engine-pages.json`, with their hashes.
 
-The analyzer takes the lip/guarantee IDs and code from the shared `ko1Rules` export in [expectations.mjs](expectations.mjs), and marks eligible checks by explicit categories rather than assertion-name matching. It labels the associated post-address assertions **WARN [ko-1]**, without failing the case, only when the corresponding item was present before address entry, is absent afterward, still has a captured quantity-1 FREE checkout row, and the captured total equals catalog subtotal plus estimated taxes. The aggregate line-set warning requires every missing required line to qualify, with no unexpected or duplicate lines. The code warning applies only when FIRSTORDERDISCOUNT-60DAY is the sole missing intended code and the absent guarantee is corroborated. Missing neck cream, mystery gift, eye gel or other codes still FAIL. Present-but-charged lines, contradictory summaries, absent summaries or missing tax arithmetic retain FAIL. OTP optional lip-gloss omissions are explicitly recorded under the same conditional warning rule.
+### Test modes
 
-`addressVerified.ok` is a required assertion for every case run with the readback harness. Only logs with no `harnessFeatures` field and no readback carry a `historical-no-readback` WARN instead of a FAIL (including the four gift cases and eight original matrix cases). A log declaring features but missing `addressVerified` fails `addressVerified.ok`, including when `addressReadback: true`; the analyzer does not infer retained state from a logged selection or rewrite old evidence, so check their after-address screenshots for the State field. The old California errors and collapsed mobile summary likewise remain failures. PASS/WARN/FAIL totals are printed separately; existing analysis files are preserved and changed reports get content-hash suffixes.
+`history` selects the flow:
 
-Only M-bof-gifts-2s-r2, M-bof-gifts-3s-r2 and M-bof-2s-mobile-r2 were selected for the follow-up. The runner used `--max-sessions 11`, limiting cumulative reservations to 8 original plus 3 new sessions, stricter than the follow-up allowance of 4. The current registry was fetched into the run's `source/r2/` and passed via each new case's `registryFile`. The [ko-1 fixture validation](ko-1-validation-r2.json) checks corroborated omissions, a contradicted gift price, another missing gift, and an absent summary. The [disclosure predicate validation](disclosure-validation-r2.json) checks the narrow click exception without launching a browser or making network requests.
+- **`settled`** (default): load page, let the cart settle, take the quiz,
+  select the target and go to checkout.
+- **`reused`**: select a decoy pack first (2s→3s, 3s→2s, 1s→2s; same mapping
+  for one-time), verify it, then select the target. Either cart reuse or
+  replacement is accepted and reported.
+- **`rapid`**: reproduces the rapid-switch bug. Only eg41-bof or a page in
+  `engine-pages.json`, with `target: "1o"`, `delay: 900`, `address: false`.
+  After a verified 1-pack OTP cart, it clicks 2-pack → 900 ms → 1-pack →
+  checkout, then reads the destination cart twice and stops.
+- **`boundary`**: like `rapid`, but with explicit `gapMs` and `returnToCtaMs`,
+  to find where the outcome changes. Engine pages only. Uses non-pausing
+  debugger probes on `updateCartDebounced`, `saveCartState` and
+  `getCheckoutUrl`, and never adds `debug=true` (it loads localhost assets).
 
-## September 29 evening interpretation
+### What the analyzer checks
 
-The [gift run](../staging-runs/2026-09-29-gift/README.md) and [matrix run](../staging-runs/2026-09-29-matrix/README.md#follow-up-r2) remain immutable evidence. The requested EG41 matrix is done and all 3 r2 cases pass. Following Emmanuel's analyzer patch, absent addressVerified fields in historical cases produce **WARN historical-no-readback**, not FAIL; an explicit failed readback still fails. **WARN ko-1** remains conditional on FREE checkout rows and correct subtotal-plus-tax arithmetic, as described above. Neither warning rewrites observations or resolves the underlying open question.
+For normal cases:
 
-September 29 offline totals: **matrix 11 rows, 8 PASS / 3 FAIL cases; 740 PASS / 46 WARN / 29 FAIL assertions, exit 1**. The 3 FAIL cases are the superseded originals M-bof-gifts-2s, M-bof-gifts-3s and M-bof-2s-mobile. **Gift run 4 PASS / 0 FAIL cases; 300 PASS / 28 WARN / 0 FAIL assertions, exit 0**. The [analyzer note](../staging-runs/2026-09-29-matrix/README-analyzer-note.md) supersedes earlier analyzer totals without changing their historical reports. Run with `--stdout-only` to inspect existing evidence without writing an analysis file.
+- each cart read separately: variant IDs, plans, quantities and required
+  lines;
+- gifts at $0, intended discount codes and whether they apply;
+- checkout rows, subtotal, first-shipment shipping and tax arithmetic;
+- address readback: the test address must still be in place after the waits.
+  The harness repairs drift up to 3 times; unresolved drift is
+  `address mismatch`.
 
-The [September 30 ko-1 Proposal r2 capture](../staging-runs/2026-09-30-ko1-proposal-r2/README.md) followed 1 authorized redirect to a different session and saved 5 bodies. Lip gloss/guarantee are top-level merchandise lines with unchanged stable IDs before/after address; both final original-cart reads retain all 5 variants. Historical omissions were not reproduced; the bodies do not establish their cause. The redirected session has different active discounts: eye gel $59.98, FP-2PACK and FREE-SHIPPING-FIRST-TIME only in note metadata, $4.99 shipping. The redirected session's missing active FP-2PACK/free-shipping codes are unexplained (blocked extension calls may have contributed); no pricing bug is established. No further dedicated ko-1 capture is planned; re-check only on recurrence in a future authorized checkout run, ideally saving Proposal bodies in that same session.
+Missing evidence is a FAIL, never silently zero. `FIRSTORDERDISCOUNT-60DAY`
+not applying is recorded without failing. Merchandise gifts on
+eg41-bof-otp-gifts are optional (scope undecided) but must be free if present.
 
-The source of the original California revert is not established; readback/repair catches it, and the permitted disclosure click fixes the mobile capture gap. The eg41-bof-family per-offer Slack report is no longer needed; the engine-page report awaits Emmanuel's explicit decision. The Victor follow-up remains deferred. Ownership versus upstream Offer QA remains pending; this tool is still the browser-backed prototype, with no API-only pricing layer, scheduler or Slack integration.
+For `rapid` cases:
 
+- click gap must be 850–1100 ms and return→checkout ≤ 250 ms, with at least 1
+  cart update for the original cart still in flight at the return click;
+- right cart but missed timing = **INVALID-TIMING** (never counts as a pass);
+- any 2-pack in either cart read = **FAIL wrong-pack** (takes precedence);
+- both reads must hold exactly the 1-pack variant, quantity 1, no plan, $29.99;
+- every loaded bundle hash must be in `acceptedBundleSha256` (or the fixed
+  baseline `a6839205…`), else **FAIL unaccepted-bundle**.
 
-## Review validation
+For `boundary` cases: ±150 ms tolerance on both intervals, else
+INVALID-TIMING. The analyzer also predicts wrong-pack from the probes and
+reports predicted vs actual.
 
-Run `python3 fixtures/test_review.py` from this directory for offline provenance, history expectations, rapid PASS/wrong-pack/INVALID-TIMING, ko-1 and probe exit/state-update fixtures. Run `python3 check-safeguards-r2.py` to compare inherited safeguards byte-for-byte against preserved source and the added r2 safety-block baseline. The old whole-harness hash remains in its historical report; the checker pins safety blocks so flow/provenance changes do not require changing that report. Those review fixtures start no browser and contact no network. The boundary fixture additionally verifies CDP probes in local Chromium with every external request blocked; it creates no carts.
+Warnings that keep `pass: true`:
 
+- **`WARN [ko-1]`**: a lip gloss, guarantee or `FIRSTORDERDISCOUNT-60DAY` row
+  vanished from the cart after the address step, but checkout still shows it
+  FREE and the total equals subtotal plus estimated tax. Anything else
+  missing or charged still fails. Rules come from `ko1Rules` in
+  `expectations.mjs`.
+- **`WARN [catalog-registry-drift]`** and **`WARN [catalog-unbound-deploy]`**:
+  catalog provenance cannot be tied to a deploy yet, so readable catalogs
+  always warn.
+- **`WARN historical-no-readback`**: only for old logs with no
+  `harnessFeatures` field.
 
-The September 30 review proof [M-bof-2s-reused](../staging-runs/2026-09-29-matrix/cases/M-bof-2s-reused/README.md) passed: 3s decoy → 2s target on the same cart, 5 checkout rows, all gifts FREE, subtotal $39.98, shipping FREE, tax $2.20, total $42.18. One explicitly bounded exported-harness invocation was used (cap 2, no retry), leaving evidence only in the new case directory; the CLI now counts this case alongside its 11 existing reservations. The live registry was 2026-09-30.1 and the loaded bundle SHA-256 was `a68392052a75820779f755dbd0189dd1d78bc6849a6cdde5e62fb2dec649ddff`. The proof's raw operation list repeats the discount mutation name because its GraphQL operation and field share a name; the analyzer normalizes within each request and future captures deduplicate it. No evidence was rewritten.
+`--stdout-only` prints without writing. Otherwise the report is written as
+`analysis.json`, or with a content-hash suffix if one already exists.
 
-Current totals: **matrix 12 rows, 9 PASS / 3 FAIL cases; 820 PASS / 52 WARN / 29 FAIL assertions, exit 1**. The same 3 superseded originals fail. **Gift run 4 PASS / 0 FAIL cases; 300 PASS / 28 WARN / 0 FAIL assertions, exit 0**. Existing cases retain exactly their prior assertion results. The new case has 80 PASS / 6 WARN ko-1 / 0 FAIL assertions. The source changes do not establish production parity or retest the rapid-switch bug.
+### Engine pages
 
-The exact reused-proof operator script is now preserved with a do-not-rerun header; see the [invocation note](../staging-runs/2026-09-29-matrix/cases/M-bof-2s-reused/README-invocation.md). It was not rerun during this review.
+Pages on the shared buybox engine (`headless-cdn/src/js/offers/engine/`) are
+listed in `engine-pages.json` with offer code, bundle URL, buyboxes and pack
+numbers. Today only `eg41-3pack` (EG41V1, 1 buybox) is listed. The catalog
+has no packages for it, so its numbers come from upstream
+`offer-configurations.ts` and are cross-checked against catalog variant IDs.
+Engine cases must list the loaded bundle hash in `acceptedBundleSha256`.
+
+To add another EG41 page: confirm it is in the catalog, review its script and
+registry exceptions, then run one pilot. Other product families need new
+expectation and selector work; do not reuse EG41 rules.
+
+### Safety
+
+The harness blocks, before any page loads:
+
+- live offer hosts (`deals.beautyco.example`, `amazon.beautyco.example`),
+  Intelligems and named trackers;
+- redirects to anywhere except staging `/offers/` and known Shopify checkout
+  hosts;
+- order, payment and other checkout write operations (only Proposal,
+  Negotiate, ActivatedExtensionMetafields and PostPurchaseData are allowed);
+- all checkout clicks, except at most 1 "order summary" disclosure click on
+  mobile when the summary is collapsed;
+- all typing except first/last name, address, city, ZIP, country and state.
+  The only key press is Tab after ZIP.
+
+It never enters email, phone or payment, never clicks pay/continue/submit,
+never places an order, never changes store settings and never sends Slack
+messages.
+
+**Cost:** about 1 anonymous cart per case on the production-connected store,
+plus updates and rate lookups. Rapid and boundary cases can create 2. Actual
+cart-creation counts are recorded per case.
+
+### Offline tests
+
+| Command | Covers |
+|---|---|
+| `python3 checkout-check/fixtures/test_catalog_provenance.py` (workspace root) | Catalog capture and checks |
+| `python3 fixtures/test_review.py` (this folder) | Provenance, history modes, rapid grading, ko-1, probe exit codes |
+| `python3 fixtures/test_engine_rapid.py` | Engine-page rapid grading |
+| `python3 fixtures/test_engine_boundary.py` | Boundary mode; probes run in local Chromium with all external requests blocked |
+| `python3 check-safeguards-r2.py` | Safety blocks unchanged byte-for-byte |
+
+None of them create carts. All of them currently need the removed evidence
+folders (see [Requirements and known gaps](#requirements-and-known-gaps)).
